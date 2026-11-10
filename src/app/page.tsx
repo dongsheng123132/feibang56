@@ -343,7 +343,7 @@ export default function Home() {
           </div>
           <div className="text-center">
             <a
-              href="/about"
+              href="/about/"
               className="bg-blue-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-blue-700 transition-colors inline-block"
             >
               查看更多公司实力 →

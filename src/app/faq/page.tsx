@@ -269,7 +269,7 @@ export default function FAQPage() {
 
           <div className="mt-12">
             <a
-              href="/contact"
+              href="/contact/"
               className="bg-blue-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-blue-700 transition-colors inline-block"
             >
               立即咨询报价

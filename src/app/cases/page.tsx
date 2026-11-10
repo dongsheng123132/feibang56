@@ -297,13 +297,13 @@ export default function CasesPage() {
           <p className="text-xl mb-8">专业的菲律宾物流服务，让您的货物安全快速到达</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
-              href="/contact"
+              href="/contact/"
               className="bg-white text-blue-600 px-8 py-3 rounded-lg font-bold hover:bg-gray-100 transition-colors"
             >
               立即咨询
             </a>
             <a
-              href="/pricing"
+              href="/pricing/"
               className="border-2 border-white text-white px-8 py-3 rounded-lg font-bold hover:bg-white hover:text-blue-600 transition-colors"
             >
               查看报价

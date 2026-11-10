@@ -114,7 +114,7 @@ export const metadata: Metadata = {
   },
   description: siteDescription,
   keywords: "菲律宾专线,菲律宾物流,深圳到菲律宾,DDP双清包税,菲律宾海运,菲律宾空运,国际物流,马尼拉双清到门,菲律宾清关",
-  authors: [{ name: COMPANY.brandName, url: SITE_URL }],
+  authors: [{ name: COMPANY.brandName, url: `${SITE_URL}/` }],
   creator: COMPANY.legalName,
   publisher: COMPANY.legalName,
   category: "logistics",

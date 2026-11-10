@@ -229,7 +229,7 @@ export default function TrackingPage() {
                   🔐 登录跟踪系统
                 </a>
                 <a
-                  href="/contact"
+                  href="/contact/"
                   className="px-8 py-3 border-2 border-white text-white rounded-lg font-bold hover:bg-white hover:text-blue-600 transition-colors inline-flex items-center justify-center"
                 >
                   📞 申请开户
@@ -334,7 +334,7 @@ export default function TrackingPage() {
                   📞 电话咨询
                 </a>
                 <a
-                  href="/contact"
+                  href="/contact/"
                   className="px-6 py-3 border-2 border-blue-600 text-blue-600 rounded-lg font-bold hover:bg-blue-50 transition-colors"
                 >
                   💬 在线咨询
@@ -456,7 +456,7 @@ export default function TrackingPage() {
               📞 18665996202
             </a>
             <a
-              href="/contact"
+              href="/contact/"
               className="border-2 border-white text-white px-8 py-3 rounded-lg font-bold hover:bg-white hover:text-blue-600 transition-colors"
             >
               💬 在线咨询

@@ -42,7 +42,7 @@ export async function generateMetadata({
     title: article.seoTitle,
     description: article.description,
     keywords: article.relatedKeywords.join(','),
-    authors: [{ name: COMPANY.brandName, url: SITE_URL }],
+    authors: [{ name: COMPANY.brandName, url: `${SITE_URL}/` }],
     alternates: {
       canonical: `/news/${article.slug}/`,
     types: alternateTypes,
