@@ -56,7 +56,7 @@ export default function Header() {
               </div>
               <div>
                 <div className="text-xl font-bold text-blue-900">菲邦物流</div>
-                <p className="text-xs text-blue-600 font-medium">一手庄家 · 专业菲律宾专线</p>
+                <p className="text-xs text-blue-600 font-medium">专注菲律宾专线 · 直营对接</p>
               </div>
             </Link>
           </div>

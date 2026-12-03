@@ -66,7 +66,7 @@ export default function Home() {
             <div>
               <div className="mb-6">
                 <span className="inline-block bg-yellow-400 text-blue-900 px-4 py-2 rounded-full text-sm font-bold mb-4">
-                  🏆 一手庄家 · 团队深耕菲律宾专线 15 年
+                  🏆 专注菲律宾专线 · 公司成立于 2021 年
                 </span>
               </div>
               <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
@@ -150,9 +150,9 @@ export default function Home() {
             <div className="inline-block bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-semibold mb-4">
               核心服务优势
             </div>
-            <h2 className="text-4xl font-bold text-gray-900 mb-6">一手庄家直营服务</h2>
+            <h2 className="text-4xl font-bold text-gray-900 mb-6">菲律宾专线直营服务</h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              团队深耕菲律宾市场 15 年，直接对接本土资源，为您提供最具竞争力的物流解决方案
+              公司成立于 2021 年、专注菲律宾市场，直接对接本土资源，为您提供最具竞争力的物流解决方案
             </p>
           </div>
           <div className="grid md:grid-cols-3 gap-8">
@@ -253,7 +253,7 @@ export default function Home() {
             <div className="mt-8 text-center">
               <div className="bg-yellow-100 border-l-4 border-yellow-500 p-4 rounded-lg">
                 <p className="text-yellow-800 font-semibold">
-                  💡 <strong>一手庄家直营</strong>：省去中间环节，价格更优惠！我们是菲律宾物流的直接承运商，不是代理！
+                  💡 <strong>直营模式</strong>：省去中间环节，价格更优惠！我们与船公司、航空公司直接订舱，省去中间环节。
                 </p>
               </div>
             </div>
@@ -354,7 +354,7 @@ export default function Home() {
       <section className="py-20 bg-blue-600 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl font-bold mb-4">立即获取专业物流服务</h2>
-          <p className="text-xl mb-8">一手庄家，直接对接，价格更优，服务更专业</p>
+          <p className="text-xl mb-8">直营对接，价格更优，服务更专业</p>
           <div className="flex flex-col md:flex-row justify-center items-center gap-8">
             <div className="flex flex-col md:flex-row gap-6">
               <Link
