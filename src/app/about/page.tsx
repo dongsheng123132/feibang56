@@ -63,12 +63,12 @@ export default function AboutPage() {
     {
       icon: '⚡',
       title: '时效保障',
-      description: '海运14-16天，空运3-5天，准时到达有保障'
+      description: '海运 14–16 天、空运 3–5 天（含清关），以报价单约定为准'
     },
     {
       icon: '💰',
       title: '价格透明',
-      description: '明码标价，无隐藏费用，为客户节省30-50%物流成本'
+      description: '报价单列明计费口径与包含项，无隐藏费用'
     },
     {
       icon: '🔒',
@@ -79,34 +79,24 @@ export default function AboutPage() {
 
   const milestones = [
     {
-      year: '2009',
-      title: '公司成立',
-      description: '菲邦物流正式成立，开始专注中菲物流服务'
-    },
-    {
-      year: '2012',
-      title: '业务扩展',
-      description: '建立马尼拉分公司，实现中菲两地直营'
-    },
-    {
-      year: '2015',
-      title: '服务升级',
-      description: '推出双清包税服务，简化客户操作流程'
-    },
-    {
-      year: '2018',
-      title: '技术创新',
-      description: '上线货物跟踪系统，实现全程可视化管理'
-    },
-    {
       year: '2021',
-      title: '规模扩大',
-      description: '年货运量突破10000吨，服务客户超过500家'
+      title: '公司成立',
+      description: '深圳市菲邦国际物流有限公司在深圳宝安福永成立，专注中国到菲律宾专线'
+    },
+    {
+      year: '2022',
+      title: '双清包税',
+      description: '开通海运、空运 DDP 双清包税到门，覆盖马尼拉、宿务、达沃、怡朗'
     },
     {
       year: '2024',
-      title: '持续发展',
-      description: '继续深耕中菲物流，为更多客户提供优质服务'
+      title: '仓库与派送',
+      description: '福永仓库投入使用，1 楼收发货、2 楼办公，支持收货、验货、打托与拍照留档'
+    },
+    {
+      year: '2026',
+      title: '持续完善',
+      description: '官网开通报价、时效与清关资料查询，客户可在线核对计费口径'
     }
   ];
 
@@ -119,20 +109,20 @@ export default function AboutPage() {
           <p className="text-2xl mb-8">中菲物流专家 · 公司成立于 2021 年、专注菲律宾专线</p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
             <div className="bg-white/10 rounded-lg p-6">
-              <div className="text-3xl font-bold">15+</div>
-              <div className="text-sm opacity-90">年专业经验</div>
+              <div className="text-3xl font-bold">2021</div>
+              <div className="text-sm opacity-90">公司成立</div>
             </div>
             <div className="bg-white/10 rounded-lg p-6">
-              <div className="text-3xl font-bold">500+</div>
-              <div className="text-sm opacity-90">合作客户</div>
+              <div className="text-3xl font-bold">4 地</div>
+              <div className="text-sm opacity-90">菲律宾覆盖</div>
             </div>
             <div className="bg-white/10 rounded-lg p-6">
-              <div className="text-3xl font-bold">10000+</div>
-              <div className="text-sm opacity-90">吨年货运量</div>
+              <div className="text-3xl font-bold">14–16 天</div>
+              <div className="text-sm opacity-90">海运时效</div>
             </div>
             <div className="bg-white/10 rounded-lg p-6">
-              <div className="text-3xl font-bold">99%</div>
-              <div className="text-sm opacity-90">客户满意度</div>
+              <div className="text-3xl font-bold">3–5 天</div>
+              <div className="text-sm opacity-90">空运时效</div>
             </div>
           </div>
         </div>
@@ -144,10 +134,9 @@ export default function AboutPage() {
           <div className="max-w-4xl mx-auto text-center">
             <h2 className="text-4xl font-bold mb-8 text-gray-900">专业的中菲物流服务商</h2>
             <p className="text-xl text-gray-600 mb-12 leading-relaxed">
-              菲邦物流成立于2009年，是一家专注于中国到菲律宾物流服务的专业公司。
-              我们直接与船公司、航空公司订舱合作，为客户提供最优惠的价格和最专业的服务。
-              公司成立于 2021 年、专注菲律宾物流来，我们始终坚持"客户至上，服务第一"的经营理念，
-              为超过500家企业提供了安全、快捷、经济的物流解决方案。
+              深圳市菲邦国际物流有限公司成立于 2021 年，专注中国到菲律宾专线物流：海运与空运 DDP 双清包税到门，
+              覆盖马尼拉、宿务、达沃、怡朗及菲律宾全境。我们与船公司、航空公司订舱合作，
+              并为客户办理出口报关、菲律宾进口清关和末端派送。价格与时效以正式报价单为准。
             </p>
             <div className="bg-blue-50 rounded-xl p-8">
               <h3 className="text-2xl font-bold mb-4 text-blue-900">我们的使命</h3>

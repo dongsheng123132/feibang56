@@ -95,16 +95,16 @@ export default function Home() {
               {/* 核心优势展示 */}
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20">
-                  <div className="text-2xl font-bold text-yellow-400 mb-1">15+</div>
-                  <div className="text-xs text-blue-100">团队专线经验</div>
+                  <div className="text-2xl font-bold text-yellow-400 mb-1">2021</div>
+                  <div className="text-xs text-blue-100">公司成立</div>
                 </div>
                 <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20">
-                  <div className="text-2xl font-bold text-yellow-400 mb-1">1000+</div>
-                  <div className="text-xs text-blue-100">成功案例</div>
+                  <div className="text-2xl font-bold text-yellow-400 mb-1">4 地</div>
+                  <div className="text-xs text-blue-100">菲律宾覆盖</div>
                 </div>
                 <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20">
-                  <div className="text-2xl font-bold text-yellow-400 mb-1">30%</div>
-                  <div className="text-xs text-blue-100">成本节省</div>
+                  <div className="text-2xl font-bold text-yellow-400 mb-1">14–16 天</div>
+                  <div className="text-xs text-blue-100">海运时效</div>
                 </div>
                 <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20">
                   <div className="text-2xl font-bold text-yellow-400 mb-1">24H</div>
@@ -161,7 +161,7 @@ export default function Home() {
                 <Ship className="h-8 w-8 text-white" />
               </div>
               <h3 className="text-2xl font-bold mb-4 text-gray-900">海运专线</h3>
-              <p className="text-gray-700 mb-4">直接对接菲律宾港口资源，海运价格比市场低30%</p>
+              <p className="text-gray-700 mb-4">DDP 双清包税到门，具体价格以报价单为准</p>
               <ul className="text-sm text-gray-600 space-y-2">
                 <li className="flex items-center"><CheckCircle className="h-4 w-4 text-green-500 mr-2" />14-16天稳定时效</li>
                 <li className="flex items-center"><CheckCircle className="h-4 w-4 text-green-500 mr-2" />DDP双清包税到门</li>
@@ -185,11 +185,11 @@ export default function Home() {
                 <Shield className="h-8 w-8 text-white" />
               </div>
               <h3 className="text-2xl font-bold mb-4 text-gray-900">DDP双清包税</h3>
-              <p className="text-gray-700 mb-4">一站式清关服务，本土团队操作，通关率99%</p>
+              <p className="text-gray-700 mb-4">出口报关、菲律宾进口清关、关税与增值税按票申报</p>
               <ul className="text-sm text-gray-600 space-y-2">
                 <li className="flex items-center"><CheckCircle className="h-4 w-4 text-green-500 mr-2" />专业清关团队</li>
                 <li className="flex items-center"><CheckCircle className="h-4 w-4 text-green-500 mr-2" />包税到门服务</li>
-                <li className="flex items-center"><CheckCircle className="h-4 w-4 text-green-500 mr-2" />99%通关成功率</li>
+                <li className="flex items-center"><CheckCircle className="h-4 w-4 text-green-500 mr-2" />清关进度可跟踪</li>
               </ul>
             </div>
           </div>
@@ -253,7 +253,7 @@ export default function Home() {
             <div className="mt-8 text-center">
               <div className="bg-yellow-100 border-l-4 border-yellow-500 p-4 rounded-lg">
                 <p className="text-yellow-800 font-semibold">
-                  💡 <strong>直营模式</strong>：省去中间环节，价格更优惠！我们与船公司、航空公司直接订舱，省去中间环节。
+                  💡 <strong>直营模式</strong>：省去中间环节，价格更优惠！我们与船公司、航空公司订舱合作，减少中间环节。
                 </p>
               </div>
             </div>
@@ -279,7 +279,7 @@ export default function Home() {
                 <Clock className="h-10 w-10 text-blue-600" />
               </div>
               <h3 className="text-lg font-semibold text-gray-900 mb-2">时效保障</h3>
-              <p className="text-gray-600">海运15天，空运3天，时效稳定可靠</p>
+              <p className="text-gray-600">海运 14–16 天、空运 3–5 天（含清关）</p>
             </div>
 
             <div className="text-center">
@@ -295,7 +295,7 @@ export default function Home() {
                 <Shield className="h-10 w-10 text-yellow-600" />
               </div>
               <h3 className="text-lg font-semibold text-gray-900 mb-2">安全保障</h3>
-              <p className="text-gray-600">货物保险，全程跟踪，安全有保障</p>
+              <p className="text-gray-600">可投保货物运输险，全程节点可查</p>
             </div>
 
             <div className="text-center">

@@ -65,7 +65,7 @@ export default function CasesPage() {
       route: '福建 → 马尼拉',
       method: '海运',
       duration: '16天',
-      savings: '节省成本30%',
+      savings: '成本按票核算',
       testimonial: '食品运输要求很高，菲邦物流处理得很专业，温控和包装都很到位。',
       rating: 5,
       date: '2024年8月'
@@ -117,10 +117,10 @@ export default function CasesPage() {
   const filteredCases = activeTab === 'all' ? cases : cases.filter(c => c.category === activeTab);
 
   const stats = [
-    { label: '成功案例', value: '500+', icon: '✅' },
-    { label: '满意客户', value: '300+', icon: '😊' },
-    { label: '运输货量', value: '10000+吨', icon: '📦' },
-    { label: '平均节省成本', value: '35%', icon: '💰' }
+    { label: '公司成立', value: '2021', icon: '✅' },
+    { label: '菲律宾覆盖', value: '4 地', icon: '📍' },
+    { label: '海运时效', value: '14–16 天', icon: '🚢' },
+    { label: '空运时效', value: '3–5 天', icon: '✈️' }
   ];
 
   return (
