@@ -25,6 +25,7 @@ export default function Page() {
         <div className="max-w-4xl mx-auto mt-8 text-sm text-gray-600 space-y-3">
           <p><strong>公式：</strong>体积(CBM) = 长×宽×高(cm) ÷ 1,000,000 × 件数；体积重(kg) = 体积(cm³) ÷ 6000（部分渠道 ÷5000）；计费重 = max(实际重量, 体积重)。</p>
           <p><strong>示例：</strong>60×40×30 cm、1 件、毛重 12 kg → 0.072 CBM，体积重 12 kg，计费重 12 kg。</p>
+          <p>算法开源在 GitHub（MIT 许可，可自取或改）：<a href="https://github.com/dongsheng123132/freight-chargeable-weight-calculator" rel="noopener" className="text-blue-600 hover:underline" target="_blank">freight-chargeable-weight-calculator</a>。</p>
           <p>需要按你的货型和地址报价，看 <Link href="/philippines-line/" className="text-blue-600 hover:underline">菲律宾专线</Link> 或 <Link href="/pricing/" className="text-blue-600 hover:underline">报价中心</Link>；报关和清关资料清单见 <Link href="/faq/" className="text-blue-600 hover:underline">常见问题</Link>。</p>
         </div>
       </section>
