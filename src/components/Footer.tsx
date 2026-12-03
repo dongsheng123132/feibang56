@@ -37,6 +37,7 @@ export default function Footer() {
               <li><Link href="/pricing" className="text-gray-300 hover:text-white transition-colors">报价中心</Link></li>
               <li><Link href="/faq" className="text-gray-300 hover:text-white transition-colors">常见问题</Link></li>
               <li><Link href="/news" className="text-gray-300 hover:text-white transition-colors">新闻资讯</Link></li>
+              <li><Link href="/tools/cbm-calculator/" className="text-gray-300 hover:text-white transition-colors">计费重计算器</Link></li>
               <li><Link href="/about" className="text-gray-300 hover:text-white transition-colors">关于我们</Link></li>
               <li><Link href="/contact" className="text-gray-300 hover:text-white transition-colors">联系我们</Link></li>
             </ul>
