@@ -13,7 +13,7 @@ export const dynamic = 'force-static'
 const aiAndSearchCrawlers = [
   // 通用搜索引擎
   'Baiduspider',
-  'Sogou web spider',
+  'Sogou',
   'YisouSpider',
   '360Spider',
   'Bingbot',
