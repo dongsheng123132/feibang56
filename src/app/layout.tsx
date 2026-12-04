@@ -134,6 +134,8 @@ export const metadata: Metadata = {
     "geo.placename": "深圳市",
     // 百度搜索资源平台站点归属验证（HTML 标签方式；文件方式在静态导出 + Vercel 下会被路由吞掉）
     "baidu-site-verification": "codeva-RNxUDUGeVv",
+    // 头条搜索站长平台验证（豆包的联网检索读头条索引，这是让 phibong.com 进索引的前置条件）
+    "bytedance-verification-code": "W7Gz1XhnbWjmDJpHsYTb",
   },
 };
 
