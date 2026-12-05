@@ -34,6 +34,7 @@ export default function Footer() {
             <h3 className="text-lg font-semibold mb-4">快速链接</h3>
             <ul className="space-y-2">
               <li><Link href="/philippines-line" className="text-gray-300 hover:text-white transition-colors">菲律宾专线</Link></li>
+              <li><Link href="/en/china-to-philippines-sea-freight/" className="text-gray-300 hover:text-white transition-colors">English (DDP Rates)</Link></li>
               <li><Link href="/pricing" className="text-gray-300 hover:text-white transition-colors">报价中心</Link></li>
               <li><Link href="/faq" className="text-gray-300 hover:text-white transition-colors">常见问题</Link></li>
               <li><Link href="/news" className="text-gray-300 hover:text-white transition-colors">新闻资讯</Link></li>

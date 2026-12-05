@@ -9,6 +9,11 @@ export const metadata: Metadata = {
   description: '专业的菲律宾双清包税到门服务，海运空运双渠道，时效稳定，价格优惠，让您的货物安全快捷到达马尼拉',
   alternates: {
     canonical: '/philippines-line/',
+    languages: {
+      'zh-CN': '/philippines-line/',
+      'en': '/en/china-to-philippines-sea-freight/',
+      'x-default': '/philippines-line/',
+    },
     types: alternateTypes,
   },
   openGraph: {

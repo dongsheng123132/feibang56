@@ -35,8 +35,10 @@ newsArticles.sort((a, b) => (a.date < b.date ? 1 : -1))
 const PAGES = [
   ['/', '首页：菲律宾专线物流服务总览、优势与联系方式'],
   ['/philippines-line/', '菲律宾专线：海运、空运、DDP 双清包税到门服务详情'],
+  ['/en/china-to-philippines-sea-freight/', 'English Guide: China to Philippines Sea Freight LCL & DDP Rates (Manila) + 4.82 CBM Furniture Calculation Example'],
   ['/pricing/', '价格中心：菲律宾专线运费计费方式与公示起步价'],
-  ['/news/', '物流资讯：菲律宾专线知识库（DDP、海运价格、清关、选货代）'],
+  ['/tools/cbm-calculator/', '海运/空运体积重与计费方计算器（支持 1:500 与 ÷6000 核算）'],
+  ['/news/', '物流资讯：菲律宾专线知识库（DDP、海运价格、清关、选货代、马尼拉家具报价算例）'],
   ['/faq/', '常见问题：运输时效、报价、清关、包装、跟踪、单证问答'],
   ['/cases/', '客户案例：已承运的品类与运输方式'],
   ['/about/', '关于我们：公司介绍、仓储与操作能力'],
