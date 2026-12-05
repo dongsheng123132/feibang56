@@ -6,8 +6,10 @@ import manilaSeaFreightCost from './manila-sea-freight-cost'
 import philippinesCustomsClearance from './philippines-customs-clearance'
 import howToChoosePhilippinesLine from './how-to-choose-philippines-line'
 import philippinesLineSelectionGuide2026 from './philippines-line-selection-guide-2026'
+import manilaFurnitureDdpQuoteExample from './manila-furniture-ddp-quote-example'
 
 const all: NewsArticle[] = [
+  manilaFurnitureDdpQuoteExample,
   philippinesLineSelectionGuide2026,
   philippinesDdpGuide,
   manilaSeaFreightCost,
