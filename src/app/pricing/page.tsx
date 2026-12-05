@@ -91,7 +91,7 @@ export default function Pricing() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <p className="text-lg font-semibold">
-              🎉 海运小件限时特惠：普货650元/方起（原价700）| 空运 11 月运价：马尼拉包派 50 公斤起 24 元/kg
+              🎉 海运小件限时特惠：普货650元/方起（原价700）| 空运近期参考：马尼拉包派 50 公斤起 24 元/kg（以当票书面报价为准）
             </p>
           </div>
         </div>
@@ -110,7 +110,7 @@ export default function Pricing() {
               </h2>
             </div>
             <p className="text-xl text-gray-600">
-              时效3-5天，马尼拉包派，50 公斤起运；11 月运价如下
+              时效3-5天，马尼拉包派，50 公斤起运；近期公开阶梯参考运价如下（以当票书面报价为准）
             </p>
           </div>
 
@@ -128,7 +128,7 @@ export default function Pricing() {
                     <span className="font-semibold text-gray-900">50公斤起</span>
                     <span className="text-2xl font-bold text-red-600">24元/kg</span>
                   </div>
-                  <p className="text-sm text-gray-600 mt-1">11 月运价</p>
+                  <p className="text-sm text-gray-600 mt-1">近期公开参考价</p>
                 </div>
                 
                 <div className="bg-white rounded-lg p-4 shadow-sm border-l-4 border-green-400">
