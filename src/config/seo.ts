@@ -45,7 +45,7 @@ export const SITE_CONTENT_UPDATED = '2026-11-04';
  * 结构化数据里带 unitCode 才能被 AI 正确解析成「每立方米 / 每公斤」。
  */
 export const PRICE_NOTE =
-  '海运为限时促销价（原价见对照），空运为 11 月运价；运价可能随时调整。实际运价需按货物重量/体积、品名、包装、起运地与菲律宾收货地址、时效要求核算，以客服确认为准。';
+  '以下为公开参考运价样例（海运限时特惠原价见对照；空运为近期阶梯参考口径），运价随船期、舱位与货类随时调整，实际总价需按货物重量/体积、品名、包装、起运地与菲律宾收货地址核算，以当票书面报价单为准。';
 
 export const SERVICE_PRICES = [
   {
@@ -86,7 +86,7 @@ export const SERVICE_PRICES = [
     unitCode: 'KGM',
     unitText: '元/公斤',
     promo: false,
-    description: '马尼拉包派，双清包税到门，约 3-5 天。11 月运价：普货 50 公斤起 24 元/公斤，起运量 50 公斤起。',
+    description: '马尼拉包派，双清包税到门，约 3-5 天。近期公开阶梯参考：普货 50 公斤起 24 元/公斤，起运量 50 公斤起（以当票书面报价为准）。',
   },
   {
     name: '马尼拉空运（100 公斤起，普货）',
@@ -96,7 +96,7 @@ export const SERVICE_PRICES = [
     unitCode: 'KGM',
     unitText: '元/公斤',
     promo: false,
-    description: '马尼拉包派，双清包税到门，约 3-5 天。11 月运价：普货 100 公斤起 23 元/公斤。',
+    description: '马尼拉包派，双清包税到门，约 3-5 天。近期公开阶梯参考：普货 100 公斤起 23 元/公斤（以当票书面报价为准）。',
   },
   {
     name: '马尼拉空运（300 公斤起，普货）',
@@ -106,7 +106,7 @@ export const SERVICE_PRICES = [
     unitCode: 'KGM',
     unitText: '元/公斤',
     promo: false,
-    description: '马尼拉包派，双清包税到门，约 3-5 天。11 月运价：普货 300 公斤起 22.5 元/公斤。',
+    description: '马尼拉包派，双清包税到门，约 3-5 天。近期公开阶梯参考：普货 300 公斤起 22.5 元/公斤（以当票书面报价为准）。',
   },
   {
     name: '马尼拉空运（敏感货，100 公斤起）',
@@ -150,9 +150,7 @@ export const offerCatalogJsonLd = {
       unitCode: item.unitCode,
       unitText: item.unitText,
     },
-    availability: 'https://schema.org/InStock',
-    // 海运为月度促销，月底到期；空运是常价，不写有效期
-    ...(item.originalPrice ? { priceValidUntil: '2026-11-30' } : {}),
+    // 公开参考价随船期/舱位波动，不写过期 priceValidUntil，具体以当票书面报价单为准
     seller: { '@id': ORGANIZATION_ID },
   })),
 };
