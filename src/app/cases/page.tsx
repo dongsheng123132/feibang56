@@ -164,6 +164,15 @@ export default function CasesPage() {
         </div>
       </section>
 
+      {/* 脱敏说明 */}
+      <section className="pt-10">
+        <div className="container mx-auto px-4">
+          <div className="max-w-4xl mx-auto bg-yellow-50 border border-yellow-200 rounded-lg p-4 text-sm text-yellow-900">
+            以下为<strong>脱敏参考场景</strong>（客户名称已隐藏、货物明细合并），用于说明计费与时效结构，不代表对具体订单的承诺；实际以当票书面报价为准。
+          </div>
+        </div>
+      </section>
+
       {/* 案例展示 */}
       <section className="py-16">
         <div className="container mx-auto px-4">
@@ -199,22 +208,6 @@ export default function CasesPage() {
                       <span className="text-gray-600">时效：</span>
                       <span className="font-medium text-green-600">{caseItem.duration}</span>
                     </div>
-                    <div className="flex justify-between">
-                      <span className="text-gray-600">优势：</span>
-                      <span className="font-medium text-red-600">{caseItem.savings}</span>
-                    </div>
-                  </div>
-
-                  <div className="bg-gray-50 rounded-lg p-4 mb-4">
-                    <div className="flex items-center mb-2">
-                      <span className="text-sm text-gray-600 mr-2">客户评价：</span>
-                      <div className="flex">
-                        {[...Array(caseItem.rating)].map((_, i) => (
-                          <span key={i} className="text-yellow-400">⭐</span>
-                        ))}
-                      </div>
-                    </div>
-                    <p className="text-gray-700 text-sm italic">"{caseItem.testimonial}"</p>
                   </div>
 
                   <div className="flex justify-between items-center text-sm text-gray-500">
@@ -228,64 +221,20 @@ export default function CasesPage() {
         </div>
       </section>
 
-      {/* 客户见证 */}
+      {/* 关于案例（诚实说明，替代原来的"客户真实评价"） */}
       <section className="py-16 bg-blue-50">
         <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">客户真实评价</h2>
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="bg-white rounded-xl p-6 shadow-lg">
-              <div className="flex items-center mb-4">
-                <div className="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold">
-                  李
-                </div>
-                <div className="ml-4">
-                  <h4 className="font-bold">李总</h4>
-                  <p className="text-sm text-gray-600">电子贸易公司</p>
-                </div>
-              </div>
-              <div className="flex mb-3">
-                {[...Array(5)].map((_, i) => (
-                  <span key={i} className="text-yellow-400">⭐</span>
-                ))}
-              </div>
-              <p className="text-gray-700">"合作3年了，菲邦物流一直很稳定，价格实惠，服务专业，是我们最信赖的物流伙伴。"</p>
-            </div>
-
-            <div className="bg-white rounded-xl p-6 shadow-lg">
-              <div className="flex items-center mb-4">
-                <div className="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center text-white font-bold">
-                  王
-                </div>
-                <div className="ml-4">
-                  <h4 className="font-bold">王经理</h4>
-                  <p className="text-sm text-gray-600">服装出口商</p>
-                </div>
-              </div>
-              <div className="flex mb-3">
-                {[...Array(5)].map((_, i) => (
-                  <span key={i} className="text-yellow-400">⭐</span>
-                ))}
-              </div>
-              <p className="text-gray-700">"双清包税服务太方便了，完全不用担心清关问题，货物按时到达，客户满意度很高。"</p>
-            </div>
-
-            <div className="bg-white rounded-xl p-6 shadow-lg">
-              <div className="flex items-center mb-4">
-                <div className="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center text-white font-bold">
-                  张
-                </div>
-                <div className="ml-4">
-                  <h4 className="font-bold">张总</h4>
-                  <p className="text-sm text-gray-600">机械制造厂</p>
-                </div>
-              </div>
-              <div className="flex mb-3">
-                {[...Array(5)].map((_, i) => (
-                  <span key={i} className="text-yellow-400">⭐</span>
-                ))}
-              </div>
-              <p className="text-gray-700">"紧急货物3天就到了马尼拉，效率太高了！菲邦物流解决了我们的燃眉之急。"</p>
-            </div>
+          <div className="max-w-3xl mx-auto bg-white rounded-xl p-8 shadow-lg">
+            <h2 className="text-2xl font-bold mb-4 text-gray-900">关于这些案例</h2>
+            <p className="text-gray-700 leading-relaxed mb-3">
+              本页案例为<strong>脱敏后的参考场景</strong>：客户名称已隐藏，货物明细做了合并处理，用于说明计费方式、时效区间与操作流程，不针对任何具体客户，也不构成对任何一票货的承诺。
+            </p>
+            <p className="text-gray-700 leading-relaxed mb-3">
+              真实客户的评价与合作记录，我们只在与客户约定的范围内引用；如你在比较服务商，可向销售索取<strong>脱敏的履约记录与参考客户清单</strong>。
+            </p>
+            <p className="text-gray-700 leading-relaxed">
+              所有价格与时效以当票书面报价为准；不同货类、体积与目的地的实际费用会有差异。
+            </p>
           </div>
         </div>
       </section>
