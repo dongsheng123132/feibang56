@@ -44,6 +44,26 @@
       "source": "https://www.phibong.com/news/philippines-outer-island-delivery/"
     },
     {
+      "question": "个人收货可以走双清包税吗？",
+      "answer": "通常可以，因为清关主体是包税方，个人收货人只需提供地址与联系人。但如果该批货需要正式进口或开正规税单，只能以公司主体（持有 BIR 税号）申报，个人无法办理。",
+      "source": "https://www.phibong.com/news/philippines-importer-qualification-and-tin/"
+    },
+    {
+      "question": "TIN 是什么？在哪里核验？",
+      "answer": "TIN 是菲律宾国税局（BIR）给纳税人发放的税务编号。核对方法：索取对方的税号证明文件，确认名称与提单收货人逐字一致，并核对分支代码（后三位）。如需更进一步的核验，可通过 BIR 的公开查询渠道或委托当地报关行复核。",
+      "source": "https://www.phibong.com/news/philippines-importer-qualification-and-tin/"
+    },
+    {
+      "question": "DDP 和 DDU 的区别大吗？",
+      "answer": "大。DDP 的税费已含在报价里，收货人签收时不再缴费，但拿不到正式进口税单；DDU 由收货方自行向海关申报缴税，可以拿到完整税单。选择取决于这批货后续是否需要做账、开票或退税。",
+      "source": "https://www.phibong.com/news/philippines-importer-qualification-and-tin/"
+    },
+    {
+      "question": "包税方低报价值，对收货人有影响吗？",
+      "answer": "有。申报价值会影响后续的税务记录、货物保险的赔付上限，以及被海关查验时补税责任的划分。建议在合同中约定申报口径（按实际成交价申报），并把这一项写进报价单。",
+      "source": "https://www.phibong.com/news/philippines-importer-qualification-and-tin/"
+    },
+    {
       "question": "菲律宾的增值税是多少？",
       "answer": "标准税率是 12%。进口环节的增值税由海关代征，计税基础是完税价格加上关税及其他依法应计入的费用，而不是单纯的货物成交价。",
       "source": "https://www.phibong.com/news/philippines-import-duty-vat-explained/"
