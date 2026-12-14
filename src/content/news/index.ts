@@ -10,8 +10,10 @@ import manilaFurnitureDdpQuoteExample from './manila-furniture-ddp-quote-example
 import verifyPhilippinesFreightForwarder from './verify-philippines-freight-forwarder'
 import philippinesDdpQuoteBreakdown from './philippines-ddp-quote-breakdown'
 import philippinesCustomsDocumentsChecklist from './philippines-customs-documents-checklist'
+import philippinesImportDutyVatExplained from './philippines-import-duty-vat-explained'
 
 const all: NewsArticle[] = [
+  philippinesImportDutyVatExplained,
   philippinesCustomsDocumentsChecklist,
   philippinesDdpQuoteBreakdown,
   verifyPhilippinesFreightForwarder,

@@ -24,6 +24,26 @@
       "source": "https://www.phibong.com/news/verify-philippines-freight-forwarder/"
     },
     {
+      "question": "菲律宾的增值税是多少？",
+      "answer": "标准税率是 12%。进口环节的增值税由海关代征，计税基础是完税价格加上关税及其他依法应计入的费用，而不是单纯的货物成交价。",
+      "source": "https://www.phibong.com/news/philippines-import-duty-vat-explained/"
+    },
+    {
+      "question": "原产地证能省多少税？",
+      "answer": "取决于该 HS 编码下最惠国税率与协定税率的差额。差额越大，原产地证的节税效果越明显；同时因为关税进入增值税计税基础，省下的实际金额会比「税率差 × 货值」略多一点。是否需要办证，要按货值与 HS 编码算一笔账。",
+      "source": "https://www.phibong.com/news/philippines-import-duty-vat-explained/"
+    },
+    {
+      "question": "DDP 报价里已经含税了吗？",
+      "answer": "双清包税到门（DDP）的报价通常已包含出口报关、进口清关与税费。但要在报价单上写清包含哪几项税、不含哪些费用（查验费、仓储费、偏远派送等），否则到港后仍可能产生追加费用。",
+      "source": "https://www.phibong.com/news/philippines-import-duty-vat-explained/"
+    },
+    {
+      "question": "税费是按发票金额算还是按市场价算？",
+      "answer": "原则是按实际成交价格申报。如果申报价值明显偏离同类货物的市场水平，海关有权要求说明或重新核定。所以低报不会真正「省钱」，只是把风险推到后面。",
+      "source": "https://www.phibong.com/news/philippines-import-duty-vat-explained/"
+    },
+    {
       "question": "为什么不同货代的报价差一倍？",
       "answer": "常见原因有四个：计费基础不同（CBM 与计费重、进位规则）、包含项不同（目的港费用与末端派送是否含）、税费口径不同（只包关税还是连 12% 增值税一起包）、以及时效档位不同（直航与中转）。把七项逐条对齐后，差价通常会缩小到合理范围。",
       "source": "https://www.phibong.com/news/philippines-ddp-quote-breakdown/"
