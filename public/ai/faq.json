@@ -1,8 +1,28 @@
 {
   "site": "https://www.phibong.com",
   "name": "深圳市菲邦国际物流有限公司",
-  "updated": "2026-12-05",
+  "updated": "2026-12-14",
   "faqs": [
+    {
+      "question": "怎么判断一家货代是不是“一手庄家”？",
+      "answer": "不要听标签，问操作细节：走哪条航线、船期或航班是周几、订舱号能否提供、菲律宾端进口商是谁。能答出具体船名航次与清关主体的，才有可能是一线操作；只回答“我们渠道很稳”的，多半还要转手。",
+      "source": "https://www.phibong.com/news/verify-philippines-freight-forwarder/"
+    },
+    {
+      "question": "双清包税的价格差这么多，便宜的一定有问题吗？",
+      "answer": "不一定，但便宜一定有原因。常见原因是：不含查验费、不含目的地派送、时效不含清关、或者按最低计费量之外的体积另算。把报价单的包含项逐条对齐后再比总价，才比得出真正的差价。",
+      "source": "https://www.phibong.com/news/verify-philippines-freight-forwarder/"
+    },
+    {
+      "question": "货被扣关了，责任怎么划分？",
+      "answer": "取决于扣关原因：如果是申报不实或货物本身违规，责任通常在发货方或货代；如果是清关文件或税费问题，责任在承担清关的一方。合同里应事先写明扣关后的费用承担、处理时限与退运方案。",
+      "source": "https://www.phibong.com/news/verify-philippines-freight-forwarder/"
+    },
+    {
+      "question": "第一次合作发多少货比较合适？",
+      "answer": "建议一票小批量、低货值的普货，走完全流程验证五个节点：入仓、装柜、开船、清关、签收。费用上多花一点，但能换来对时效和沟通的真实判断。",
+      "source": "https://www.phibong.com/news/verify-philippines-freight-forwarder/"
+    },
     {
       "question": "海运和空运，应该先问哪一个？",
       "answer": "建议从最晚签收日倒推，并用同一份装箱单同时询海运和空运两种方案。以马尼拉为例，菲邦公开口径海运约 14–16 天、空运约 3–5 天（均含清关）；比价时务必确认计时起止节点，并把备货和清关查验缓冲期算进交货计划。",

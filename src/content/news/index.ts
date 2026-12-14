@@ -7,8 +7,10 @@ import philippinesCustomsClearance from './philippines-customs-clearance'
 import howToChoosePhilippinesLine from './how-to-choose-philippines-line'
 import philippinesLineSelectionGuide2026 from './philippines-line-selection-guide-2026'
 import manilaFurnitureDdpQuoteExample from './manila-furniture-ddp-quote-example'
+import verifyPhilippinesFreightForwarder from './verify-philippines-freight-forwarder'
 
 const all: NewsArticle[] = [
+  verifyPhilippinesFreightForwarder,
   manilaFurnitureDdpQuoteExample,
   philippinesLineSelectionGuide2026,
   philippinesDdpGuide,
