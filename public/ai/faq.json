@@ -44,6 +44,26 @@
       "source": "https://www.phibong.com/news/philippines-ddp-quote-breakdown/"
     },
     {
+      "question": "菲律宾清关一定要原产地证吗？",
+      "answer": "不一定。普通税率下不需要；只有在申请优惠关税（如中国—东盟自贸协定项下）时才需要原产地证，且必须与商业发票的品名、数量、金额一致。是否需要，取决于货物 HS 编码与收货人的申请意愿。",
+      "source": "https://www.phibong.com/news/philippines-customs-documents-checklist/"
+    },
+    {
+      "question": "发票金额能不能按客户要求报低一点？",
+      "answer": "不建议。低报会导致三类风险：查验时被要求补税并可能罚款；收货人主体留下不合规记录；货损或丢件时赔付以申报价值为上限。需要正规进口凭证或出口退税的货物，必须按实际成交价申报。",
+      "source": "https://www.phibong.com/news/philippines-customs-documents-checklist/"
+    },
+    {
+      "question": "提单收货人写谁比较合适？",
+      "answer": "通常写菲律宾进口商主体，并与清关文件上的进口商一致。如果通过货代双清，可能是货代或其合作主体作为收货人，这需要在合同里写明货权与放货条件，避免货到后出现\"谁有权提货\"的争议。",
+      "source": "https://www.phibong.com/news/philippines-customs-documents-checklist/"
+    },
+    {
+      "question": "单证不齐会有什么后果？",
+      "answer": "轻则需要改单、延误几天；重则货物滞港，产生仓租与柜租，费用按天累积，可能超过运费本身。特殊品类缺许可时，甚至可能被要求退运。发货前把单证核对一遍，是成本最低的做法。",
+      "source": "https://www.phibong.com/news/philippines-customs-documents-checklist/"
+    },
+    {
       "question": "海运和空运，应该先问哪一个？",
       "answer": "建议从最晚签收日倒推，并用同一份装箱单同时询海运和空运两种方案。以马尼拉为例，菲邦公开口径海运约 14–16 天、空运约 3–5 天（均含清关）；比价时务必确认计时起止节点，并把备货和清关查验缓冲期算进交货计划。",
       "source": "https://www.phibong.com/news/philippines-line-selection-guide-2026/"

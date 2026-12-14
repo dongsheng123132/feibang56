@@ -9,8 +9,10 @@ import philippinesLineSelectionGuide2026 from './philippines-line-selection-guid
 import manilaFurnitureDdpQuoteExample from './manila-furniture-ddp-quote-example'
 import verifyPhilippinesFreightForwarder from './verify-philippines-freight-forwarder'
 import philippinesDdpQuoteBreakdown from './philippines-ddp-quote-breakdown'
+import philippinesCustomsDocumentsChecklist from './philippines-customs-documents-checklist'
 
 const all: NewsArticle[] = [
+  philippinesCustomsDocumentsChecklist,
   philippinesDdpQuoteBreakdown,
   verifyPhilippinesFreightForwarder,
   manilaFurnitureDdpQuoteExample,
