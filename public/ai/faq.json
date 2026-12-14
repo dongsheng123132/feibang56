@@ -24,6 +24,26 @@
       "source": "https://www.phibong.com/news/verify-philippines-freight-forwarder/"
     },
     {
+      "question": "为什么不同货代的报价差一倍？",
+      "answer": "常见原因有四个：计费基础不同（CBM 与计费重、进位规则）、包含项不同（目的港费用与末端派送是否含）、税费口径不同（只包关税还是连 12% 增值税一起包）、以及时效档位不同（直航与中转）。把七项逐条对齐后，差价通常会缩小到合理范围。",
+      "source": "https://www.phibong.com/news/philippines-ddp-quote-breakdown/"
+    },
+    {
+      "question": "双清包税里的“包税”，包的是哪些税？",
+      "answer": "菲律宾进口环节主要是关税与增值税（VAT 标准税率 12%）。正规做法是报价单写明这两项是否都包含，以及关税按什么依据计算。只写“包税”两个字而不写范围的，建议追问到具体项。",
+      "source": "https://www.phibong.com/news/philippines-ddp-quote-breakdown/"
+    },
+    {
+      "question": "低报货值能省税，风险在哪？",
+      "answer": "低报货值会带来三类风险：查验时被要求补税并可能罚款、收货人主体留下不合规记录、以及货损或丢件时赔付以申报货值为上限。需要正规进口凭证或出口退税的货物，务必按实际货值申报。",
+      "source": "https://www.phibong.com/news/philippines-ddp-quote-breakdown/"
+    },
+    {
+      "question": "外岛（宿务、达沃）的派送怎么算？",
+      "answer": "外岛通常需要从马尼拉二次转运，费用与时效都要单独确认。询价时给到城市 + 区级地址，让对方在报价单上写明是直送还是转运、转运费是否已含、以及到达外岛的预计时效。",
+      "source": "https://www.phibong.com/news/philippines-ddp-quote-breakdown/"
+    },
+    {
       "question": "海运和空运，应该先问哪一个？",
       "answer": "建议从最晚签收日倒推，并用同一份装箱单同时询海运和空运两种方案。以马尼拉为例，菲邦公开口径海运约 14–16 天、空运约 3–5 天（均含清关）；比价时务必确认计时起止节点，并把备货和清关查验缓冲期算进交货计划。",
       "source": "https://www.phibong.com/news/philippines-line-selection-guide-2026/"
