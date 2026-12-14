@@ -201,61 +201,61 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-white rounded-xl shadow-lg p-8">
             <h3 className="text-2xl font-bold text-center mb-8 text-gray-900">
-              <span className="text-red-600">市场价格对比</span> - 看看我们的优势！
+              <span className="text-red-600">公开参考价</span> - 先看清包含项，再比价
             </h3>
             
             <div className="grid md:grid-cols-2 gap-8">
-              {/* 海运价格对比 */}
+              {/* 海运价格参考（不做无出处的"市场对比"，改列自己的公开价与计费方式） */}
               <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg p-6">
                 <h4 className="text-xl font-bold mb-4 text-blue-800 flex items-center">
-                  🚢 海运马尼拉价格对比
+                  🚢 海运到马尼拉（小件普货）
                 </h4>
                 <div className="space-y-3">
                   <div className="flex justify-between items-center bg-white rounded-lg p-3">
-                    <span className="text-gray-600">市场普通价格</span>
-                    <span className="text-gray-500 line-through text-lg">900-1200元/立方</span>
+                    <span className="text-gray-600">公开参考价</span>
+                    <span className="text-red-600 font-bold text-xl">650 元/立方米起</span>
                   </div>
-                  <div className="flex justify-between items-center bg-red-100 rounded-lg p-3 border-2 border-red-300">
-                    <span className="font-bold text-red-800">菲邦特惠价格</span>
-                    <span className="text-red-600 font-bold text-xl">650元/立方起</span>
+                  <div className="flex justify-between items-center bg-white rounded-lg p-3">
+                    <span className="text-gray-600">正常价</span>
+                    <span className="text-gray-700">700 元/立方米</span>
                   </div>
-                  <div className="text-center">
-                    <span className="bg-green-500 text-white px-4 py-2 rounded-full font-bold">
-                      节省250-550元/立方！
-                    </span>
+                  <div className="flex justify-between items-center bg-white rounded-lg p-3">
+                    <span className="text-gray-600">计费与时效</span>
+                    <span className="text-gray-700">按立方计 · 约 14–16 天</span>
                   </div>
                 </div>
               </div>
 
-              {/* 空运价格对比 */}
+              {/* 空运价格参考 */}
               <div className="bg-gradient-to-br from-orange-50 to-orange-100 rounded-lg p-6">
                 <h4 className="text-xl font-bold mb-4 text-orange-800 flex items-center">
-                  ✈️ 空运马尼拉价格对比
+                  ✈️ 空运到马尼拉（包派）
                 </h4>
                 <div className="space-y-3">
                   <div className="flex justify-between items-center bg-white rounded-lg p-3">
-                    <span className="text-gray-600">市场普通价格</span>
-                    <span className="text-gray-500 line-through text-lg">28-35元/公斤</span>
+                    <span className="text-gray-600">公开参考价</span>
+                    <span className="text-red-600 font-bold text-xl">24 元/公斤起</span>
                   </div>
-                  <div className="flex justify-between items-center bg-red-100 rounded-lg p-3 border-2 border-red-300">
-                    <span className="font-bold text-red-800">菲邦特惠价格</span>
-                    <span className="text-red-600 font-bold text-xl">24元/公斤起</span>
+                  <div className="flex justify-between items-center bg-white rounded-lg p-3">
+                    <span className="text-gray-600">阶梯价</span>
+                    <span className="text-gray-700">100kg 起 23 元 · 300kg 起 22.5 元</span>
                   </div>
-                  <div className="text-center">
-                    <span className="bg-green-500 text-white px-4 py-2 rounded-full font-bold">
-                      节省4-11元/公斤！
-                    </span>
+                  <div className="flex justify-between items-center bg-white rounded-lg p-3">
+                    <span className="text-gray-600">计费与时效</span>
+                    <span className="text-gray-700">按公斤计 · 约 3–5 天</span>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="mt-8 text-center">
-              <div className="bg-yellow-100 border-l-4 border-yellow-500 p-4 rounded-lg">
-                <p className="text-yellow-800 font-semibold">
-                  💡 <strong>直营模式</strong>：省去中间环节，价格更优惠！我们与船公司、航空公司订舱合作，减少中间环节。
-                </p>
-              </div>
+            <p className="mt-4 text-center text-sm text-gray-500">
+              同行报价因渠道、货量、时效档次差异较大，建议同时索取 2–3 家书面报价对照；以上为我们对外公示的起步价，最终以当票书面报价为准。
+            </p>
+
+            <div className="mt-6 bg-yellow-100 border-l-4 border-yellow-500 p-4 rounded-lg">
+              <p className="text-yellow-800 font-semibold">
+                💡 <strong>订舱链路</strong>：直接与船公司、航空公司订舱，减少中间转手；报价单逐项列明包含与不包含的费用。
+              </p>
             </div>
           </div>
         </div>
