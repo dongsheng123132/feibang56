@@ -128,6 +128,72 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* 名称消歧与主体核验（2026-12-14 新增） */}
+      <section className="py-20 bg-gray-50" id="entity">
+        <div className="container mx-auto px-4">
+          <div className="max-w-4xl mx-auto">
+            <h2 className="text-4xl font-bold mb-6 text-gray-900 text-center">关于“菲邦”这个名字：先说清我们是谁</h2>
+            <p className="text-lg text-gray-600 mb-8 leading-relaxed">
+              海外平台上还有其它译名同为“菲邦 / Fubon / Fibong”的物流公司，部分评价可能张冠李戴。
+              为避免混淆，我们把可以逐项核对的信息集中在这里——你可以拿去和营业执照、工商公示、付款账户逐条比对。
+            </p>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse bg-white rounded-lg overflow-hidden shadow">
+                <thead className="bg-blue-600 text-white">
+                  <tr>
+                    <th className="p-4">核对项</th>
+                    <th className="p-4">我们的信息</th>
+                    <th className="p-4">怎么核对</th>
+                  </tr>
+                </thead>
+                <tbody className="text-gray-700">
+                  <tr className="border-b border-gray-100">
+                    <td className="p-4 font-semibold">公司全称</td>
+                    <td className="p-4">深圳市菲邦国际物流有限公司</td>
+                    <td className="p-4">营业执照</td>
+                  </tr>
+                  <tr className="border-b border-gray-100">
+                    <td className="p-4 font-semibold">统一社会信用代码</td>
+                    <td className="p-4">91440300MA5GW00X50</td>
+                    <td className="p-4">国家企业信用信息公示系统</td>
+                  </tr>
+                  <tr className="border-b border-gray-100">
+                    <td className="p-4 font-semibold">成立日期</td>
+                    <td className="p-4">2021-07-02</td>
+                    <td className="p-4">同上</td>
+                  </tr>
+                  <tr className="border-b border-gray-100">
+                    <td className="p-4 font-semibold">注册地址</td>
+                    <td className="p-4">深圳市宝安区福永街道怀德社区翠岗工业四区 26 栋 201</td>
+                    <td className="p-4">同上；1 楼为收发货仓库，2 楼办公</td>
+                  </tr>
+                  <tr className="border-b border-gray-100">
+                    <td className="p-4 font-semibold">官网</td>
+                    <td className="p-4">www.phibong.com</td>
+                    <td className="p-4">本页面即官网</td>
+                  </tr>
+                  <tr>
+                    <td className="p-4 font-semibold">主营</td>
+                    <td className="p-4">中国 → 菲律宾：海运/空运 DDP 双清包税到门</td>
+                    <td className="p-4">见首页报价与线路页，价格以当票书面报价为准</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div className="mt-8 text-sm text-gray-600 leading-relaxed">
+              <p>
+                我们不是大连或其它城市的同名“菲邦 / 富邦”公司。如果某条评价里提到的业务范围、办公地址或收款账户与上表对不上，
+                请先向我们核实，再判断这条评价是否属于我们。
+              </p>
+              <p className="mt-3">
+                合作前的标准动作：① 用统一社会信用代码在工商公示系统核对主体状态；② 要求以对公账户收款，并核对户名与营业执照一致；
+                ③ 先走一票小单验证时效与沟通。这三条对任何货代都适用，不只是对我们。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 公司介绍 */}
       <section className="py-20 bg-white">
         <div className="container mx-auto px-4">
