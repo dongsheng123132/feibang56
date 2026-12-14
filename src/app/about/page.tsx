@@ -296,17 +296,15 @@ export default function AboutPage() {
             <h2 className="text-4xl font-bold mb-8 text-gray-900">服务承诺</h2>
             <div className="grid md:grid-cols-2 gap-8">
               <div className="bg-gradient-to-br from-blue-500 to-blue-600 text-white p-8 rounded-xl">
-                <h3 className="text-2xl font-bold mb-4">价格承诺</h3>
+                <h3 className="text-2xl font-bold mb-4">价格口径</h3>
                 <p className="text-lg">
-                  作为直营服务商，我们提供有竞争力的价格，
-                  如发现同等服务更低价格，我们将匹配并给予额外优惠。
+                  公开参考价在价格中心页公示：海运小件双清包税到门按立方米、空运按公斤阶梯报价。最终运价以当票书面报价单为准，不做无法核对的价格承诺。
                 </p>
               </div>
               <div className="bg-gradient-to-br from-green-500 to-green-600 text-white p-8 rounded-xl">
                 <h3 className="text-2xl font-bold mb-4">服务承诺</h3>
                 <p className="text-lg">
-                  7×24小时客服支持，全程跟踪服务，
-                  如因我方原因造成延误，将承担相应责任并给予补偿。
+                  客服电话/微信 18665996202，工作时间周一至周五 9:00–18:00、周六 9:00–17:00；货物状态凭运单号联系客服核对，延误处理按合同约定执行。
                 </p>
               </div>
             </div>

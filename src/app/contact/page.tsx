@@ -19,6 +19,13 @@ export const metadata: Metadata = {
   },
 }
 
+const contactFaqs: [string, string][] = [
+  ['询价时需要提供哪些信息？', '请提供：货物类型（普货/敏感货/特殊货）、重量与体积、菲律宾收货城市与地址、时效要求。表单中「货物类型、重量、体积、详细需求」即按此顺序填写，信息越完整，报价回复越准确。'],
+  ['客服什么时候回复？', '工作时间周一至周五 9:00–18:00、周六 9:00–17:00（周日休息，节假日请提前预约）。工作时间内回复咨询与报价需求；紧急货物可通过电话/微信 18665996202 直接联系。'],
+  ['在线留言表提交后会怎样？', '表单会在您的浏览器里整理成邮件草稿并打开邮件客户端，收件人为客服邮箱 506282956@qq.com，您补充附件后自行发送。页面本身不会直接发送、也不会保存您的信息，请以邮件发出为准。'],
+  ['怎么查我的货物状态？', '网站暂不提供运单号自助查询。请凭运单号、发货日期和收货城市联系客服（电话/微信 18665996202，邮箱 506282956@qq.com）核对当前节点。'],
+];
+
 export default function Contact() {
   return (
     <div className="min-h-screen">
@@ -145,7 +152,7 @@ export default function Contact() {
               在线留言
             </h2>
             <p className="text-xl text-gray-600">
-              留下您的联系方式和需求，我们将在24小时内主动联系您
+              留下您的联系方式和需求，客服将在工作时间内回复（周一至周五 9:00–18:00，周六 9:00–17:00）
             </p>
           </div>
 
@@ -345,7 +352,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <h4 className="font-semibold text-gray-900 mb-1">快速响应</h4>
-                    <p className="text-gray-600 text-sm">24小时内回复您的咨询，工作时间内1小时快速响应</p>
+                    <p className="text-gray-600 text-sm">工作时间内回复您的咨询与报价需求</p>
                   </div>
                 </div>
 
@@ -355,7 +362,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <h4 className="font-semibold text-gray-900 mb-1">透明报价</h4>
-                    <p className="text-gray-600 text-sm">提供详细的费用明细，无隐藏费用，让您明明白白消费</p>
+                    <p className="text-gray-600 text-sm">报价单逐项列明包含与不含的费用，实际总价以当票书面报价为准</p>
                   </div>
                 </div>
 
@@ -374,8 +381,8 @@ export default function Contact() {
                     <span className="text-green-600 font-bold text-sm">4</span>
                   </div>
                   <div>
-                    <h4 className="font-semibold text-gray-900 mb-1">全程跟踪</h4>
-                    <p className="text-gray-600 text-sm">提供货物全程跟踪服务，让您随时了解货物状态</p>
+                    <h4 className="font-semibold text-gray-900 mb-1">状态核对</h4>
+                    <p className="text-gray-600 text-sm">凭运单号联系客服核对当前节点；网站暂不提供自助查询，节点含义见货物跟踪说明页</p>
                   </div>
                 </div>
               </div>
@@ -383,6 +390,35 @@ export default function Contact() {
           </div>
         </div>
       </section>
+
+      <section className="py-20 bg-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-bold text-center mb-10 text-gray-900">常见问题</h2>
+          <div className="space-y-6">
+            {contactFaqs.map(([q, a]) => (
+              <div key={q}>
+                <h3 className="text-lg font-bold text-gray-900 mb-2">{q}</h3>
+                <p className="text-gray-700 leading-relaxed">{a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: contactFaqs.map(([q, a]) => ({
+              '@type': 'Question',
+              name: q,
+              acceptedAnswer: { '@type': 'Answer', text: a },
+            })),
+          }).replace(/</g, '\\u003c'),
+        }}
+      />
     </div>
   )
 }

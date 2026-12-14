@@ -3,7 +3,7 @@ import Image from 'next/image'
 import type { Metadata } from 'next'
 import { Truck, Ship, Plane, Shield, Clock, Award, Phone, ArrowRight, CheckCircle } from 'lucide-react'
 import { OSS_IMAGES } from '@/config/oss'
-import { baseOpenGraph, SITE_URL, WEBSITE_ID, alternateTypes } from '@/config/seo'
+import { baseOpenGraph, SITE_URL, WEBSITE_ID, alternateTypes, promoText } from '@/config/seo'
 import company1 from '../../public/company-1.jpg'
 import company2 from '../../public/company-2.jpg'
 import company3 from '../../public/company-3.jpg'
@@ -35,6 +35,13 @@ const homeJsonLd = {
   dateModified: '2026-11-05',
   primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE_URL}/logo.jpg` },
 }
+
+const homeFaqs: [string, string][] = [
+  ['菲邦国际物流是做什么的？', '深圳市菲邦国际物流有限公司（统一社会信用代码 91440300MA5GW00X50，2021-07-02 成立）提供中国到菲律宾的海运与空运专线，DDP 双清包税到门：代办中国出口报关与菲律宾进口清关、代缴关税增值税并派送到门。'],
+  ['海运和空运到马尼拉要多久？', '海运约 14–16 天、空运约 3–5 天（含清关）。宿务、达沃、怡朗等外岛还需加国内段转运与派送时间，具体以当票报价单为准。'],
+  ['运费怎么收费、哪里能看参考价？', `海运小件按立方米计价、空运按公斤阶梯计价。公开参考价见价格中心：海运普货 ${promoText(650, 700)}，空运普货 50 公斤起 24 元/公斤；所有价格随船期、舱位与货类调整，最终以当票书面报价单为准。`],
+  ['怎么联系客服询价或查货？', '客服电话/微信 18665996202（微信同号 SGLYwjm），邮箱 506282956@qq.com，工作时间周一至周五 9:00–18:00、周六 9:00–17:00。查货凭运单号联系客服核对，网站暂不提供运单号自助查询。'],
+];
 
 export default function Home() {
   return (
@@ -351,10 +358,23 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <section className="py-20 bg-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-bold text-center mb-10 text-gray-900">常见问题</h2>
+          <div className="space-y-6">
+            {homeFaqs.map(([q, a]) => (
+              <div key={q}>
+                <h3 className="text-lg font-bold text-gray-900 mb-2">{q}</h3>
+                <p className="text-gray-700 leading-relaxed">{a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
       <section className="py-20 bg-blue-600 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl font-bold mb-4">立即获取专业物流服务</h2>
-          <p className="text-xl mb-8">直营对接，价格更优，服务更专业</p>
+          <p className="text-xl mb-8">公开参考价见价格中心，实际运价以当票书面报价单为准</p>
           <div className="flex flex-col md:flex-row justify-center items-center gap-8">
             <div className="flex flex-col md:flex-row gap-6">
               <Link
@@ -387,7 +407,7 @@ export default function Home() {
           <div className="mt-8 flex flex-wrap justify-center gap-6 text-sm">
             <div className="flex items-center gap-2">
               <Phone className="h-4 w-4" />
-              <span>24小时客服热线：18665996202</span>
+              <span>客服电话/微信：18665996202（周一至周五 9:00–18:00，周六 9:00–17:00）</span>
             </div>
             <div className="flex items-center gap-2">
                <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
@@ -398,6 +418,20 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: homeFaqs.map(([q, a]) => ({
+              '@type': 'Question',
+              name: q,
+              acceptedAnswer: { '@type': 'Answer', text: a },
+            })),
+          }).replace(/</g, '\\u003c'),
+        }}
+      />
     </div>
   )
 }

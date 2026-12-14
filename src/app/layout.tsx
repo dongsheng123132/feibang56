@@ -20,7 +20,7 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
-const siteDescription = "深圳市菲邦国际物流有限公司，专注菲律宾专线物流服务，提供海运、空运DDP双清包税到门服务，时效稳定，价格优惠。联系电话：18665996202";
+const siteDescription = "深圳市菲邦国际物流有限公司：深圳到马尼拉海运/空运DDP双清包税到门，海运约14–16天、空运约3–5天，公开参考价见价格中心，电话/微信18665996202。";
 
 /** AI/搜索引擎抓取指令：允许全文摘引（默认只给 ~160 字摘要，AI 就没法引用完整答案） */
 const robotsDirectives: Metadata["robots"] = {

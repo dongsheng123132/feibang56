@@ -241,7 +241,7 @@ export default function FAQPage() {
             <div className="bg-white rounded-xl p-6 shadow-lg">
               <div className="text-4xl mb-4">💬</div>
               <h3 className="text-xl font-bold mb-2">微信咨询</h3>
-              <p className="text-gray-600 mb-4">24小时在线服务</p>
+              <p className="text-gray-600 mb-4">工作时间内回复（周一至周五 9:00–18:00，周六 9:00–17:00）</p>
               <div className="mb-4 flex justify-center">
                 <Image
                   src={OSS_IMAGES.wechatQR}
@@ -260,7 +260,7 @@ export default function FAQPage() {
             <div className="bg-white rounded-xl p-6 shadow-lg">
               <div className="text-4xl mb-4">📧</div>
               <h3 className="text-xl font-bold mb-2">邮件咨询</h3>
-              <p className="text-gray-600 mb-4">24小时内回复</p>
+              <p className="text-gray-600 mb-4">工作时间内回复咨询与报价需求</p>
               <a href="mailto:506282956@qq.com" className="text-blue-600 font-bold text-lg">
                 506282956@qq.com
               </a>
