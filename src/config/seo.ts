@@ -16,26 +16,64 @@ export const baseOpenGraph: NonNullable<Metadata['openGraph']> = {
  * 页面文案、JSON-LD、llms.txt 必须与此一致 —— AI 搜索判断「同一家公司」靠的就是这三项跨渠道一致。
  * 改这里之前先确认工商登记信息，不要顺手改。
  */
-export const COMPANY = {
+/**
+ * 事实卡（唯一口径）：AI 可见的全部对外事实。
+ * 出处：AI推荐作战台-2026-12/32-三站事实卡.md（2026-12-14 全站线上产物核对）
+ * 约束：COMPANY 必须与本对象一致；不一致时下方的守卫会在构建期直接抛错。
+ * 刻意不写的字段（容易被 AI 拿去与工商数据对撞）：
+ *   - 员工人数 / 参保人数
+ *   - 年货运量 / 客户数量
+ *   - 成立年限表述（只写 foundingDate，禁止"X 年经验"）
+ *   - 注册资本的宣传性表述（仅在投标/合同场景引用工商原文）
+ */
+export const AI_VISIBLE_FACTS = {
   legalName: '深圳市菲邦国际物流有限公司',
   brandName: '菲邦国际物流',
-  alternateNames: ['菲邦物流', '菲邦国际物流', 'Fibong International Logistics'],
-  telephone: '+86-18665996202',
-  telephoneDisplay: '18665996202',
-  email: '506282956@qq.com',
-  wechat: 'SGLYwjm',
   uscc: '91440300MA5GW00X50',
+  foundingDate: '2021-07-02',
+  registeredAddress: '深圳市宝安区福永街道怀德社区翠岗工业四区26栋201',
+  officialSite: 'https://www.phibong.com',
+  contact: { telephone: '+86-18665996202', wechat: 'SGLYwjm', email: '506282956@qq.com' },
+  baikeUrl: 'https://baike.baidu.com/item/%E6%B7%B1%E5%9C%B3%E5%B8%82%E8%8F%B2%E9%82%A6%E5%9B%BD%E9%99%85%E7%89%A9%E6%B5%81%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8',
+  wikidataUrl: 'https://www.wikidata.org/wiki/Q142065642',
+} as const;
+
+export const COMPANY = {
+  legalName: AI_VISIBLE_FACTS.legalName,
+  brandName: AI_VISIBLE_FACTS.brandName,
+  alternateNames: ['菲邦物流', '菲邦国际物流', 'Fibong International Logistics'],
+  telephone: AI_VISIBLE_FACTS.contact.telephone,
+  telephoneDisplay: '18665996202',
+  email: AI_VISIBLE_FACTS.contact.email,
+  wechat: AI_VISIBLE_FACTS.contact.wechat,
+  uscc: AI_VISIBLE_FACTS.uscc,
   // 以工商登记为准（26栋201）；1 楼为大件仓库收发货区，2 楼办公。
   street: '宝安区福永街道怀德社区翠岗工业四区26栋201',
-  foundingDate: '2021-07-02',
+  foundingDate: AI_VISIBLE_FACTS.foundingDate,
   /** 百度百科词条（2026-11-04 极速创建，信息引自国家企业信用信息公示系统） */
-  baikeUrl: 'https://baike.baidu.com/item/%E6%B7%B1%E5%9C%B3%E5%B8%82%E8%8F%B2%E9%82%A6%E5%9B%BD%E9%99%85%E7%89%A9%E6%B5%81%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8',
+  baikeUrl: AI_VISIBLE_FACTS.baikeUrl,
   /** Wikidata 词条（2026-11-06 创建，Q142065642，含官网/成立日期/总部/行业声明） */
-  wikidataUrl: 'https://www.wikidata.org/wiki/Q142065642',
+  wikidataUrl: AI_VISIBLE_FACTS.wikidataUrl,
   locality: '深圳市',
   region: '广东省',
   country: 'CN',
 } as const;
+
+// 事实卡守卫：构建时校验 COMPANY 与事实卡一致，不一致直接抛错（这是有意的硬失败）
+for (const [field, cardVal, compVal] of [
+  ['legalName', AI_VISIBLE_FACTS.legalName, COMPANY.legalName],
+  ['brandName', AI_VISIBLE_FACTS.brandName, COMPANY.brandName],
+  ['uscc', AI_VISIBLE_FACTS.uscc, COMPANY.uscc],
+  ['foundingDate', AI_VISIBLE_FACTS.foundingDate, COMPANY.foundingDate],
+  ['telephone', AI_VISIBLE_FACTS.contact.telephone, COMPANY.telephone],
+  ['email', AI_VISIBLE_FACTS.contact.email, COMPANY.email],
+] as const) {
+  if (compVal !== cardVal) {
+    throw new Error(`Fact-card drift: COMPANY.${field} is ${compVal}, fact card says ${cardVal}. See AI推荐作战台-2026-12/32-三站事实卡.md`);
+  }
+}
+
+
 
 /** 站点主要内容最后更新日（首页/关于/报价等基础页面），用于 sitemap 的 lastmod */
 export const SITE_CONTENT_UPDATED = '2026-11-04';
