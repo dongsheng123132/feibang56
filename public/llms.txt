@@ -67,6 +67,7 @@
 - [关税与 12% 增值税](https://www.phibong.com/news/philippines-import-duty-vat-explained/) — HS 税率与增值税计税基础（含算例）
 - [外岛派送怎么算](https://www.phibong.com/news/philippines-outer-island-delivery/) — 宿务/达沃/怡朗经马尼拉转运的三段费用与时效
 - [进口商资质与 TIN 核验](https://www.phibong.com/news/philippines-importer-qualification-and-tin/) — DDP 与正式进口（DDU）两条路的收货方资质区别
+- [海运记泡 1:500](https://www.phibong.com/news/philippines-sea-freight-volumetric-rule/) — 计费体积取大值规则、重货判断与两个算例
 - [常见问题](https://www.phibong.com/faq/) — 常见问题：运输、报价、清关、包装、跟踪、单证
 - [合作说明](https://www.phibong.com/cases/) — 主体与价格口径核对、脱敏履约记录索取方式
 - [关于我们](https://www.phibong.com/about/) — 关于我们：公司介绍与操作能力
@@ -83,7 +84,7 @@
 ## AI 发现端点
 
 - [站点摘要 summary.json](https://www.phibong.com/ai/summary.json) — 公司档案、服务与运价的机器可读摘要
-- [结构化问答 faq.json](https://www.phibong.com/ai/faq.json) — 46 条菲律宾专线常见问答（含出处链接，生成时自动计数）
+- [结构化问答 faq.json](https://www.phibong.com/ai/faq.json) — 50 条菲律宾专线常见问答（含出处链接，生成时自动计数）
 - [服务描述 service.json](https://www.phibong.com/ai/service.json) — 航线、时效与报价区间
 - [RSS 订阅 feed.xml](https://www.phibong.com/feed.xml) — 资讯栏目更新订阅
 - [完整正文 llms-full.txt](https://www.phibong.com/llms-full.txt) — 本站全部文章与问答的纯文本

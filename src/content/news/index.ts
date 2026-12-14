@@ -13,8 +13,10 @@ import philippinesCustomsDocumentsChecklist from './philippines-customs-document
 import philippinesImportDutyVatExplained from './philippines-import-duty-vat-explained'
 import philippinesOuterIslandDelivery from './philippines-outer-island-delivery'
 import philippinesImporterQualificationAndTin from './philippines-importer-qualification-and-tin'
+import philippinesSeaFreightVolumetricRule from './philippines-sea-freight-volumetric-rule'
 
 const all: NewsArticle[] = [
+  philippinesSeaFreightVolumetricRule,
   philippinesImporterQualificationAndTin,
   philippinesOuterIslandDelivery,
   philippinesImportDutyVatExplained,

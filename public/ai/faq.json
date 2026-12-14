@@ -24,6 +24,26 @@
       "source": "https://www.phibong.com/news/verify-philippines-freight-forwarder/"
     },
     {
+      "question": "1:500 里的 500 代表什么？",
+      "answer": "代表 1 CBM 最多对应 500 kg 毛重。计费体积 = max（实测 CBM，毛重 kg÷500）；毛重折算值更大时，超出部分按体积计费，行话称“记泡”。",
+      "source": "https://www.phibong.com/news/philippines-sea-freight-volumetric-rule/"
+    },
+    {
+      "question": "怎么判断我的货会不会记泡？",
+      "answer": "用一个数判断：单方重量 = 总毛重（kg）÷ 总方数（CBM）。大于 500 即触发记泡。家具里的石材、大理石、纯铁艺、不锈钢设备最容易触发；服装、轻体包装玩具一般按方计。",
+      "source": "https://www.phibong.com/news/philippines-sea-freight-volumetric-rule/"
+    },
+    {
+      "question": "空运的 ÷6000 和海运 1:500 能互换吗？",
+      "answer": "不能。海运把重量折算成体积（毛重÷500 得 CBM），空运把体积折算成重量（cm³÷6000 或÷5000 得体积重 kg），方向相反、单位不同，询价时分别确认。",
+      "source": "https://www.phibong.com/news/philippines-sea-freight-volumetric-rule/"
+    },
+    {
+      "question": "被记泡多收的费用能避免吗？",
+      "answer": "记泡本身是舱位成本规则，无法通过谈判取消；能避免的是报价阶段的误判——询价时给出毛重与包装尺寸，要求按取大值报总价，并在报价单上写明记泡系数，避免到仓复尺后临时加价。",
+      "source": "https://www.phibong.com/news/philippines-sea-freight-volumetric-rule/"
+    },
+    {
       "question": "外岛派送比马尼拉贵多少？",
       "answer": "取决于路径与货量，没有统一比例。差别主要来自两段：马尼拉到外岛的国内运输（按方或按公斤计），以及外岛末端派送（含卸货与偏远区加价）。要拿到具体数字，必须给到城市加区级地址、体积重量与是否卸货。",
       "source": "https://www.phibong.com/news/philippines-outer-island-delivery/"
