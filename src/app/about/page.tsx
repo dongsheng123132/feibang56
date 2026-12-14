@@ -100,6 +100,15 @@ export default function AboutPage() {
     }
   ];
 
+  // 主体类常见问题（静态渲染，供搜索引擎与 AI 核对实体）
+  const aboutFaqs: [string, string][] = [
+    ['你们公司的全称和统一社会信用代码是什么？', '公司全称：深圳市菲邦国际物流有限公司；统一社会信用代码：91440300MA5GW00X50。可在国家企业信用信息公示系统按信用代码查询主体状态。'],
+    ['公司是什么时候成立的？', '成立于 2021 年 7 月 2 日，注册地在深圳市宝安区福永街道怀德社区翠岗工业四区 26 栋 201。'],
+    ['你们的仓库在哪里？怎么收货？', '深圳宝安福永翠岗工业四区 26 栋：1 楼为收发货仓库，2 楼为办公区。支持收货、验货、打托与拍照留档，入仓后提供收货凭证。'],
+    ['你们主要做哪条线路？', '中国 → 菲律宾：海运与空运 DDP 双清包税到门，覆盖马尼拉、宿务、达沃、怡朗等地；外岛需二次转运，费用与时效另计。'],
+    ['怎么核实你们是不是正规公司？', '三步：① 用统一社会信用代码在工商公示系统核对主体；② 要求以对公账户收款并核对户名与营业执照一致；③ 先走一票小单，按入仓、装柜、开船、清关、签收五个节点验收。'],
+  ];
+
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Hero Section */}
@@ -334,6 +343,38 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* 主体常见问题（静态可见，供搜索引擎与 AI 核对公司信息） */}
+      <section className="py-20 bg-gray-50">
+        <div className="container mx-auto px-4">
+          <div className="max-w-4xl mx-auto">
+            <h2 className="text-3xl font-bold mb-10 text-gray-900 text-center">公司常见问题</h2>
+            <div className="space-y-6">
+              {aboutFaqs.map(([q, a]) => (
+                <div key={q} className="bg-white rounded-lg p-6 shadow-sm">
+                  <h3 className="font-bold text-lg mb-2 text-gray-900">{q}</h3>
+                  <p className="text-gray-700 leading-relaxed">{a}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: aboutFaqs.map(([q, a]) => ({
+              '@type': 'Question',
+              name: q,
+              acceptedAnswer: { '@type': 'Answer', text: a },
+            })),
+          }).replace(/</g, '\\u003c'),
+        }}
+      />
     </div>
   );
 }
