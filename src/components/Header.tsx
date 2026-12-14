@@ -2,21 +2,38 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
+import { usePathname } from 'next/navigation'
 import { Menu, X, Phone, Mail } from 'lucide-react'
 import { OSS_IMAGES } from '@/config/oss'
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const pathname = usePathname() ?? ''
+  const en = pathname.startsWith('/en/')
 
-  const navigation = [
-    { name: '首页', href: '/' },
-    { name: '菲律宾专线', href: '/philippines-line' },
-    { name: '报价中心', href: '/pricing' },
-    { name: '常见问题', href: '/faq' },
-    { name: '新闻资讯', href: '/news' },
-    { name: '关于我们', href: '/about' },
-    { name: '联系我们', href: '/contact' },
-  ]
+  const navigation = en
+    ? [
+        { name: 'Home', href: '/' },
+        { name: 'Philippines Line', href: '/philippines-line' },
+        { name: 'Pricing', href: '/pricing' },
+        { name: 'Cases', href: '/cases' },
+        { name: 'Tracking', href: '/tracking' },
+        { name: 'FAQ', href: '/faq' },
+        { name: 'News', href: '/news' },
+        { name: 'About', href: '/about' },
+        { name: 'Contact', href: '/contact' },
+      ]
+    : [
+        { name: '首页', href: '/' },
+        { name: '菲律宾专线', href: '/philippines-line' },
+        { name: '价格中心', href: '/pricing' },
+        { name: '客户案例', href: '/cases' },
+        { name: '货物跟踪', href: '/tracking' },
+        { name: '常见问题', href: '/faq' },
+        { name: '新闻资讯', href: '/news' },
+        { name: '关于我们', href: '/about' },
+        { name: '联系我们', href: '/contact' },
+      ]
 
   return (
     <header className="bg-white shadow-lg sticky top-0 z-50">
@@ -35,7 +52,7 @@ export default function Header() {
               </div>
             </div>
             <div className="hidden md:block">
-              <span>专注菲律宾专线物流 | DDP双清包税到门</span>
+              <span>{en ? 'Philippines line logistics · DDP door-to-door' : '专注菲律宾专线物流 | DDP双清包税到门'}</span>
             </div>
           </div>
         </div>
@@ -56,37 +73,18 @@ export default function Header() {
               </div>
               <div>
                 <div className="text-xl font-bold text-blue-900">菲邦物流</div>
-                <p className="text-xs text-blue-600 font-medium">专注菲律宾专线 · 直营对接</p>
+                <p className="text-xs text-blue-600 font-medium">{en ? 'Philippines line · Direct service' : '专注菲律宾专线 · 直营对接'}</p>
               </div>
             </Link>
           </div>
 
           {/* 桌面导航 */}
           <nav className="hidden lg:flex space-x-8">
-            <Link href="/" className="text-gray-700 hover:text-blue-600 transition-colors">
-              首页
-            </Link>
-            <Link href="/philippines-line" className="text-gray-700 hover:text-blue-600 transition-colors">
-              菲律宾专线
-            </Link>
-            <Link href="/pricing" className="text-gray-700 hover:text-blue-600 transition-colors">
-              价格中心
-            </Link>
-            <Link href="/cases" className="text-gray-700 hover:text-blue-600 transition-colors">
-              客户案例
-            </Link>
-            <Link href="/tracking" className="text-gray-700 hover:text-blue-600 transition-colors">
-              货物跟踪
-            </Link>
-            <Link href="/faq" className="text-gray-700 hover:text-blue-600 transition-colors">
-              常见问题
-            </Link>
-            <Link href="/about" className="text-gray-700 hover:text-blue-600 transition-colors">
-              关于我们
-            </Link>
-            <Link href="/contact" className="text-gray-700 hover:text-blue-600 transition-colors">
-              联系我们
-            </Link>
+            {navigation.map((item) => (
+              <Link key={item.href} href={item.href} className="text-gray-700 hover:text-blue-600 transition-colors">
+                {item.name}
+              </Link>
+            ))}
           </nav>
 
           {/* 移动端菜单按钮 */}
