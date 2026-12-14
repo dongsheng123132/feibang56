@@ -314,6 +314,31 @@ export default function FAQPage() {
           </div>
         </div>
       </section>
+
+      {/* 完整问答（静态可见，供搜索引擎与 AI 抓取；与上方折叠内容一致） */}
+      <section className="py-16 bg-gray-50">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl font-bold text-center mb-4 text-gray-900">全部问答（完整文本版）</h2>
+          <p className="text-center text-gray-600 mb-12">
+            以下是本站全部常见问题的完整解答，可直接阅读或复制；内容与上方折叠项一致。
+          </p>
+          <div className="max-w-4xl mx-auto space-y-10">
+            {categories.map((category) => (
+              <div key={category.id}>
+                <h3 className="text-2xl font-bold mb-4 text-gray-900">{category.name}</h3>
+                <div className="space-y-6">
+                  {faqs[category.id as keyof typeof faqs].map((faq) => (
+                    <div key={faq.id} className="bg-white rounded-lg p-6 shadow-sm">
+                      <h4 className="font-bold text-lg mb-2 text-gray-900">{faq.question}</h4>
+                      <p className="text-gray-700 whitespace-pre-line leading-relaxed">{faq.answer}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
