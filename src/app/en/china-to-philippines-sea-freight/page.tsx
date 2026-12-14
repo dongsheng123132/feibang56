@@ -8,9 +8,9 @@ const PAGE_PATH = '/en/china-to-philippines-sea-freight/'
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`
 
 export const metadata: Metadata = {
-  title: 'China to Philippines Sea Freight LCL & DDP Rates (Manila) | Fibong Logistics',
+  title: 'China to Philippines Sea Freight LCL & DDP (Manila) | Fibong',
   description:
-    'Door-to-door China to Philippines LCL sea freight (est. 14-16 days, ref CNY 650-700/CBM) & air freight DDP from Shenzhen to Metro Manila, Cebu & Davao. Includes 4.82 CBM furniture itemized calculation example & 1:500 weight rule.',
+    'China to Philippines door-to-door LCL sea freight from Shenzhen (14-16 days, ref CNY 650-700/CBM) & air DDP to Manila, Cebu & Davao, with 4.82 CBM example.',
   alternates: {
     canonical: PAGE_PATH,
     languages: {
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     ...baseOpenGraph,
     locale: 'en_US',
     url: PAGE_PATH,
-    title: 'China to Philippines Sea Freight LCL & DDP Rates (Manila) | Fibong Logistics',
+    title: 'China to Philippines Sea Freight LCL & DDP (Manila) | Fibong',
     description:
       'Transparent China-to-Manila DDP sea & air freight reference rates, 1:500 chargeable weight rule, and an itemized 4.82 CBM furniture calculation example.',
   },
