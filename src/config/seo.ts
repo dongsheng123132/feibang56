@@ -75,9 +75,6 @@ for (const [field, cardVal, compVal] of [
 
 
 
-/** 站点主要内容最后更新日（首页/关于/报价等基础页面），用于 sitemap 的 lastmod */
-export const SITE_CONTENT_UPDATED = '2026-11-04';
-
 /**
  * 对外公示的起步价。价格口径与 /pricing/ 页面保持一致，
  * 结构化数据里带 unitCode 才能被 AI 正确解析成「每立方米 / 每公斤」。
