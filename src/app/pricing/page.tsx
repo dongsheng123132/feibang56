@@ -8,7 +8,7 @@ import BreadcrumbJsonLd from '@/components/BreadcrumbJsonLd'
 
 export const metadata: Metadata = {
   title: '价格中心：菲律宾专线运费参考',
-  description: '透明价格，优质服务，马尼拉双清包税到门专线，海运空运双渠道满足您的不同需求',
+  description: '菲邦国际物流菲律宾专线运费参考：马尼拉海运小件按立方米计价、空运按公斤阶梯报价，双清包税到门，费用含出口报关、进口清关与关税增值税。公开参考价，实际总价以当票书面报价单为准。',
   alternates: {
     canonical: '/pricing/',
     types: alternateTypes,

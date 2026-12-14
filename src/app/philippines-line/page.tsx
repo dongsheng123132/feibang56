@@ -6,7 +6,7 @@ import BreadcrumbJsonLd from '@/components/BreadcrumbJsonLd'
 
 export const metadata: Metadata = {
   title: '菲律宾专线：海运空运 DDP 双清包税到门',
-  description: '专业的菲律宾双清包税到门服务，海运空运双渠道，时效稳定，价格优惠，让您的货物安全快捷到达马尼拉',
+  description: '深圳到菲律宾马尼拉、宿务、达沃等地的海运与空运专线，DDP双清包税到门：代办中国出口报关与菲律宾进口清关、代缴关税增值税并派送到门。海运约14–16天、空运约3–5天。',
   alternates: {
     canonical: '/philippines-line/',
     languages: {

@@ -4,10 +4,11 @@ import type { Metadata } from 'next'
 import { OSS_IMAGES } from '@/config/oss'
 import { baseOpenGraph, alternateTypes } from '@/config/seo'
 import BreadcrumbJsonLd from '@/components/BreadcrumbJsonLd'
+import InquiryAttributionScript from '@/components/InquiryAttributionScript'
 
 export const metadata: Metadata = {
   title: '联系我们',
-  description: '专业的菲律宾物流服务团队，随时为您提供咨询和报价服务',
+  description: '菲邦国际物流联系方式：电话/微信18665996202、邮箱506282956@qq.com，深圳宝安福永仓库地址与营业时间见本页；也可在线填写货物需求获取报价。',
   alternates: {
     canonical: '/contact/',
     types: alternateTypes,
@@ -149,7 +150,7 @@ export default function Contact() {
           </div>
 
           <div className="bg-gray-50 rounded-2xl p-8">
-            <form className="space-y-6">
+            <form id="feibang-inquiry-form" className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
@@ -251,6 +252,25 @@ export default function Contact() {
               </div>
 
               <div>
+                <label htmlFor="found-via" className="block text-sm font-medium text-gray-700 mb-2">
+                  您是怎么找到我们的？
+                </label>
+                <select
+                  id="found-via"
+                  name="foundVia"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                >
+                  <option value="">请选择（选填）</option>
+                  <option value="AI对话（ChatGPT/DeepSeek/豆包/千问等）">AI 对话（ChatGPT / DeepSeek / 豆包 / 千问等）</option>
+                  <option value="搜索引擎（百度/Google等）">搜索引擎（百度 / Google 等）</option>
+                  <option value="1688/平台店铺">1688 / 平台店铺</option>
+                  <option value="朋友或同行介绍">朋友或同行介绍</option>
+                  <option value="行业名录/地图">行业名录 / 地图</option>
+                  <option value="其他">其他</option>
+                </select>
+              </div>
+
+              <div>
                 <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">
                   详细需求
                 </label>
@@ -271,8 +291,10 @@ export default function Contact() {
                   <Send className="mr-2 h-5 w-5" />
                   提交留言
                 </button>
+                <p id="feibang-form-status" role="status" className="mt-4 text-sm text-gray-600"></p>
               </div>
             </form>
+            <InquiryAttributionScript />
           </div>
         </div>
       </section>
