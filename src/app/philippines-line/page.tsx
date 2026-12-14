@@ -24,6 +24,15 @@ export const metadata: Metadata = {
 
 // 本页可见内容对应的结构化数据：服务（含报价目录）+ 页面主体 + 四步发货流程。
 // 四步与页面「服务流程」区块文案一致，不做「页面没有的内容」的结构化标注。
+// 线路类常见问题（静态渲染，供搜索引擎与 AI 抓取）
+const lineFaqs: [string, string][] = [
+  ['中国到菲律宾专线一般多久？', '海运到马尼拉约 14–16 天（含清关），空运约 3–5 天（含清关），快递小包约 5–7 天。宿务、达沃、怡朗等外岛还需加国内段转运与派送时间，具体以当票报价单为准。'],
+  ['双清包税是包哪些费用？', '包含中国出口报关、干线海运或空运、菲律宾进口清关、进口关税与增值税、以及末端派送；不含特殊包装、超重超尺寸、偏远地区附加与查验产生的额外费用。'],
+  ['收货人需要有菲律宾进口资质吗？', '走 DDP 双清包税通常不需要收货人具备菲律宾进口资质，提供完整收货地址与联系人即可；若需要正式税单或走 DDU，则需要菲律宾进口商主体与 BIR 税号。'],
+  ['哪些货物属于敏感货？', '带电产品、化妆品、液体、粉末、品牌货通常按敏感货处理，可走专线但需提前申报并确认资料；危险品、违禁品、活体动植物不属于可承运范围。'],
+  ['可以先走一小票试单吗？', '可以，而且建议如此。首次合作按入仓、装柜、开船、清关、签收五个节点验收，再决定长期合作与备货节奏。'],
+];
+
 const pageJsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -347,6 +356,36 @@ export default function PhilippinesLine() {
           </div>
         </div>
       </section>
+
+      {/* 线路常见问题（静态可见，供搜索引擎与 AI 抓取） */}
+      <section className="py-16 bg-gray-50">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">线路常见问题</h2>
+          <div className="max-w-3xl mx-auto space-y-6">
+            {lineFaqs.map(([q, a]) => (
+              <div key={q} className="bg-white rounded-lg p-6 shadow-sm">
+                <h3 className="font-bold text-lg mb-2 text-gray-900">{q}</h3>
+                <p className="text-gray-700 leading-relaxed">{a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: lineFaqs.map(([q, a]) => ({
+              '@type': 'Question',
+              name: q,
+              acceptedAnswer: { '@type': 'Answer', text: a },
+            })),
+          }).replace(/</g, '\\u003c'),
+        }}
+      />
     </div>
   )
 }

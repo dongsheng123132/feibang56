@@ -31,6 +31,17 @@ const pricingTiers: { name: string; price: number; unitText: string }[] = [
   { name: isPromoActive() ? '马尼拉海运小件 特殊货物（促销，原价900）' : '马尼拉海运小件 特殊货物', price: effectivePrice(850, 900), unitText: '立方米' },
 ]
 
+// 价格类常见问题（与页面显示的报价保持一致；促销口径随 PROMO_UNTIL 变化）
+const pricingFaqs: [string, string][] = [
+  ['海运到马尼拉多少钱一方？', isPromoActive()
+    ? '海运小件双清包税到门：普货限时促销价 650 元/立方米（原价 700），敏感货 750 元/立方米（原价 800），特货 850 元/立方米（原价 900）。具体以当票书面报价为准。'
+    : '海运小件双清包税到门现行价：普货 700 元/立方米，敏感货 800 元/立方米，特货 900 元/立方米。具体以当票书面报价为准。'],
+  ['空运到马尼拉多少钱一公斤？', '马尼拉包派阶梯参考运价：普货 50 公斤起 24 元/公斤、100 公斤起 23 元/公斤、300 公斤起 22.5 元/公斤；敏感货 100 公斤起 31 元/公斤。以当票书面报价为准。'],
+  ['报价里包含哪些费用？', '包含中国段提货与出口报关、干线海运或空运费、菲律宾进口清关与关税增值税、以及末端派送。不含特殊包装、超重超尺寸、偏远地区附加等，报价单会逐项列出。'],
+  ['最低起运量是多少？', '海运拼箱最低 1 立方米起收，空运最低 45 公斤起收（50 公斤起可享阶梯价），快递小包最低 0.5 公斤起收。'],
+  ['价格和时效的有效期怎么算？', '所有价格与时效以报价当日为准；船期与汇率波动时可能调整。促销价有明确的截止日期，到期后页面会自动回到现行价。'],
+];
+
 const serviceJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Service',
@@ -450,6 +461,36 @@ export default function Pricing() {
           </div>
         </div>
       </section>
+
+      {/* 价格常见问题（静态可见，供搜索引擎与 AI 抓取） */}
+      <section className="py-16 bg-gray-50">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">价格常见问题</h2>
+          <div className="max-w-3xl mx-auto space-y-6">
+            {pricingFaqs.map(([q, a]) => (
+              <div key={q} className="bg-white rounded-lg p-6 shadow-sm">
+                <h3 className="font-bold text-lg mb-2 text-gray-900">{q}</h3>
+                <p className="text-gray-700 leading-relaxed">{a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: pricingFaqs.map(([q, a]) => ({
+              '@type': 'Question',
+              name: q,
+              acceptedAnswer: { '@type': 'Answer', text: a },
+            })),
+          }).replace(/</g, '\\u003c'),
+        }}
+      />
     </div>
   )
 }
