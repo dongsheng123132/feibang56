@@ -11,8 +11,10 @@ import verifyPhilippinesFreightForwarder from './verify-philippines-freight-forw
 import philippinesDdpQuoteBreakdown from './philippines-ddp-quote-breakdown'
 import philippinesCustomsDocumentsChecklist from './philippines-customs-documents-checklist'
 import philippinesImportDutyVatExplained from './philippines-import-duty-vat-explained'
+import philippinesOuterIslandDelivery from './philippines-outer-island-delivery'
 
 const all: NewsArticle[] = [
+  philippinesOuterIslandDelivery,
   philippinesImportDutyVatExplained,
   philippinesCustomsDocumentsChecklist,
   philippinesDdpQuoteBreakdown,
