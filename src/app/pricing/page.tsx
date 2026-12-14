@@ -3,7 +3,7 @@ import Image from 'next/image'
 import type { Metadata } from 'next'
 import { Calculator, Ship, Plane, Truck, Package, Clock, Shield, CheckCircle, Phone, Mail, MessageCircle } from 'lucide-react'
 import { OSS_IMAGES } from '@/config/oss'
-import { baseOpenGraph, alternateTypes } from '@/config/seo'
+import { baseOpenGraph, alternateTypes, isPromoActive, effectivePrice } from '@/config/seo'
 import BreadcrumbJsonLd from '@/components/BreadcrumbJsonLd'
 
 export const metadata: Metadata = {
@@ -20,15 +20,15 @@ export const metadata: Metadata = {
 }
 
 // 价格数字均取自本页已显示的报价（空运按 kg 计，海运按立方米计）
-// 2026-11 限时促销价（原价见括号）；促销调整时同步 src/config/seo.ts 的 SERVICE_PRICES
+// 促销价由 src/config/seo.ts 的 PROMO_UNTIL 控制：到期后自动回落到原价口径（本页在构建时求值）
 const pricingTiers: { name: string; price: number; unitText: string }[] = [
   { name: '马尼拉空运 普通货物 50公斤起（月促销）', price: 24, unitText: 'kg' },
   { name: '马尼拉空运 普通货物 100公斤起（月促销）', price: 23, unitText: 'kg' },
   { name: '马尼拉空运 普通货物 300公斤起（月促销）', price: 22.5, unitText: 'kg' },
   { name: '马尼拉空运 敏感货物 100公斤起', price: 31, unitText: 'kg' },
-  { name: '马尼拉海运小件 普通货物（促销，原价700）', price: 650, unitText: '立方米' },
-  { name: '马尼拉海运小件 敏感货物（促销，原价800）', price: 750, unitText: '立方米' },
-  { name: '马尼拉海运小件 特殊货物（促销，原价900）', price: 850, unitText: '立方米' },
+  { name: isPromoActive() ? '马尼拉海运小件 普通货物（促销，原价700）' : '马尼拉海运小件 普通货物', price: effectivePrice(650, 700), unitText: '立方米' },
+  { name: isPromoActive() ? '马尼拉海运小件 敏感货物（促销，原价800）' : '马尼拉海运小件 敏感货物', price: effectivePrice(750, 800), unitText: '立方米' },
+  { name: isPromoActive() ? '马尼拉海运小件 特殊货物（促销，原价900）' : '马尼拉海运小件 特殊货物', price: effectivePrice(850, 900), unitText: '立方米' },
 ]
 
 const serviceJsonLd = {
@@ -91,7 +91,9 @@ export default function Pricing() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <p className="text-lg font-semibold">
-              🎉 海运小件限时特惠：普货650元/方起（原价700）| 空运近期参考：马尼拉包派 50 公斤起 24 元/kg（以当票书面报价为准）
+              {isPromoActive()
+                ? '🎉 海运小件限时特惠：普货650元/方起（原价700）| 空运近期参考：马尼拉包派 50 公斤起 24 元/kg（以当票书面报价为准）'
+                : '海运小件现行价：普货700元/方起 | 空运近期参考：马尼拉包派 50 公斤起 24 元/kg（以当票书面报价为准）'}
             </p>
           </div>
         </div>
@@ -215,7 +217,9 @@ export default function Pricing() {
               </h2>
             </div>
             <p className="text-xl text-gray-600">
-              双清包税到门，按立方计费；下表为限时促销价，原价 700/800/900 元/立方米，以客服确认为准
+              双清包税到门，按立方计费；{isPromoActive()
+                ? '下表为限时促销价（原价 700/800/900 元/立方米），以客服确认为准'
+                : '下表为现行价（元/立方米），以客服确认为准'}
             </p>
           </div>
 
@@ -224,8 +228,8 @@ export default function Pricing() {
             <div className="bg-white rounded-2xl shadow-lg p-8 border-t-4 border-blue-500">
               <div className="text-center mb-6">
                 <h3 className="text-xl font-bold text-gray-900 mb-2">普通货物</h3>
-                <div className="text-3xl font-bold text-blue-600 mb-1">650元</div>
-                <div className="text-gray-600">每立方米 · 限时促销（原价 700 元）</div>
+                <div className="text-3xl font-bold text-blue-600 mb-1">{effectivePrice(650, 700)}元</div>
+                <div className="text-gray-600">{isPromoActive() ? '每立方米 · 限时促销（原价 700 元）' : '每立方米 · 现行价'}</div>
               </div>
               
               <ul className="space-y-3 mb-6">
@@ -265,8 +269,8 @@ export default function Pricing() {
               
               <div className="text-center mb-6">
                 <h3 className="text-xl font-bold text-gray-900 mb-2">敏感货物</h3>
-                <div className="text-3xl font-bold text-orange-600 mb-1">750元</div>
-                <div className="text-gray-600">每立方米 · 限时促销（原价 800 元）</div>
+                <div className="text-3xl font-bold text-orange-600 mb-1">{effectivePrice(750, 800)}元</div>
+                <div className="text-gray-600">{isPromoActive() ? '每立方米 · 限时促销（原价 800 元）' : '每立方米 · 现行价'}</div>
               </div>
               
               <ul className="space-y-3 mb-6">
@@ -300,8 +304,8 @@ export default function Pricing() {
             <div className="bg-white rounded-2xl shadow-lg p-8 border-t-4 border-purple-500">
               <div className="text-center mb-6">
                 <h3 className="text-xl font-bold text-gray-900 mb-2">特殊货物</h3>
-                <div className="text-3xl font-bold text-purple-600 mb-1">850元</div>
-                <div className="text-gray-600">每立方米 · 限时促销（原价 900 元）</div>
+                <div className="text-3xl font-bold text-purple-600 mb-1">{effectivePrice(850, 900)}元</div>
+                <div className="text-gray-600">{isPromoActive() ? '每立方米 · 限时促销（原价 900 元）' : '每立方米 · 现行价'}</div>
               </div>
               
               <ul className="space-y-3 mb-6">

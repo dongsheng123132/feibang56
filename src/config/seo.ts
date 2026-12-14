@@ -47,36 +47,56 @@ export const SITE_CONTENT_UPDATED = '2026-11-04';
 export const PRICE_NOTE =
   '以下为公开参考运价样例（海运限时特惠原价见对照；空运为近期阶梯参考口径），运价随船期、舱位与货类随时调整，实际总价需按货物重量/体积、品名、包装、起运地与菲律宾收货地址核算，以当票书面报价单为准。';
 
+/** 促销截止日（含当天，东八区）。到期后站点自动改回原价口径，不需要人工记得改。 */
+export const PROMO_UNTIL = '2026-12-31T23:59:59+08:00';
+
+/** 当前是否仍在促销期内（构建时在服务端求值，客户端渲染时在浏览器求值） */
+export function isPromoActive(now: Date = new Date()): boolean {
+  return now.getTime() <= new Date(PROMO_UNTIL).getTime();
+}
+
+/** 促销期内返回促销价，过期返回原价 */
+export function effectivePrice(promo: number, original: number, now: Date = new Date()): number {
+  return isPromoActive(now) ? promo : original;
+}
+
+/** 报价描述里的价格口径文案：促销期内写促销价+原价，过期只写现行价 */
+export function promoText(promo: number, original: number, now: Date = new Date()): string {
+  return isPromoActive(now)
+    ? `限时促销价 ${promo} 元/立方米，原价 ${original} 元/立方米`
+    : `现行价 ${original} 元/立方米`;
+}
+
 export const SERVICE_PRICES = [
   {
     name: '马尼拉海运小件（普货）',
-    price: 650,
+    price: effectivePrice(650, 700),
     originalPrice: 700,
     currency: 'CNY',
     unitCode: 'MTQ',
     unitText: '元/立方米',
-    promo: true,
-    description: '深圳到马尼拉海运小件门到门，双清包税，约 14-16 天。限时促销价 650 元/立方米，原价 700 元/立方米。',
+    promo: isPromoActive(),
+    description: `深圳到马尼拉海运小件门到门，双清包税，约 14-16 天。${promoText(650, 700)}。`,
   },
   {
     name: '马尼拉海运小件（敏感货）',
-    price: 750,
+    price: effectivePrice(750, 800),
     originalPrice: 800,
     currency: 'CNY',
     unitCode: 'MTQ',
     unitText: '元/立方米',
-    promo: true,
-    description: '化妆品、液体、粉末等敏感货海运小件门到门，双清包税。限时促销价 750 元/立方米，原价 800 元/立方米。',
+    promo: isPromoActive(),
+    description: `化妆品、液体、粉末等敏感货海运小件门到门，双清包税。${promoText(750, 800)}。`,
   },
   {
     name: '马尼拉海运小件（特货）',
-    price: 850,
+    price: effectivePrice(850, 900),
     originalPrice: 900,
     currency: 'CNY',
     unitCode: 'MTQ',
     unitText: '元/立方米',
-    promo: true,
-    description: '需特殊申报与操作的特货海运小件门到门，双清包税。限时促销价 850 元/立方米，原价 900 元/立方米。',
+    promo: isPromoActive(),
+    description: `需特殊申报与操作的特货海运小件门到门，双清包税。${promoText(850, 900)}。`,
   },
   {
     name: '马尼拉空运（50 公斤起，普货）',
