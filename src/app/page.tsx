@@ -88,7 +88,7 @@ export default function Home() {
                   className="bg-yellow-400 text-blue-900 px-8 py-4 rounded-lg font-semibold hover:bg-yellow-300 transition-colors inline-flex items-center justify-center"
                 >
                   <Phone className="mr-2 h-5 w-5" />
-                  立即咨询报价
+                  获取书面报价
                 </Link>
                 <Link 
                   href="/philippines-line" 
@@ -114,14 +114,14 @@ export default function Home() {
                   <div className="text-xs text-blue-100">海运时效</div>
                 </div>
                 <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20">
-                  <div className="text-2xl font-bold text-yellow-400 mb-1">24H</div>
-                  <div className="text-xs text-blue-100">专业客服</div>
+                  <div className="text-2xl font-bold text-yellow-400 mb-1">工作日</div>
+                  <div className="text-xs text-blue-100">客服响应</div>
                 </div>
               </div>
             </div>
             <div className="relative">
               <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8">
-                <h3 className="text-2xl font-bold mb-6">本周特惠价格</h3>
+                <h3 className="text-2xl font-bold mb-6">公开参考运价</h3>
                 <div className="space-y-4">
                   <div className="bg-white/20 rounded-lg p-4">
                     <div className="flex items-center justify-between">
