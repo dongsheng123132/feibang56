@@ -4,7 +4,7 @@ import BreadcrumbJsonLd from '@/components/BreadcrumbJsonLd'
 
 export const metadata: Metadata = {
   title: '货物跟踪',
-  description: '菲邦货物跟踪说明：网站暂不提供运单号自助查询，凭运单号联系客服核对（电话/微信18665996202、邮箱506282956@qq.com），海运约14–16天、空运约3–5天。',
+  description: '菲邦货物跟踪说明：网站暂不提供运单号自助查询，凭运单号联系客服核对（电话18665996202、微信SGLYwjm、邮箱506282956@qq.com），海运约14–16天、空运约3–5天。',
   alternates: {
     canonical: '/tracking/',
     types: alternateTypes,

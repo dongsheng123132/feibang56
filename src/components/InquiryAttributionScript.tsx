@@ -1,60 +1,80 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
+import { Copy, Mail } from 'lucide-react';
+import { COMPANY } from '@/config/seo';
+import { readCampaign } from './AttributionCapture';
 
-/**
- * 菲邦联系页询盘归因：静态导出没有后端接口，沿用科普特已验证的
- * mailto 草稿模式——提交时把表单（含「您是怎么找到我们的」下拉）
- * 和 URL 上的 UTM 参数拼成邮件正文，客服收到邮件即可归因。
- * 不新增任何服务端点，不收集超出表单本身的信息。
- */
-const FIELD_LABELS: Record<string, string> = {
-  name: '姓名',
-  phone: '联系电话',
-  email: '邮箱',
-  'cargo-type': '货物类型',
-  weight: '货物重量(kg)',
-  volume: '货物体积(立方米)',
-  foundVia: '您是怎么找到我们的',
-  message: '详细需求',
+const fields = {
+  name: '姓名', phone: '联系电话', email: '邮箱', destination: '收货城市',
+  'cargo-details': '品名、件数与单箱尺寸（厘米）', 'cargo-type': '货物类型',
+  weight: '重量（kg）', volume: '体积（立方米）',
+  foundVia: '获知途径', message: '详细需求',
 };
 
-export default function InquiryAttributionScript() {
-  useEffect(() => {
-    const form = document.getElementById('feibang-inquiry-form') as HTMLFormElement | null;
-    const status = document.getElementById('feibang-form-status');
-    if (!form) return;
+export function inquiryText(data: FormData, attribution: string) {
+  const lines = ['菲邦国际物流官网询价'];
+  for (const [field, label] of Object.entries(fields)) {
+    const value = String(data.get(field) || '').trim();
+    if (value) lines.push(label + '：' + value);
+    else if (field === 'destination') lines.push(label + '：待确认');
+  }
+  if (attribution) lines.push('UTM：' + attribution);
+  return lines.join('\n');
+}
 
-    const handler = (e: Event) => {
-      e.preventDefault();
-      if (!form.reportValidity()) return;
-      const data = new FormData(form);
-      const params = new URLSearchParams(window.location.search);
-      const utm = ['utm_source', 'utm_medium', 'utm_campaign']
-        .map((k) => params.get(k))
-        .filter(Boolean)
-        .join(' / ');
+export default function InquiryForm({ children }: { children: ReactNode }) {
+  const [ready, setReady] = useState(false);
+  const [status, setStatus] = useState('');
+  const [draft, setDraft] = useState('');
+  useEffect(() => setReady(true), []);
 
-      const lines: string[] = ['菲邦国际物流官网询价', ''];
-      for (const [key, label] of Object.entries(FIELD_LABELS)) {
-        const value = String(data.get(key) || '').trim();
-        if (value) lines.push(`${label}：${value}`);
+  async function prepare(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    if (!form.reportValidity()) return;
+    const data = new FormData(form);
+    const body = inquiryText(data, readCampaign());
+    setDraft(body);
+    const submitter = (event.nativeEvent as SubmitEvent).submitter;
+    if (submitter?.getAttribute('value') === 'copy') {
+      try {
+        await navigator.clipboard.writeText(body);
+        setStatus('已复制。请粘贴到微信或邮件中发送。');
+      } catch {
+        setStatus('浏览器未允许自动复制。请选中下方文字，手动复制并发送。');
       }
-      lines.push(`页面来源：${window.location.origin}${window.location.pathname}`);
-      if (utm) lines.push(`UTM：${utm}`);
+      return;
+    }
 
-      const cargo = String(data.get('cargo-type') || '').trim();
-      const subject = cargo ? `菲律宾专线询价 - ${cargo}` : '菲律宾专线询价';
-      window.location.href = `mailto:506282956@qq.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
-      if (status) {
-        status.textContent =
-          '已打开您的邮件客户端并预填询价内容，请在邮件中补充附件后发送；如未弹出邮件窗口，请直接把内容发送至 506282956@qq.com。';
-      }
-    };
+    const subject = '菲律宾专线询价 ' + String(data.get('cargo-type') || '');
+    const href = 'mailto:' + COMPANY.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    if (href.length > 1800) {
+      setStatus('询价内容较长，请复制下方内容并发送至 ' + COMPANY.email + '，以免邮件正文被截断。');
+      return;
+    }
+    setStatus('请在邮件应用中确认并发送。若未打开，请复制下方内容发给客服。');
+    window.location.href = href;
+  }
 
-    form.addEventListener('submit', handler);
-    return () => form.removeEventListener('submit', handler);
-  }, []);
-
-  return null;
+  return (
+    <form method="post" id="feibang-inquiry-form" onSubmit={prepare} onInput={() => { setStatus(''); setDraft(''); }}>
+      <fieldset className="space-y-5" disabled={!ready}>
+        {children}
+        <p className="text-sm text-gray-600">仅在本机整理询价内容，网站不会代发。请在微信或邮件中完成发送。</p>
+        <div className="flex flex-wrap gap-3">
+          <button type="submit" value="copy" data-action-id="inquiry.copy" className="flex min-h-12 cursor-pointer items-center gap-2 rounded-lg bg-[#ff922e] px-5 font-semibold text-[#071f36] hover:bg-[#ffa654]">
+            <Copy size={18} aria-hidden />复制询价内容
+          </button>
+          <button type="submit" value="email" data-action-id="inquiry.email" className="flex min-h-12 cursor-pointer items-center gap-2 rounded-lg bg-[#0b304e] px-5 font-semibold text-white hover:bg-[#164869]">
+            <Mail size={18} aria-hidden />打开邮件草稿
+          </button>
+        </div>
+      </fieldset>
+      <noscript>请启用 JavaScript 使用草稿功能，或直接通过微信、电话和邮箱询价。</noscript>
+      <p role="status" className="my-3 text-sm">{status}</p>
+      {draft && <textarea aria-label="询价内容预览" readOnly value={draft} rows={7} onFocus={e => e.target.select()}
+        className="w-full rounded-lg border border-slate-300 bg-white p-3 text-base dark:bg-slate-900 dark:text-slate-100" />}
+    </form>
+  );
 }

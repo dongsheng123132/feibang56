@@ -55,13 +55,13 @@ export default function NewsIndexPage() {
       <section className="bg-gradient-to-br from-blue-900 via-blue-800 to-blue-700 text-white py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">菲律宾专线物流知识库</h1>
+            <h1 className="text-4xl md:text-5xl font-bold mb-6">菲律宾发货指南</h1>
             <p className="text-xl text-blue-100 mb-8 max-w-3xl mx-auto">
               DDP 双清包税怎么算、海运多少钱一方、清关要什么单证、专线货代怎么挑——把客户最常问的问题一次讲清楚。
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
-                href="/contact"
+                href="/contact/#inquiry"
                 className="bg-yellow-400 text-blue-900 px-8 py-4 rounded-lg font-semibold hover:bg-yellow-300 transition-colors inline-flex items-center justify-center"
               >
                 <Phone className="mr-2 h-5 w-5" />
@@ -127,9 +127,9 @@ export default function NewsIndexPage() {
                 <h2 className="text-xl font-bold text-gray-900 mb-3">还没解决你的问题？</h2>
                 <p className="text-gray-600 leading-relaxed mb-4">
                   不同品名、不同体积、不同目的地的实际运价差别很大。把品名、重量/体积、起运地和菲律宾收货地址发给
-                  {COMPANY.brandName}客服，可以直接拿到含清关和派送的全包报价，电话 {COMPANY.telephoneDisplay}（微信同号 {COMPANY.wechat}）。
+                  {COMPANY.brandName}客服，请客服确认清关、税费和派送范围。电话 {COMPANY.telephoneDisplay}，微信 {COMPANY.wechat}。
                 </p>
-                <Link href="/contact" className="text-blue-700 font-semibold inline-flex items-center hover:text-blue-800">
+                <Link href="/contact/#inquiry" className="text-blue-700 font-semibold inline-flex items-center hover:text-blue-800">
                   联系客服报价
                   <ArrowRight className="ml-1 h-4 w-4" />
                 </Link>

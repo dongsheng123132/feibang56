@@ -1,14 +1,15 @@
-import { Phone, Mail, MapPin, Clock, MessageCircle, Send, User, Package } from 'lucide-react'
+import { Phone, Mail, MapPin, Clock, MessageCircle, User, Package } from 'lucide-react'
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import { OSS_IMAGES } from '@/config/oss'
-import { baseOpenGraph, alternateTypes } from '@/config/seo'
+import { baseOpenGraph, alternateTypes, HOURS } from '@/config/seo'
 import BreadcrumbJsonLd from '@/components/BreadcrumbJsonLd'
-import InquiryAttributionScript from '@/components/InquiryAttributionScript'
+import CopyWechat from '@/components/CopyWechat'
+import InquiryForm from '@/components/InquiryAttributionScript'
 
 export const metadata: Metadata = {
   title: '联系我们',
-  description: '菲邦国际物流联系方式：电话/微信18665996202、邮箱506282956@qq.com，深圳宝安福永仓库地址与营业时间见本页；也可在线填写货物需求获取报价。',
+  description: '菲邦国际物流联系方式：电话18665996202、微信SGLYwjm、邮箱506282956@qq.com，深圳宝安福永仓库地址与营业时间见本页；也可整理询价内容后通过微信或邮件发送。',
   alternates: {
     canonical: '/contact/',
     types: alternateTypes,
@@ -20,10 +21,10 @@ export const metadata: Metadata = {
 }
 
 const contactFaqs: [string, string][] = [
-  ['询价时需要提供哪些信息？', '请提供：货物类型（普货/敏感货/特殊货）、重量与体积、菲律宾收货城市与地址、时效要求。表单中「货物类型、重量、体积、详细需求」即按此顺序填写，信息越完整，报价回复越准确。'],
-  ['客服什么时候回复？', '工作时间周一至周五 9:00–18:00、周六 9:00–17:00（周日休息，节假日请提前预约）。工作时间内回复咨询与报价需求；紧急货物可通过电话/微信 18665996202 直接联系。'],
-  ['在线留言表提交后会怎样？', '表单会在您的浏览器里整理成邮件草稿并打开邮件客户端，收件人为客服邮箱 506282956@qq.com，您补充附件后自行发送。页面本身不会直接发送、也不会保存您的信息，请以邮件发出为准。'],
-  ['怎么查我的货物状态？', '网站暂不提供运单号自助查询。请凭运单号、发货日期和收货城市联系客服（电话/微信 18665996202，邮箱 506282956@qq.com）核对当前节点。'],
+  ['询价时需要提供哪些信息？', '请提供：货物类型（普货/敏感货/特殊货）、重量与体积、菲律宾收货城市与地址、时效要求。先报品名和城市，客服会按货物和具体地址核算。'],
+  ['客服什么时候回复？', `客服时间为${HOURS}，节假日请提前预约。如需加急，工作时间内请拨打 18665996202。`],
+  ['如何发送询价内容？', '填写后可复制到微信发给 SGLYwjm，或打开邮件草稿并发送至 506282956@qq.com。网站不会保存或代发询价信息。'],
+  ['怎么查我的货物状态？', '网站暂不提供运单号自助查询。请凭运单号、发货日期和收货城市联系客服（电话 18665996202、微信 SGLYwjm，邮箱 506282956@qq.com）核对当前节点。'],
 ];
 
 export default function Contact() {
@@ -31,34 +32,35 @@ export default function Contact() {
     <div className="min-h-screen">
       <BreadcrumbJsonLd items={[{ name: '联系我们', path: '/contact/' }]} />
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-blue-600 via-blue-700 to-blue-800 text-white py-16">
+      <section className="bg-[#0b304e] text-white py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h1 className="text-4xl md:text-5xl font-bold mb-6">
               联系我们
             </h1>
             <p className="text-xl text-blue-100 mb-8 max-w-3xl mx-auto">
-              专业的菲律宾物流服务团队，随时为您提供咨询和报价服务
+              深圳至菲律宾专线，询价请准备品名、重量、体积及收货城市。
             </p>
+            <a href="#inquiry" className="inline-flex min-h-11 items-center rounded-lg bg-[#ff922e] px-5 font-bold text-[#071f36] hover:bg-[#ffa654]">填写询价信息</a>
           </div>
         </div>
       </section>
 
       {/* 联系方式 */}
-      <section className="py-20 bg-gray-50">
+      <section className="py-12 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
               多种联系方式
             </h2>
             <p className="text-xl text-gray-600">
-              选择最适合您的联系方式，我们将竭诚为您服务
+              客服时间：{HOURS}（北京时间）
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
             {/* 电话联系 */}
-            <div className="bg-white rounded-xl shadow-lg p-8 text-center hover:shadow-xl transition-shadow h-full flex flex-col">
+            <div className="bg-white rounded-xl border border-slate-200 p-5 text-center hover:shadow-xl transition-shadow h-full flex flex-col">
               <div className="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
                 <Phone className="h-8 w-8 text-blue-600" />
               </div>
@@ -75,12 +77,12 @@ export default function Contact() {
             </div>
 
             {/* 微信联系 */}
-            <div className="bg-white rounded-xl shadow-lg p-8 text-center hover:shadow-xl transition-shadow h-full flex flex-col">
+            <div className="bg-white rounded-xl border border-slate-200 p-5 text-center hover:shadow-xl transition-shadow h-full flex flex-col">
               <div className="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
                 <MessageCircle className="h-8 w-8 text-green-600" />
               </div>
               <h3 className="text-xl font-bold text-gray-900 mb-4">微信咨询</h3>
-              <p className="text-gray-600 mb-4">添加微信获取实时报价</p>
+              <p className="text-gray-600 mb-4">扫码或复制微信号添加客服</p>
               <div className="mb-4 flex-grow flex flex-col justify-center">
                 <Image
                   src={OSS_IMAGES.wechatQR}
@@ -92,14 +94,12 @@ export default function Contact() {
                 <p className="text-sm text-gray-600 mt-3">微信号：SGLYwjm</p>
               </div>
               <div className="mt-auto">
-                <button className="bg-green-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-600 transition-colors">
-                  扫码添加微信
-                </button>
+                <CopyWechat />
               </div>
             </div>
 
             {/* 邮箱联系 */}
-            <div className="bg-white rounded-xl shadow-lg p-8 text-center hover:shadow-xl transition-shadow h-full flex flex-col">
+            <div className="bg-white rounded-xl border border-slate-200 p-5 text-center hover:shadow-xl transition-shadow h-full flex flex-col">
               <div className="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
                 <Mail className="h-8 w-8 text-purple-600" />
               </div>
@@ -108,7 +108,7 @@ export default function Contact() {
               <div className="mt-auto">
                 <a 
                   href="mailto:506282956@qq.com" 
-                  className="bg-purple-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-purple-700 transition-colors inline-block"
+                  className="bg-purple-600 text-white break-all px-3 py-3 rounded-lg font-semibold hover:bg-purple-700 transition-colors inline-block"
                 >
                   506282956@qq.com
                 </a>
@@ -116,7 +116,7 @@ export default function Contact() {
             </div>
 
             {/* 地址信息 */}
-            <div className="bg-white rounded-xl shadow-lg p-8 text-center hover:shadow-xl transition-shadow h-full flex flex-col">
+            <div className="bg-white rounded-xl border border-slate-200 p-5 text-center hover:shadow-xl transition-shadow h-full flex flex-col">
               <div className="bg-orange-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
                 <MapPin className="h-8 w-8 text-orange-600" />
               </div>
@@ -126,7 +126,7 @@ export default function Contact() {
                 <p className="font-semibold text-base">深圳市宝安区福永街道怀德社区翠岗工业四区26栋201</p>
                 <p className="text-sm text-gray-600 mt-1">（26 栋整栋自用：1 楼大件仓库收发货，2 楼办公）</p>
                 <p className="text-sm text-gray-600">菲律宾专线机场仓</p>
-                <p className="text-sm text-gray-600">营业时间：周一至周六 9:00-18:00</p>
+                <p className="text-sm text-gray-600">营业时间：{HOURS}</p>
                 <p className="text-sm text-gray-600">节假日请提前预约</p>
               </div>
               <div className="mt-auto">
@@ -144,20 +144,20 @@ export default function Contact() {
         </div>
       </section>
 
-      {/* 在线留言表单 */}
-      <section className="py-20 bg-white">
+      {/* 本地询价草稿 */}
+      <section id="inquiry" className="scroll-mt-20 py-12 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              在线留言
+              整理询价内容
             </h2>
             <p className="text-xl text-gray-600">
-              留下您的联系方式和需求，客服将在工作时间内回复（周一至周五 9:00–18:00，周六 9:00–17:00）
+              可复制到微信，或用邮件应用发送至 506282956@qq.com。
             </p>
           </div>
 
-          <div className="bg-gray-50 rounded-2xl p-8">
-            <form id="feibang-inquiry-form" className="space-y-6">
+          <div className="bg-gray-50 rounded-2xl p-5 sm:p-8">
+            <InquiryForm>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
@@ -168,7 +168,7 @@ export default function Contact() {
                     <input
                       type="text"
                       id="name"
-                      name="name"
+                      name="name" autoComplete="name"
                       required
                       className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                       placeholder="请输入您的姓名"
@@ -185,7 +185,7 @@ export default function Contact() {
                     <input
                       type="tel"
                       id="phone"
-                      name="phone"
+                      name="phone" autoComplete="tel"
                       required
                       className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                       placeholder="请输入您的联系电话"
@@ -203,9 +203,32 @@ export default function Contact() {
                   <input
                     type="email"
                     id="email"
-                    name="email"
+                    name="email" autoComplete="email"
                     className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                     placeholder="请输入您的邮箱地址"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label htmlFor="destination" className="block text-sm font-medium text-gray-700 mb-2">
+                    菲律宾收货城市
+                  </label>
+                  <input
+                    type="text" id="destination" name="destination" maxLength={100}
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    placeholder="例如马尼拉、宿务，未定可留空"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="cargo-details" className="block text-sm font-medium text-gray-700 mb-2">
+                    品名、件数与单箱尺寸（厘米）
+                  </label>
+                  <input
+                    type="text" id="cargo-details" name="cargo-details" maxLength={200}
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    placeholder="例如衣服，4 箱，60 × 40 × 30"
                   />
                 </div>
               </div>
@@ -235,7 +258,7 @@ export default function Contact() {
                     货物重量（kg）
                   </label>
                   <input
-                    type="number"
+                    type="number" min="0" step="any" inputMode="decimal"
                     id="weight"
                     name="weight"
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
@@ -249,7 +272,7 @@ export default function Contact() {
                   </label>
                   <input
                     type="number"
-                    step="0.1"
+                    step="any" min="0" inputMode="decimal"
                     id="volume"
                     name="volume"
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
@@ -286,22 +309,11 @@ export default function Contact() {
                   name="message"
                   rows={4}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  placeholder="请详细描述您的物流需求，包括目的地、时效要求等..."
+                  placeholder="可补充起运地、时效要求、派送地址或其他箱型"
                 ></textarea>
               </div>
 
-              <div className="text-center">
-                <button
-                  type="submit"
-                  className="bg-blue-600 text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-700 transition-colors inline-flex items-center"
-                >
-                  <Send className="mr-2 h-5 w-5" />
-                  提交留言
-                </button>
-                <p id="feibang-form-status" role="status" className="mt-4 text-sm text-gray-600"></p>
-              </div>
-            </form>
-            <InquiryAttributionScript />
+            </InquiryForm>
           </div>
         </div>
       </section>

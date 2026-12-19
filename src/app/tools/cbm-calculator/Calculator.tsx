@@ -1,128 +1,112 @@
 'use client';
-import { useMemo, useState } from 'react';
+import { useRef, useState } from 'react';
+import Link from 'next/link';
+import { Plus, Trash2 } from 'lucide-react';
+import { freight, type Box, type Mode, type Unit } from './freight';
 
-type Row = { id: number; name: string; l: string; w: string; h: string; q: string; gw: string };
-
-const initial: Row[] = [{ id: 1, name: '纸箱', l: '60', w: '40', h: '30', q: '1', gw: '12' }];
+type Row = Box & { id: number; name: string };
+const sample: Row = { id: 1, name: '纸箱', l: '60', w: '40', h: '30', q: '1', gw: '12' };
+const input = 'mt-1.5 min-h-11 w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-base text-slate-900 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100';
+const fields = [['l', '长'], ['w', '宽'], ['h', '高'], ['q', '件数'], ['gw', '单件毛重 kg']] as const;
 
 export default function Calculator() {
-  const [rows, setRows] = useState<Row[]>(initial);
-  const [unit, setUnit] = useState<'cm' | 'in'>('cm');
-  const [mode, setMode] = useState<'sea' | 'air6' | 'air5'>('sea');
-  const [rate, setRate] = useState('650');
-  const [min, setMin] = useState('0');
+  const [rows, setRows] = useState<Row[]>([sample]);
+  const nextId = useRef(2);
+  const [unit, setUnit] = useState<Unit>('cm');
+  const [mode, setMode] = useState<Mode>('sea');
+  const [rate, setRate] = useState('');
+  const [min, setMin] = useState('1');
+  const byVolume = mode === 'sea' || mode === 'sea500';
+  const chargeUnit = byVolume ? 'CBM' : 'kg';
+  const result = freight(rows, unit, mode, min, rate);
+  const update = (id: number, k: keyof Omit<Row, 'id'>, v: string) =>
+    setRows(rs => rs.map(r => r.id === id ? { ...r, [k]: v } : r));
 
-  const result = useMemo(() => {
-    let cbm = 0, kg = 0;
-    for (const r of rows) {
-      const f = unit === 'in' ? 2.54 : 1;
-      const l = (parseFloat(r.l) || 0) * f;
-      const w = (parseFloat(r.w) || 0) * f;
-      const h = (parseFloat(r.h) || 0) * f;
-      const q = parseFloat(r.q) || 0;
-      const gw = parseFloat(r.gw) || 0;
-      cbm += (l * w * h / 1e6) * q;
-      kg += gw * q;
+  function changeMode(next: Mode) {
+    if (byVolume !== (next === 'sea' || next === 'sea500')) {
+      setRate('');
+      setMin(byVolume ? '0' : '1');
     }
-    const div = mode === 'air5' ? 5000 : 6000;
-    const vw = (cbm * 1e6) / div;
-    const cw = Math.max(kg, vw);
-    const minV = parseFloat(min) || 0;
-    const basis = mode === 'sea' ? Math.max(cbm, minV) : Math.max(cw, minV);
-    const cost = basis * (parseFloat(rate) || 0);
-    return { cbm, kg, vw, cw, basis, cost };
-  }, [rows, unit, mode, rate, min]);
-
-  const upd = (id: number, k: keyof Row, v: string) =>
-    setRows(rs => rs.map(r => (r.id === id ? { ...r, [k]: v } : r)));
-
-  const add = () => setRows(rs => [...rs, { id: Date.now(), name: '', l: '', w: '', h: '', q: '1', gw: '' }]);
-  const del = (id: number) => setRows(rs => (rs.length > 1 ? rs.filter(r => r.id !== id) : rs));
+    setMode(next);
+  }
 
   return (
-    <div className="space-y-6">
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <label className="block">
-          <span className="text-sm text-gray-600">单位</span>
-          <select value={unit} onChange={e => setUnit(e.target.value as 'cm' | 'in')} className="mt-1 w-full border rounded-lg p-2">
-            <option value="cm">厘米 cm</option>
-            <option value="in">英寸 in</option>
+    <div className="space-y-6 text-sm text-slate-700 dark:text-slate-200">
+      <div className="grid gap-4 sm:grid-cols-2">
+        <label>计费方式
+          <select className={input} value={mode} onChange={e => changeMode(e.target.value as Mode)}>
+            <option value="sea">海运 · 实测体积</option>
+            <option value="sea500">海运 · 按箱型折算 1:500</option>
+            <option value="air6">空运 · 体积重 ÷6000</option>
+            <option value="air5">空运 · 体积重 ÷5000</option>
           </select>
         </label>
-        <label className="block">
-          <span className="text-sm text-gray-600">计费方式</span>
-          <select value={mode} onChange={e => setMode(e.target.value as 'sea' | 'air6' | 'air5')} className="mt-1 w-full border rounded-lg p-2">
-            <option value="sea">海运（按 CBM）</option>
-            <option value="air6">空运（体积重 ÷ 6000）</option>
-            <option value="air5">空运（体积重 ÷ 5000）</option>
+        <label>尺寸单位
+          <select className={input} value={unit} onChange={e => setUnit(e.target.value as Unit)}>
+            <option value="cm">厘米 cm</option><option value="in">英寸 in</option>
           </select>
         </label>
       </div>
 
-      <div className="overflow-x-auto">
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="text-left text-gray-500 border-b">
-              <th className="py-2">箱型</th><th>长</th><th>宽</th><th>高</th><th>件数</th><th>单件毛重 kg</th><th></th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map(r => (
-              <tr key={r.id} className="border-b last:border-0">
-                <td className="py-2 pr-2"><input value={r.name} onChange={e => upd(r.id, 'name', e.target.value)} className="w-24 border rounded p-1" placeholder="纸箱/木箱" /></td>
-                {(['l', 'w', 'h', 'q', 'gw'] as const).map(k => (
-                  <td key={k} className="pr-2"><input type="number" value={r[k]} onChange={e => upd(r.id, k, e.target.value)} className="w-20 border rounded p-1" /></td>
-                ))}
-                <td><button onClick={() => del(r.id)} className="text-gray-400 hover:text-red-500">×</button></td>
-              </tr>
+      {rows.map((row, index) => (
+        <fieldset key={row.id} className="min-w-0 rounded-xl border border-slate-200 px-4 pb-4 dark:border-slate-700">
+          <legend className="px-1 font-semibold">箱型 {index + 1}</legend>
+          <div className="grid grid-cols-2 gap-3 pt-2 sm:grid-cols-3">
+            <label className="min-w-0">包装名称
+              <input className={input} value={row.name} onChange={e => update(row.id, 'name', e.target.value)} placeholder="纸箱或木箱" />
+            </label>
+            {fields.map(([k, title]) => (
+              <label key={k} className="min-w-0">{title}{k !== 'gw' && k !== 'q' && ' (' + unit + ')'}
+                <input className={input} type="number" min={k === 'q' ? 1 : 0} step={k === 'q' ? 1 : 'any'}
+                  inputMode={k === 'q' ? 'numeric' : 'decimal'} required value={row[k]} onChange={e => update(row.id, k, e.target.value)} />
+              </label>
             ))}
-          </tbody>
-        </table>
-      </div>
-
-      <div className="flex flex-wrap gap-3">
-        <button onClick={add} className="px-4 py-2 border rounded-lg text-sm">+ 添加箱型</button>
-      </div>
-
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        {[
-          { k: '总体积 CBM', v: result.cbm.toFixed(3) },
-          { k: '实际总重 kg', v: result.kg.toFixed(1) },
-          { k: '体积重 kg', v: result.vw.toFixed(1) },
-          { k: '计费重 kg', v: result.cw.toFixed(1) },
-        ].map(x => (
-          <div key={x.k} className="bg-blue-50 border border-blue-100 rounded-xl p-3">
-            <div className="text-xl font-bold text-blue-700">{x.v}</div>
-            <div className="text-xs text-gray-500">{x.k}</div>
           </div>
-        ))}
-      </div>
+          {rows.length > 1 && <button type="button" className="mt-2 flex min-h-11 cursor-pointer items-center gap-2 text-red-700 dark:text-red-300"
+            onClick={() => setRows(rs => rs.filter(r => r.id !== row.id))}><Trash2 size={16} aria-hidden />删除箱型 {index + 1}</button>}
+        </fieldset>
+      ))}
+      <button type="button" className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-slate-300 px-4 font-semibold"
+        onClick={() => setRows([...rows, { id: nextId.current++, name: '', l: '', w: '', h: '', q: '1', gw: '' }])}>
+        <Plus size={16} aria-hidden />添加箱型
+      </button>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <label className="block">
-          <span className="text-sm text-gray-600">单价（元/CBM 或 元/kg）</span>
-          <input type="number" value={rate} onChange={e => setRate(e.target.value)} className="mt-1 w-full border rounded-lg p-2" />
+      <div className="grid gap-4 sm:grid-cols-2">
+        <label>最低计费量（{chargeUnit}）
+          <input className={input} type="number" min="0" step="any" inputMode="decimal" value={min} onChange={e => setMin(e.target.value)} />
         </label>
-        <label className="block">
-          <span className="text-sm text-gray-600">最低计费量（kg 或 CBM）</span>
-          <input type="number" value={min} onChange={e => setMin(e.target.value)} className="mt-1 w-full border rounded-lg p-2" />
+        <label>单价（元/{chargeUnit}）
+          <input className={input} type="number" min="0" step="any" inputMode="decimal" value={rate} placeholder="按报价填写，选填" onChange={e => setRate(e.target.value)} />
         </label>
       </div>
-
-      <div className="grid grid-cols-2 gap-3">
-        <div className="bg-gray-50 border rounded-xl p-3">
-          <div className="text-xl font-bold">{mode === 'sea' ? `${result.basis.toFixed(3)} CBM` : `${result.basis.toFixed(1)} kg`}</div>
-          <div className="text-xs text-gray-500">按此单价计费</div>
-        </div>
-        <div className="bg-gray-50 border rounded-xl p-3">
-          <div className="text-xl font-bold">¥{result.cost.toFixed(0)}</div>
-          <div className="text-xs text-gray-500">预估运费（不含附加费）</div>
-        </div>
-      </div>
-
-      <p className="text-xs text-gray-500">
-        体积重 = 长×宽×高(cm) ÷ 除数；计费重取实际重量与体积重的较大者。本工具只做估算，不含报关、清关、派送、燃油与旺季附加费，实际以报价单和复尺复重为准。
+      <p className="leading-6">
+        {byVolume ? '海运默认最低计费 1 方。' : '空运默认 0 表示暂不设最低计费量。请确认最低收费，普货不足 50 公斤请单独询价。'}
+        {mode === 'sea500' && '各箱型分别取实测体积与毛重 ÷ 500 的较大值，再相加。'}
+        请按报价单调整，切换海空运会重置单价和最低计费量。<Link href="/pricing/" className="font-semibold underline">查看参考价</Link>
       </p>
+
+      <div aria-live="polite" className="rounded-xl bg-[#0b304e] p-5 text-white">
+        {result ? (
+          <>
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+              {[
+                ['实测体积', result.cbm.toFixed(3) + ' CBM'],
+                ['实际总重', result.kg.toFixed(2) + ' kg'],
+                [byVolume ? '计费前体积' : '体积重', byVolume ? result.raw.toFixed(3) + ' CBM' : result.airWeight.toFixed(2) + ' kg'],
+                ['计费量', result.basis.toFixed(byVolume ? 3 : 2) + ' ' + chargeUnit],
+              ].map(([label, value]) => (
+                <div key={label}><p className="text-slate-200">{label}</p><p className="mt-1 break-words text-lg font-bold">{value}</p></div>
+              ))}
+            </div>
+            <p className="mt-4 border-t border-slate-500 pt-4 font-semibold text-[#ffb773]">
+              {result.cost == null ? '输入大于 0 的单价可估算运费' : '预估运费 ¥' + result.cost.toFixed(2)}
+            </p>
+            {result.raw < +min && <p className="mt-2">货量低于所填下限，已按最低计费量计算。</p>}
+          </>
+        ) : <p>请填写正数尺寸、毛重、整数件数和非负最低计费量。</p>}
+      </div>
+      <p>结果仅按所填单价估算，未另外计算包装、清关、派送等费用。最终以复尺复重和书面报价为准。</p>
+      <Link href="/contact/#inquiry" className="inline-flex min-h-12 items-center rounded-lg bg-[#ff922e] px-5 font-semibold text-[#071f36]">向客服询价</Link>
     </div>
   );
 }

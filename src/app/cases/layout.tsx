@@ -22,7 +22,7 @@ export default function CasesLayout({
 }>) {
   return (
     <>
-      <BreadcrumbJsonLd items={[{ name: '客户案例', path: '/cases/' }]} />
+      <BreadcrumbJsonLd items={[{ name: '合作说明', path: '/cases/' }]} />
       {children}
     </>
   )

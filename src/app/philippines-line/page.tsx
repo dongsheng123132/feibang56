@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
-import { Ship, Plane, Clock, Shield, CheckCircle, Phone, Calculator, Truck, Package, Globe } from 'lucide-react'
-import { baseOpenGraph, SITE_URL, WEBSITE_ID, serviceJsonLd, alternateTypes } from '@/config/seo'
+import { Ship, Plane, Clock, Shield, CheckCircle, Phone, Calculator, Truck, Package } from 'lucide-react'
+import { baseOpenGraph, SITE_URL, WEBSITE_ID, serviceJsonLd, alternateTypes, SEA_RATES, AIR_RATES, PROMO_DATE, DDP_SCOPE } from '@/config/seo'
 import BreadcrumbJsonLd from '@/components/BreadcrumbJsonLd'
 
 export const metadata: Metadata = {
@@ -27,9 +27,9 @@ export const metadata: Metadata = {
 // 线路类常见问题（静态渲染，供搜索引擎与 AI 抓取）
 const lineFaqs: [string, string][] = [
   ['中国到菲律宾专线一般多久？', '海运到马尼拉约 14–16 天（含清关），空运约 3–5 天（含清关），快递小包约 5–7 天。宿务、达沃、怡朗等外岛还需加国内段转运与派送时间，具体以当票报价单为准。'],
-  ['双清包税是包哪些费用？', '包含中国出口报关、干线海运或空运、菲律宾进口清关、进口关税与增值税、以及末端派送；不含特殊包装、超重超尺寸、偏远地区附加与查验产生的额外费用。'],
+  ['双清包税是包哪些费用？', DDP_SCOPE],
   ['收货人需要有菲律宾进口资质吗？', '走 DDP 双清包税通常不需要收货人具备菲律宾进口资质，提供完整收货地址与联系人即可；若需要正式税单或走 DDU，则需要菲律宾进口商主体与 BIR 税号。'],
-  ['哪些货物属于敏感货？', '带电产品、化妆品、液体、粉末、品牌货通常按敏感货处理，可走专线但需提前申报并确认资料；危险品、违禁品、活体动植物不属于可承运范围。'],
+  ['哪些货物属于敏感货？', '带电产品、化妆品等通常需按敏感货核价。液体、粉末等可能需要特殊包装或指定渠道，请先按品名和成分确认分类、资料及能否承运。危险品、违禁品、活体动植物不属于可承运范围。'],
   ['可以先走一小票试单吗？', '可以，而且建议如此。首次合作按入仓、装柜、开船、清关、签收五个节点验收，再决定长期合作与备货节奏。'],
 ];
 
@@ -81,14 +81,14 @@ export default function PhilippinesLine() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link 
-                href="/contact" 
+                href="/contact/#inquiry"
                 className="bg-yellow-400 text-blue-900 px-8 py-4 rounded-lg font-semibold hover:bg-yellow-300 transition-colors inline-flex items-center justify-center"
               >
                 <Phone className="mr-2 h-5 w-5" />
                 立即获取报价
               </Link>
               <Link 
-                href="/pricing" 
+                href="/pricing/"
                 className="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-blue-900 transition-colors inline-flex items-center justify-center"
               >
                 <Calculator className="mr-2 h-5 w-5" />
@@ -117,7 +117,7 @@ export default function PhilippinesLine() {
                 <Shield className="h-8 w-8 text-blue-600" />
               </div>
               <h3 className="text-lg font-bold text-gray-900 mb-2">双清包税</h3>
-              <p className="text-gray-600 text-sm">包含出口清关、进口清关、关税等所有费用</p>
+              <p className="text-gray-600 text-sm">含出口报关、进口清关、关税和增值税。查验、特殊包装及偏远派送等费用请另行确认。</p>
             </div>
 
             <div className="bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-xl transition-shadow">
@@ -132,8 +132,8 @@ export default function PhilippinesLine() {
               <div className="bg-yellow-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Clock className="h-8 w-8 text-yellow-600" />
               </div>
-              <h3 className="text-lg font-bold text-gray-900 mb-2">时效保障</h3>
-              <p className="text-gray-600 text-sm">海运15天，空运3天，时效稳定可靠</p>
+              <h3 className="text-lg font-bold text-gray-900 mb-2">参考时效</h3>
+              <p className="text-gray-600 text-sm">海运约 14–16 天，空运约 3–5 天</p>
             </div>
 
             <div className="bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-xl transition-shadow">
@@ -141,7 +141,7 @@ export default function PhilippinesLine() {
                 <Package className="h-8 w-8 text-purple-600" />
               </div>
               <h3 className="text-lg font-bold text-gray-900 mb-2">货物保障</h3>
-              <p className="text-gray-600 text-sm">全程跟踪，货物保险，安全有保障</p>
+              <p className="text-gray-600 text-sm">凭运单号向客服查货，投保请另行确认</p>
             </div>
           </div>
         </div>
@@ -163,21 +163,18 @@ export default function PhilippinesLine() {
               </p>
               
               <div className="space-y-4">
+                {SEA_RATES.map(item => (
+                  <div className="flex items-center" key={item.name}>
+                    <CheckCircle className="h-5 w-5 text-green-500 mr-3" />
+                    <span className="text-gray-700">{item.cargo}：<strong className="text-blue-600">{item.price} 元/方</strong>
+                      {item.promo && <>（常规参考 {item.originalPrice} 元/方）</>}
+                    </span>
+                  </div>
+                ))}
+                {SEA_RATES[0].promo && <p className="text-sm text-gray-600">海运优惠参考价截至 {PROMO_DATE}（北京时间）。</p>}
                 <div className="flex items-center">
                   <CheckCircle className="h-5 w-5 text-green-500 mr-3" />
-                  <span className="text-gray-700">普通货物：<strong className="text-blue-600">650元/方</strong>（原价700）</span>
-                </div>
-                <div className="flex items-center">
-                  <CheckCircle className="h-5 w-5 text-green-500 mr-3" />
-                  <span className="text-gray-700">敏感货物：<strong className="text-blue-600">750元/方</strong>（原价800）</span>
-                </div>
-                <div className="flex items-center">
-                  <CheckCircle className="h-5 w-5 text-green-500 mr-3" />
-                  <span className="text-gray-700">特殊货物：<strong className="text-blue-600">850元/方</strong>（原价900）</span>
-                </div>
-                <div className="flex items-center">
-                  <CheckCircle className="h-5 w-5 text-green-500 mr-3" />
-                  <span className="text-gray-700">全程时效：<strong className="text-blue-600">15天</strong></span>
+                  <span className="text-gray-700">全程时效：<strong className="text-blue-600">约 14–16 天</strong></span>
                 </div>
                 <div className="flex items-center">
                   <CheckCircle className="h-5 w-5 text-green-500 mr-3" />
@@ -195,7 +192,7 @@ export default function PhilippinesLine() {
                 </div>
                 <div className="bg-white rounded-lg p-4 shadow-sm">
                   <h4 className="font-semibold text-gray-900 mb-2">稳定时效</h4>
-                  <p className="text-gray-600 text-sm">固定船期，15天稳定到达，可预期性强</p>
+                  <p className="text-gray-600 text-sm">约 14–16 天，发货前确认船期和截货日</p>
                 </div>
                 <div className="bg-white rounded-lg p-4 shadow-sm">
                   <h4 className="font-semibold text-gray-900 mb-2">货物安全</h4>
@@ -217,15 +214,15 @@ export default function PhilippinesLine() {
                 <div className="space-y-4">
                   <div className="bg-white rounded-lg p-4 shadow-sm">
                     <h4 className="font-semibold text-gray-900 mb-2">快速时效</h4>
-                    <p className="text-gray-600 text-sm">3天快速到达，适合急件和高价值货物</p>
+                    <p className="text-gray-600 text-sm">约 3–5 天，急件请提前确认航班</p>
                   </div>
                   <div className="bg-white rounded-lg p-4 shadow-sm">
-                    <h4 className="font-semibold text-gray-900 mb-2">灵活起运</h4>
-                    <p className="text-gray-600 text-sm">100公斤起运，适合中小批量货物</p>
+                    <h4 className="font-semibold text-gray-900 mb-2">最低计费量</h4>
+                    <p className="text-gray-600 text-sm">起运条件和最低收费请向客服确认</p>
                   </div>
                   <div className="bg-white rounded-lg p-4 shadow-sm">
-                    <h4 className="font-semibold text-gray-900 mb-2">本周促销</h4>
-                    <p className="text-gray-600 text-sm">普货特价优惠，吨货更有优势</p>
+                    <h4 className="font-semibold text-gray-900 mb-2">阶梯参考价</h4>
+                    <p className="text-gray-600 text-sm">普货 50 公斤、敏感货 100 公斤开始列价</p>
                   </div>
                 </div>
               </div>
@@ -246,29 +243,23 @@ export default function PhilippinesLine() {
                 <div className="bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded">
                   <h4 className="font-semibold text-yellow-800 mb-2">✈️ 近期公开空运参考运价</h4>
                   <div className="space-y-2">
-                    <div className="flex items-center">
-                      <CheckCircle className="h-4 w-4 text-green-500 mr-2" />
-                      <span className="text-gray-700">50公斤起：<strong className="text-red-600">24元/kg</strong></span>
-                    </div>
-                    <div className="flex items-center">
-                      <CheckCircle className="h-4 w-4 text-green-500 mr-2" />
-                      <span className="text-gray-700">100公斤起：<strong className="text-red-600">23元/kg</strong></span>
-                    </div>
-                    <div className="flex items-center">
-                      <CheckCircle className="h-4 w-4 text-green-500 mr-2" />
-                      <span className="text-gray-700">300公斤起：<strong className="text-red-600">22.5元/kg</strong></span>
-                    </div>
+                    {AIR_RATES.filter(item => item.cargo === '普货').map(item => (
+                      <div className="flex items-center" key={item.name}>
+                        <CheckCircle className="h-5 w-5 text-green-500 mr-3" />
+                        <span className="text-gray-700">{item.cargo} {item.kg} 公斤起：<strong className="text-red-600">{item.price} 元/kg</strong></span>
+                      </div>
+                    ))}
                   </div>
                 </div>
                 
                 <div className="space-y-2">
                   <div className="flex items-center">
                     <CheckCircle className="h-5 w-5 text-green-500 mr-3" />
-                    <span className="text-gray-700">敏感货物：<strong className="text-blue-600">31元/kg</strong>（100公斤起）</span>
+                    <span className="text-gray-700">敏感货物：<strong className="text-blue-600">{AIR_RATES[3].price} 元/kg</strong>（{AIR_RATES[3].kg} 公斤起）</span>
                   </div>
                   <div className="flex items-center">
                     <CheckCircle className="h-5 w-5 text-green-500 mr-3" />
-                    <span className="text-gray-700">全程时效：<strong className="text-blue-600">3天</strong></span>
+                    <span className="text-gray-700">全程时效：<strong className="text-blue-600">约 3–5 天</strong></span>
                   </div>
                   <div className="flex items-center">
                     <CheckCircle className="h-5 w-5 text-green-500 mr-3" />
@@ -340,14 +331,14 @@ export default function PhilippinesLine() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link 
-              href="/contact" 
+              href="/contact/#inquiry"
               className="bg-yellow-400 text-blue-900 px-8 py-4 rounded-lg font-semibold hover:bg-yellow-300 transition-colors inline-flex items-center justify-center"
             >
               <Phone className="mr-2 h-5 w-5" />
               联系客服：18665996202
             </Link>
             <Link 
-              href="/pricing" 
+              href="/pricing/"
               className="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-blue-900 transition-colors inline-flex items-center justify-center"
             >
               <Calculator className="mr-2 h-5 w-5" />

@@ -1,7 +1,4 @@
-'use client';
-
 import Image from 'next/image';
-import { CheckCircle, Users, Award, Globe, Truck, Ship } from 'lucide-react';
 
 import company1 from '../../../public/company-1.jpg'
 import company2 from '../../../public/company-2.jpg'
@@ -12,69 +9,12 @@ import company6 from '../../../public/company-6.jpg'
 
 export default function AboutPage() {
   const companyImages = [
-    {
-      src: company1,
-      title: '现代化仓储设施',
-      description: '配备先进的仓储管理系统，确保货物安全存储'
-    },
-    {
-      src: company2,
-      title: '专业操作团队',
-      description: '经验丰富的物流专家，提供专业的货物处理服务'
-    },
-    {
-      src: company3,
-      title: '完善的包装设备',
-      description: '专业的包装流水线，确保货物运输安全'
-    },
-    {
-      src: company4,
-      title: '货物装卸现场',
-      description: '标准化的装卸作业流程，高效安全'
-    },
-    {
-      src: company5,
-      title: '物流运输车队',
-      description: '自有运输车队，提供门到门配送服务'
-    },
-    {
-      src: company6,
-      title: '海运集装箱操作',
-      description: '专业的集装箱装卸和海运操作经验'
-    }
-  ];
-
-  const advantages = [
-    {
-      icon: '🏢',
-      title: '直营模式',
-      description: '直接与船公司、航空公司合作，无中间环节，价格更优惠'
-    },
-    {
-      icon: '🌏',
-      title: '专业专线',
-      description: '公司成立于 2021 年、专注菲律宾物流，深度了解当地市场和政策'
-    },
-    {
-      icon: '📦',
-      title: '双清包税',
-      description: '提供一站式双清包税服务，客户无需操心清关事宜'
-    },
-    {
-      icon: '⚡',
-      title: '时效保障',
-      description: '海运 14–16 天、空运 3–5 天（含清关），以报价单约定为准'
-    },
-    {
-      icon: '💰',
-      title: '价格透明',
-      description: '报价单列明计费口径与包含项，无隐藏费用'
-    },
-    {
-      icon: '🔒',
-      title: '安全可靠',
-      description: '全程保险，专业包装，货物安全有保障'
-    }
+    { src: company1, title: '深圳福永仓外景', description: '送货前请与客服确认入仓时间和唛头。' },
+    { src: company2, title: '办公区入口', description: '福永仓与办公室同在翠岗工业四区 26 栋。' },
+    { src: company3, title: '仓库装卸区', description: '纸箱、木箱和托盘货物在这里交接。' },
+    { src: company4, title: '集装箱靠台', description: '整批装柜前，请核对货物件数与外包装。' },
+    { src: company5, title: '木箱货物装车', description: '大件货物请提前提供含包装的外尺寸和毛重。' },
+    { src: company6, title: '纸箱与托盘货物', description: '多箱货物请标明箱号，方便收货和核对。' },
   ];
 
   const milestones = [
@@ -111,29 +51,15 @@ export default function AboutPage() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Hero Section */}
-      <section className="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-20">
-        <div className="container mx-auto px-4 text-center">
-          <h1 className="text-5xl font-bold mb-6">关于菲邦物流</h1>
-          <p className="text-2xl mb-8">中菲物流专家 · 公司成立于 2021 年、专注菲律宾专线</p>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
-            <div className="bg-white/10 rounded-lg p-6">
-              <div className="text-3xl font-bold">2021</div>
-              <div className="text-sm opacity-90">公司成立</div>
-            </div>
-            <div className="bg-white/10 rounded-lg p-6">
-              <div className="text-3xl font-bold">4 地</div>
-              <div className="text-sm opacity-90">菲律宾覆盖</div>
-            </div>
-            <div className="bg-white/10 rounded-lg p-6">
-              <div className="text-3xl font-bold">14–16 天</div>
-              <div className="text-sm opacity-90">海运时效</div>
-            </div>
-            <div className="bg-white/10 rounded-lg p-6">
-              <div className="text-3xl font-bold">3–5 天</div>
-              <div className="text-sm opacity-90">空运时效</div>
-            </div>
+      <section className="bg-[#0b304e] text-white">
+        <div className="fb-container grid items-center gap-8 py-12 md:grid-cols-2 md:py-16">
+          <div>
+            <p className="mb-5 text-sm font-semibold tracking-widest text-[#ffb773]">深圳宝安 · 福永仓</p>
+            <h1 className="mb-5 text-4xl font-bold md:text-5xl">关于菲邦国际物流</h1>
+            <p className="max-w-lg text-lg leading-8 text-slate-200">深圳市菲邦国际物流有限公司成立于 2021 年，专做中国至菲律宾海运和空运。深圳仓负责收货、验货和打托，菲律宾段衔接清关和派送。</p>
+            <div className="fb-actions"><a className="fb-action" href="#entity">核对公司信息</a><a className="fb-line" href="#warehouse">查看仓库实景</a></div>
           </div>
+          <Image priority src={company1} alt="深圳福永仓收货入口" className="aspect-[3/2] w-full rounded-xl object-cover" />
         </div>
       </section>
 
@@ -141,11 +67,8 @@ export default function AboutPage() {
       <section className="py-20 bg-gray-50" id="entity">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-4xl font-bold mb-6 text-gray-900 text-center">关于“菲邦”这个名字：先说清我们是谁</h2>
-            <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-              海外平台上还有其它译名同为“菲邦 / Fubon / Fibong”的物流公司，部分评价可能张冠李戴。
-              为避免混淆，我们把可以逐项核对的信息集中在这里——你可以拿去和营业执照、工商公示、付款账户逐条比对。
-            </p>
+            <h2 className="mb-5 text-3xl font-bold text-gray-900">公司信息核对</h2>
+            <p className="mb-8 text-lg leading-relaxed text-gray-600">首次合作时，请核对营业执照、报价单和对公收款账户上的公司全称。送货请到 26 栋一楼收货区，二楼为办公室。</p>
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse bg-white rounded-lg overflow-hidden shadow">
                 <thead className="bg-blue-600 text-white">
@@ -203,36 +126,12 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 公司介绍 */}
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-4xl font-bold mb-8 text-gray-900">专业的中菲物流服务商</h2>
-            <p className="text-xl text-gray-600 mb-12 leading-relaxed">
-              深圳市菲邦国际物流有限公司成立于 2021 年，专注中国到菲律宾专线物流：海运与空运 DDP 双清包税到门，
-              覆盖马尼拉、宿务、达沃、怡朗及菲律宾全境。我们与船公司、航空公司订舱合作，
-              并为客户办理出口报关、菲律宾进口清关和末端派送。价格与时效以正式报价单为准。
-            </p>
-            <div className="bg-blue-50 rounded-xl p-8">
-              <h3 className="text-2xl font-bold mb-4 text-blue-900">我们的使命</h3>
-              <p className="text-lg text-blue-800">
-                让中菲贸易更简单，为客户创造更大价值，成为中菲物流领域最值得信赖的合作伙伴。
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 公司实力展示 */}
-      <section className="py-16 bg-gray-50">
-        <div className="container mx-auto px-4">
-          <h2 className="text-4xl font-bold text-center mb-12 text-gray-900">公司实力展示</h2>
-          <p className="text-xl text-center text-gray-600 mb-16">
-            真实的公司环境和专业设备，展现我们的实力和专业水准
-          </p>
+      <section className="bg-white py-14" id="warehouse">
+        <div className="fb-container">
+          <h2 className="mb-8 text-3xl font-bold text-gray-900">深圳福永仓实景</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {companyImages.map((image, index) => (
-              <div key={index} className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+              <div key={index} className="bg-white rounded-xl border border-slate-200 overflow-hidden hover:shadow-xl transition-shadow">
                 <div className="relative h-48">
                   <Image
                     src={image.src}
@@ -251,22 +150,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 核心优势 */}
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-4">
-          <h2 className="text-4xl font-bold text-center mb-12 text-gray-900">核心优势</h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {advantages.map((advantage, index) => (
-              <div key={index} className="text-center p-8 bg-gray-50 rounded-xl hover:bg-blue-50 transition-colors">
-                <div className="text-5xl mb-4">{advantage.icon}</div>
-                <h3 className="text-2xl font-bold mb-4 text-gray-900">{advantage.title}</h3>
-                <p className="text-gray-600 leading-relaxed">{advantage.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* 发展历程 */}
       <section className="py-20 bg-blue-50">
         <div className="container mx-auto px-4">
@@ -274,7 +157,7 @@ export default function AboutPage() {
           <div className="max-w-4xl mx-auto">
             <div className="space-y-8">
               {milestones.map((milestone, index) => (
-                <div key={index} className="flex items-center bg-white rounded-xl p-6 shadow-lg">
+                <div key={index} className="flex items-center bg-white rounded-xl p-6 border border-slate-200">
                   <div className="flex-shrink-0 w-20 h-20 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-lg mr-6">
                     {milestone.year}
                   </div>
@@ -289,35 +172,12 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 服务承诺 */}
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-4xl font-bold mb-8 text-gray-900">服务承诺</h2>
-            <div className="grid md:grid-cols-2 gap-8">
-              <div className="bg-gradient-to-br from-blue-500 to-blue-600 text-white p-8 rounded-xl">
-                <h3 className="text-2xl font-bold mb-4">价格口径</h3>
-                <p className="text-lg">
-                  公开参考价在价格中心页公示：海运小件双清包税到门按立方米、空运按公斤阶梯报价。最终运价以当票书面报价单为准，不做无法核对的价格承诺。
-                </p>
-              </div>
-              <div className="bg-gradient-to-br from-green-500 to-green-600 text-white p-8 rounded-xl">
-                <h3 className="text-2xl font-bold mb-4">服务承诺</h3>
-                <p className="text-lg">
-                  客服电话/微信 18665996202，工作时间周一至周五 9:00–18:00、周六 9:00–17:00；货物状态凭运单号联系客服核对，延误处理按合同约定执行。
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* 联系我们 */}
       <section className="py-20 bg-gradient-to-r from-blue-600 to-blue-800 text-white">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-4xl font-bold mb-8">选择菲邦，选择专业</h2>
+          <h2 className="text-4xl font-bold mb-8">发货前先确认运费</h2>
           <p className="text-xl mb-12">
-            公司成立于 2021 年，专注菲律宾专线，直营对接，为您提供中菲物流服务
+            请提供收货城市、品名、箱数、外箱尺寸和单箱毛重。
           </p>
           <div className="flex flex-col sm:flex-row gap-6 justify-center">
             <a
@@ -334,9 +194,9 @@ export default function AboutPage() {
             </a>
             <a
               href="tel:18665996202"
-              className="bg-green-500 text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-green-600 transition-colors"
+              className="bg-blue-900 text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-blue-800 transition-colors"
             >
-              📞 18665996202
+              电话 18665996202
             </a>
           </div>
         </div>

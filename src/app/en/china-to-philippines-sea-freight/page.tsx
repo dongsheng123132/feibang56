@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { Ship, Plane, Calculator, CheckCircle2, AlertTriangle, Phone, Mail, MapPin, FileText } from 'lucide-react'
-import { baseOpenGraph, COMPANY, SITE_URL, ORGANIZATION_ID, WEBSITE_ID, alternateTypes } from '@/config/seo'
+import { baseOpenGraph, COMPANY, SITE_URL, ORGANIZATION_ID, WEBSITE_ID, alternateTypes, AIR_RATES, SEA_RATES, PROMO_DATE } from '@/config/seo'
 import BreadcrumbJsonLd from '@/components/BreadcrumbJsonLd'
 
 const PAGE_PATH = '/en/china-to-philippines-sea-freight/'
@@ -10,7 +10,7 @@ const PAGE_URL = `${SITE_URL}${PAGE_PATH}`
 export const metadata: Metadata = {
   title: 'China to Philippines Sea Freight LCL & DDP (Manila) | Fibong',
   description:
-    'China to Philippines door-to-door LCL sea freight from Shenzhen (14-16 days, ref CNY 650-700/CBM) & air DDP to Manila, Cebu & Davao, with 4.82 CBM example.',
+    'China to Philippines door-to-door LCL sea freight from Shenzhen (14-16 days, LCL rates) & air DDP to Manila, Cebu & Davao, with 4.82 CBM example.',
   alternates: {
     canonical: PAGE_PATH,
     languages: {
@@ -39,7 +39,7 @@ const faqs = [
   {
     question: 'How is chargeable CBM calculated for heavy items like marble furniture?',
     answer:
-      'For China-to-Philippines LCL sea freight, cargo is typically billed by the greater of actual packed CBM or weight-converted CBM using a 1:500 ratio (gross weight in kg divided by 500). For example, 680 kg of marble tables occupying 1.01 CBM is billed as 680 / 500 = 1.36 CBM. Packed exterior dimensions including plywood crating apply.',
+      'If the carrier applies a 1:500 rule, compare packed volume with gross weight in kg divided by 500 and use the larger figure. A 680 kg marble table packed in 1.01 CBM counts as 1.36 CBM. For mixed loads, confirm whether the carrier compares each package type separately or applies the rule to the entire shipment.',
   },
   {
     question: 'How long does shipping from Shenzhen to Manila take by sea vs air?',
@@ -64,7 +64,7 @@ const pageJsonLd = {
       inLanguage: 'en',
       isPartOf: { '@id': WEBSITE_ID },
       about: { '@id': `${PAGE_URL}#service` },
-      dateModified: '2026-12-05',
+      dateModified: '2026-12-19',
     },
     {
       '@type': 'Service',
@@ -98,7 +98,7 @@ const pageJsonLd = {
 
 export default function ChinaToPhilippinesSeaFreightEn() {
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div lang="en" className="min-h-screen bg-gray-50">
       <BreadcrumbJsonLd
         items={[
           { name: 'Philippines Line', path: '/philippines-line/' },
@@ -130,7 +130,7 @@ export default function ChinaToPhilippinesSeaFreightEn() {
           <p className="text-lg md:text-xl text-blue-100 leading-relaxed max-w-3xl mb-8">
             Operated by <strong>Shenzhen Fibong International Logistics Co., Ltd.</strong> (USCC{' '}
             <code>{COMPANY.uscc}</code>, Shenzhen Bao&apos;an Fuyong warehouse). Direct LCL sea freight and air
-            freight from China to Metro Manila with published reference rates, clear 1:500 chargeable-weight rules,
+            freight from China to Metro Manila with published reference rates, a worked 1:500 example,
             and written per-shipment quotations.
           </p>
           <div className="flex flex-wrap gap-4">
@@ -152,17 +152,17 @@ export default function ChinaToPhilippinesSeaFreightEn() {
         </div>
       </section>
 
-      <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
         {/* Direct Summary / BLUF */}
         <section className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 md:p-8">
           <h2 className="text-2xl font-bold text-gray-900 mb-3">Quick Reference Summary</h2>
           <p className="text-gray-700 leading-relaxed mb-4">
             For retail stores, e-commerce sellers, and furniture buyers shipping <strong>1 to 15+ CBM</strong> from
             Shenzhen, Foshan, Guangzhou, or Yiwu to Metro Manila: our public reference LCL sea freight DDP rate for
-            general cargo is <strong>CNY 650/CBM (promotional reference)</strong> /{' '}
-            <strong>CNY 700/CBM (standard reference)</strong> with an estimated door-to-door transit time of{' '}
+            general cargo is {SEA_RATES[0].promo && <strong>CNY {SEA_RATES[0].price}/CBM (offer through {PROMO_DATE}) / </strong>}
+            <strong>CNY {SEA_RATES[0].originalPrice}/CBM (standard reference)</strong> with an estimated door-to-door transit time of{' '}
             <strong>14–16 days</strong> including export and import clearance. Air freight DDP reference starts from{' '}
-            <strong>CNY 24/kg (50 kg+ general cargo, est. 3–5 days)</strong>.
+            <strong>CNY {AIR_RATES[0].price}/kg (50 kg+ general cargo, est. 3–5 days)</strong>.
           </p>
           <p className="text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-3.5">
             <strong>Rate disclosure:</strong> All figures below are public reference rates published as of December
@@ -185,7 +185,7 @@ export default function ChinaToPhilippinesSeaFreightEn() {
               <thead>
                 <tr className="bg-gray-100 border-b border-gray-200 text-gray-800">
                   <th className="py-3 px-4 font-semibold">Service Tier</th>
-                  <th className="py-3 px-4 font-semibold">Promo Ref.</th>
+                  <th className="py-3 px-4 font-semibold">Offer {SEA_RATES[0].promo && <>to {PROMO_DATE}</>}</th>
                   <th className="py-3 px-4 font-semibold">Standard Ref.</th>
                   <th className="py-3 px-4 font-semibold">Est. Transit</th>
                   <th className="py-3 px-4 font-semibold">Notes &amp; Minimums</th>
@@ -194,36 +194,36 @@ export default function ChinaToPhilippinesSeaFreightEn() {
               <tbody className="divide-y divide-gray-200 text-gray-700">
                 <tr>
                   <td className="py-3 px-4 font-medium">Sea LCL DDP — General Cargo</td>
-                  <td className="py-3 px-4 font-semibold text-blue-700">CNY 650 / CBM</td>
-                  <td className="py-3 px-4">CNY 700 / CBM</td>
+                  <td className="py-3 px-4 font-semibold text-blue-700">{SEA_RATES[0].promo ? `CNY ${SEA_RATES[0].price} / CBM` : '—'}</td>
+                  <td className="py-3 px-4">CNY {SEA_RATES[0].originalPrice} / CBM</td>
                   <td className="py-3 px-4">14–16 days</td>
-                  <td className="py-3 px-4">1 CBM min. Billing: max(packed CBM, kg ÷ 500)</td>
+                  <td className="py-3 px-4">Typical 1 CBM minimum. Confirm whether the 1:500 rule applies.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-4 font-medium">Sea LCL DDP — Sensitive Cargo</td>
-                  <td className="py-3 px-4 font-semibold text-blue-700">CNY 750 / CBM</td>
-                  <td className="py-3 px-4">CNY 800 / CBM</td>
+                  <td className="py-3 px-4 font-semibold text-blue-700">{SEA_RATES[1].promo ? `CNY ${SEA_RATES[1].price} / CBM` : '—'}</td>
+                  <td className="py-3 px-4">CNY {SEA_RATES[1].originalPrice} / CBM</td>
                   <td className="py-3 px-4">14–16 days</td>
                   <td className="py-3 px-4">Cosmetics, liquids, powders — pre-declaration required</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-4 font-medium">Sea LCL DDP — Special Cargo</td>
-                  <td className="py-3 px-4 font-semibold text-blue-700">CNY 850 / CBM</td>
-                  <td className="py-3 px-4">CNY 900 / CBM</td>
+                  <td className="py-3 px-4 font-semibold text-blue-700">{SEA_RATES[2].promo ? `CNY ${SEA_RATES[2].price} / CBM` : '—'}</td>
+                  <td className="py-3 px-4">CNY {SEA_RATES[2].originalPrice} / CBM</td>
                   <td className="py-3 px-4">14–16 days</td>
                   <td className="py-3 px-4">Special declaration/handling; confirm HS/specs first</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-4 font-medium">Air DDP — General (50 kg+)</td>
                   <td className="py-3 px-4">—</td>
-                  <td className="py-3 px-4 font-semibold text-blue-700">CNY 24 / kg</td>
+                  <td className="py-3 px-4 font-semibold text-blue-700">CNY {AIR_RATES[0].price} / kg</td>
                   <td className="py-3 px-4">3–5 days</td>
-                  <td className="py-3 px-4">100 kg+: CNY 23/kg; 300 kg+: CNY 22.5/kg (vol. L×W×H÷6000)</td>
+                  <td className="py-3 px-4">100 kg+: CNY {AIR_RATES[1].price}/kg; 300 kg+: CNY {AIR_RATES[2].price}/kg (vol. L×W×H÷6000)</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-4 font-medium">Air DDP — Sensitive (100 kg+)</td>
                   <td className="py-3 px-4">—</td>
-                  <td className="py-3 px-4 font-semibold text-blue-700">CNY 31 / kg</td>
+                  <td className="py-3 px-4 font-semibold text-blue-700">CNY {AIR_RATES[3].price} / kg</td>
                   <td className="py-3 px-4">3–5 days</td>
                   <td className="py-3 px-4">Confirm item list &amp; battery/MSDS docs before pickup</td>
                 </tr>
@@ -246,9 +246,9 @@ export default function ChinaToPhilippinesSeaFreightEn() {
             </h2>
           </div>
           <p className="text-gray-600 mb-5 text-sm md:text-base">
-            <strong>Illustrative calculation example (not a confirmed invoice):</strong> Below shows how a Metro
-            Manila store or renovation buyer importing ~5 CBM of mixed furniture from Foshan/Shenzhen calculates
-            chargeable CBM—including why heavy marble pieces trigger the <strong>1:500 weight-to-volume rule</strong>.
+            This example applies the <strong>1:500 weight-to-volume rule</strong> to each type of package.
+            It rounds each row to two decimal places before adding the figures. Confirm the calculation and rounding
+            rules on your written quote.
           </p>
 
           <div className="overflow-x-auto mb-6">
@@ -265,15 +265,15 @@ export default function ChinaToPhilippinesSeaFreightEn() {
               </thead>
               <tbody className="divide-y divide-gray-200 text-gray-700">
                 <tr>
-                  <td className="py-2.5 px-3">Solid wood dining table + 6 chairs (plywood crate)</td>
-                  <td className="py-2.5 px-3">3</td>
-                  <td className="py-2.5 px-3">2.15 CBM</td>
+                  <td className="py-2.5 px-3">Solid wood dining table + 6 chairs (160 × 90 × 35 cm per box, average)</td>
+                  <td className="py-2.5 px-3">4</td>
+                  <td className="py-2.5 px-3">2.02 CBM</td>
                   <td className="py-2.5 px-3">260 kg</td>
                   <td className="py-2.5 px-3">0.52 CBM</td>
-                  <td className="py-2.5 px-3 font-semibold">2.15 CBM (by volume)</td>
+                  <td className="py-2.5 px-3 font-semibold">2.02 CBM (by volume)</td>
                 </tr>
                 <tr className="bg-amber-50/40">
-                  <td className="py-2.5 px-3">Marble coffee table + 2 side tables (plywood crate)</td>
+                  <td className="py-2.5 px-3">Marble coffee table (140 × 80 × 45 cm per crate)</td>
                   <td className="py-2.5 px-3">2</td>
                   <td className="py-2.5 px-3">1.01 CBM</td>
                   <td className="py-2.5 px-3">680 kg</td>
@@ -281,12 +281,12 @@ export default function ChinaToPhilippinesSeaFreightEn() {
                   <td className="py-2.5 px-3 font-semibold text-amber-900">1.36 CBM (by 1:500 weight)</td>
                 </tr>
                 <tr>
-                  <td className="py-2.5 px-3">3-seater fabric sofa (protective wrap + carton)</td>
-                  <td className="py-2.5 px-3">2</td>
-                  <td className="py-2.5 px-3">1.31 CBM</td>
+                  <td className="py-2.5 px-3">3-seater fabric sofa (210 × 95 × 72 cm)</td>
+                  <td className="py-2.5 px-3">1</td>
+                  <td className="py-2.5 px-3">1.44 CBM</td>
                   <td className="py-2.5 px-3">95 kg</td>
                   <td className="py-2.5 px-3">0.19 CBM</td>
-                  <td className="py-2.5 px-3 font-semibold">1.31 CBM (by volume)</td>
+                  <td className="py-2.5 px-3 font-semibold">1.44 CBM (by volume)</td>
                 </tr>
                 <tr className="bg-gray-100 font-semibold text-gray-900">
                   <td className="py-3 px-3">Total (Illustrative Example)</td>
@@ -294,12 +294,17 @@ export default function ChinaToPhilippinesSeaFreightEn() {
                   <td className="py-3 px-3">4.47 CBM</td>
                   <td className="py-3 px-3">1,035 kg</td>
                   <td className="py-3 px-3">—</td>
-                  <td className="py-3 px-3 text-blue-800">4.82 CBM billed</td>
+                  <td className="py-3 px-3 text-blue-800">4.82 CBM</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
+          <p className="mb-6 text-sm leading-6 text-gray-700">
+            The calculator uses unrounded figures. With these dimensions it totals 4.4604 CBM measured and
+            4.8124 CBM chargeable, or CNY 3,128.06 at CNY 650 per CBM. The example below uses the rounded
+            total of 4.82 CBM.
+          </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="bg-green-50 border border-green-200 rounded-lg p-5">
               <h3 className="font-bold text-green-900 mb-2 flex items-center gap-2">
@@ -308,7 +313,7 @@ export default function ChinaToPhilippinesSeaFreightEn() {
               </h3>
               <ul className="text-sm text-green-950 space-y-1.5 list-disc pl-5">
                 <li>
-                  <strong>4.82 CBM × CNY 650 = CNY 3,133</strong> (promo ref.) or{' '}
+                  <strong>4.82 CBM × CNY 650 = CNY 3,133</strong> (December 2026 example) or{' '}
                   <strong>4.82 CBM × CNY 700 = CNY 3,374</strong> (standard ref.)
                 </li>
                 <li>China export customs declaration &amp; Shenzhen consolidation handling</li>
@@ -339,7 +344,7 @@ export default function ChinaToPhilippinesSeaFreightEn() {
             6 Details to Include for a Firm Written Quotation
           </h2>
           <p className="text-gray-600 mb-4 text-sm md:text-base">
-            Send these details via email or WeChat so we can return an itemized quotation with zero hidden fees:
+            Send these details by email or WeChat for an itemized quote showing included services and any additional charges.
           </p>
           <ol className="list-decimal pl-5 space-y-2 text-gray-700 text-sm md:text-base">
             <li>Cargo description &amp; material (e.g., solid wood, marble, fabric, batteries, or branded items).</li>
@@ -413,7 +418,7 @@ export default function ChinaToPhilippinesSeaFreightEn() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </div>
   )
 }

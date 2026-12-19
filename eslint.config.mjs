@@ -18,7 +18,6 @@ const eslintConfig = [
       "out/**",
       "build/**",
       "next-env.d.ts",
-      "src/**", // 忽略所有源代码文件
     ],
   },
 ];

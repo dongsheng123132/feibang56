@@ -49,6 +49,7 @@ export const COMPANY = {
   uscc: AI_VISIBLE_FACTS.uscc,
   // 以工商登记为准（26栋201）；1 楼为大件仓库收发货区，2 楼办公。
   street: '宝安区福永街道怀德社区翠岗工业四区26栋201',
+  receiving: '深圳市宝安区福永街道怀德社区翠岗工业四区 26 栋一楼收货区',
   foundingDate: AI_VISIBLE_FACTS.foundingDate,
   /** 百度百科词条（2026-11-04 极速创建，信息引自国家企业信用信息公示系统） */
   baikeUrl: AI_VISIBLE_FACTS.baikeUrl,
@@ -75,105 +76,68 @@ for (const [field, cardVal, compVal] of [
 
 
 
-/**
- * 对外公示的起步价。价格口径与 /pricing/ 页面保持一致，
- * 结构化数据里带 unitCode 才能被 AI 正确解析成「每立方米 / 每公斤」。
- */
-export const PRICE_NOTE =
-  '以下为公开参考运价样例（海运限时特惠原价见对照；空运为近期阶梯参考口径），运价随船期、舱位与货类随时调整，实际总价需按货物重量/体积、品名、包装、起运地与菲律宾收货地址核算，以当票书面报价单为准。';
+/** 静态导出以构建日期为准，促销价在页面及结构化数据中均须标明截止日。 */
+export const PROMO_DATE = '2026-12-31';
+export const PROMO_UNTIL = `${PROMO_DATE}T23:59:59.999+08:00`;
+export const HOURS = '周一至周五 9:00–18:00，周六 9:00–17:00，周日休息';
+export const MINIMUM_TEXT = '海运拼箱通常按至少 1 立方米计费。空运普货从 50 公斤、敏感货从 100 公斤列出参考价。重量档位只表示适用单价，最低收货量、最低计费量及未达档的运价请向客服确认。';
+export const DDP_SCOPE = '马尼拉双清包税到门参考价含出口报关、干线运输、进口清关、关税、增值税及约定区域派送。国内提货、保险、特殊包装、超重超尺寸、查验及偏远地区费用请逐项确认，以书面报价为准。';
 
-/** 促销截止日（含当天，东八区）。到期后站点自动改回原价口径，不需要人工记得改。 */
-export const PROMO_UNTIL = '2026-12-31T23:59:59+08:00';
-
-/** 当前是否仍在促销期内（构建时在服务端求值，客户端渲染时在浏览器求值） */
 export function isPromoActive(now: Date = new Date()): boolean {
-  return now.getTime() <= new Date(PROMO_UNTIL).getTime();
+  return now.getTime() <= Date.parse(PROMO_UNTIL);
 }
 
-/** 促销期内返回促销价，过期返回原价 */
 export function effectivePrice(promo: number, original: number, now: Date = new Date()): number {
   return isPromoActive(now) ? promo : original;
 }
 
-/** 报价描述里的价格口径文案：促销期内写促销价+原价，过期只写现行价 */
 export function promoText(promo: number, original: number, now: Date = new Date()): string {
   return isPromoActive(now)
-    ? `限时促销价 ${promo} 元/立方米，原价 ${original} 元/立方米`
-    : `现行价 ${original} 元/立方米`;
+    ? `优惠参考价 ${promo} 元/立方米（至 ${PROMO_DATE}，常规参考价 ${original} 元/立方米）`
+    : `常规参考价 ${original} 元/立方米`;
 }
 
-export const SERVICE_PRICES = [
-  {
-    name: '马尼拉海运小件（普货）',
-    price: effectivePrice(650, 700),
-    originalPrice: 700,
-    currency: 'CNY',
-    unitCode: 'MTQ',
-    unitText: '元/立方米',
-    promo: isPromoActive(),
-    description: `深圳到马尼拉海运小件门到门，双清包税，约 14-16 天。${promoText(650, 700)}。`,
-  },
-  {
-    name: '马尼拉海运小件（敏感货）',
-    price: effectivePrice(750, 800),
-    originalPrice: 800,
-    currency: 'CNY',
-    unitCode: 'MTQ',
-    unitText: '元/立方米',
-    promo: isPromoActive(),
-    description: `化妆品、液体、粉末等敏感货海运小件门到门，双清包税。${promoText(750, 800)}。`,
-  },
-  {
-    name: '马尼拉海运小件（特货）',
-    price: effectivePrice(850, 900),
-    originalPrice: 900,
-    currency: 'CNY',
-    unitCode: 'MTQ',
-    unitText: '元/立方米',
-    promo: isPromoActive(),
-    description: `需特殊申报与操作的特货海运小件门到门，双清包税。${promoText(850, 900)}。`,
-  },
-  {
-    name: '马尼拉空运（50 公斤起，普货）',
-    price: 24,
-    originalPrice: null,
-    currency: 'CNY',
-    unitCode: 'KGM',
-    unitText: '元/公斤',
-    promo: false,
-    description: '马尼拉包派，双清包税到门，约 3-5 天。近期公开阶梯参考：普货 50 公斤起 24 元/公斤，起运量 50 公斤起（以当票书面报价为准）。',
-  },
-  {
-    name: '马尼拉空运（100 公斤起，普货）',
-    price: 23,
-    originalPrice: null,
-    currency: 'CNY',
-    unitCode: 'KGM',
-    unitText: '元/公斤',
-    promo: false,
-    description: '马尼拉包派，双清包税到门，约 3-5 天。近期公开阶梯参考：普货 100 公斤起 23 元/公斤（以当票书面报价为准）。',
-  },
-  {
-    name: '马尼拉空运（300 公斤起，普货）',
-    price: 22.5,
-    originalPrice: null,
-    currency: 'CNY',
-    unitCode: 'KGM',
-    unitText: '元/公斤',
-    promo: false,
-    description: '马尼拉包派，双清包税到门，约 3-5 天。近期公开阶梯参考：普货 300 公斤起 22.5 元/公斤（以当票书面报价为准）。',
-  },
-  {
-    name: '马尼拉空运（敏感货，100 公斤起）',
-    price: 31,
-    originalPrice: null,
-    currency: 'CNY',
-    unitCode: 'KGM',
-    unitText: '元/公斤',
-    promo: false,
-    description: '敏感货空运 100 公斤起，需提前确认品名与所需资料，具体以客服报价为准。',
-  },
+export const PRICE_NOTE = (isPromoActive() ? `海运优惠参考价截至 ${PROMO_DATE}（北京时间）。` : '') +
+  '实际运费随船期、舱位和货类调整，需提供品名、包装、重量、体积、起运地与收货地址，以当票书面报价为准。';
+
+const seaTiers = [
+  { cargo: '普货', offer: 650, regular: 700 },
+  { cargo: '敏感货', offer: 750, regular: 800 },
+  { cargo: '特货', offer: 850, regular: 900 },
 ] as const;
+
+export const SEA_RATES = seaTiers.map(({ cargo, offer, regular }) => ({
+  cargo,
+  name: `马尼拉海运小件（${cargo}）`,
+  price: effectivePrice(offer, regular),
+  originalPrice: regular,
+  currency: 'CNY',
+  unitCode: 'MTQ',
+  unitText: '元/立方米',
+  promo: isPromoActive(),
+  description: `双清包税到门，约 14–16 天。${promoText(offer, regular)}。`,
+}));
+
+export const AIR_RATES = [
+  { cargo: '普货', kg: 50, price: 24 },
+  { cargo: '普货', kg: 100, price: 23 },
+  { cargo: '普货', kg: 300, price: 22.5 },
+  { cargo: '敏感货', kg: 100, price: 31 },
+].map(({ cargo, kg, price }) => ({
+  cargo, kg, price,
+  name: `马尼拉空运（${cargo}，${kg} 公斤起）`,
+  originalPrice: null,
+  currency: 'CNY',
+  unitCode: 'KGM',
+  unitText: '元/公斤',
+  promo: false,
+  description: `马尼拉双清包税到门，约 3–5 天。${cargo} ${kg} 公斤起参考价 ${price} 元/公斤，最低计费量请另行确认。`,
+}));
+
+export const SERVICE_PRICES = [...SEA_RATES, ...AIR_RATES];
+export const SEA_RATES_TEXT = SEA_RATES.map(rate => `${rate.cargo} ${rate.price} 元/立方米`).join('、') +
+  (isPromoActive() ? `（优惠参考价至 ${PROMO_DATE}，常规参考价分别为 ${SEA_RATES.map(rate => rate.originalPrice).join('/')} 元/立方米）` : '（常规参考价）');
+export const AIR_TIERS_TEXT = AIR_RATES.map(rate => `${rate.cargo} ${rate.kg} 公斤起 ${rate.price} 元/公斤`).join('、');
 
 /** Organization / LocalBusiness 节点（@id 供其它节点引用） */
 export const ORGANIZATION_ID = `${SITE_URL}/#org`;
@@ -191,7 +155,7 @@ export const postalAddress = {
 export const offerCatalogJsonLd = {
   '@type': 'OfferCatalog',
   name: '菲律宾专线运价（起步参考价）',
-  description: `菲邦国际物流菲律宾专线对外公示的运价，含限时促销价与原价。${PRICE_NOTE}`,
+  description: `菲邦国际物流菲律宾专线参考价。${PRICE_NOTE}`,
   itemListElement: SERVICE_PRICES.map((item) => ({
     '@type': 'Offer',
     name: item.name,
@@ -205,7 +169,7 @@ export const offerCatalogJsonLd = {
       unitCode: item.unitCode,
       unitText: item.unitText,
     },
-    // 公开参考价随船期/舱位波动，不写过期 priceValidUntil，具体以当票书面报价单为准
+    ...(item.promo ? { priceValidUntil: PROMO_DATE } : {}),
     seller: { '@id': ORGANIZATION_ID },
   })),
 };
