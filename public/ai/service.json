@@ -26,49 +26,44 @@
       "air": "3-5 天（含清关）",
       "courier": "5-7 天"
     },
-    "minimum": "海运拼箱通常按至少 1 立方米计费。空运普货从 50 公斤、敏感货从 100 公斤列出参考价。重量档位只表示适用单价，最低收货量、最低计费量及未达档的运价请向客服确认。",
-    "scope": "马尼拉双清包税到门参考价含出口报关、干线运输、进口清关、关税、增值税及约定区域派送。国内提货、保险、特殊包装、超重超尺寸、查验及偏远地区费用请逐项确认，以书面报价为准。",
     "offers": [
       {
         "name": "马尼拉海运小件（普货）",
         "price": 650,
         "currency": "CNY",
         "unit": "元/立方米",
-        "originalPrice": 700,
-        "priceValidUntil": "2026-12-31"
+        "originalPrice": 700
       },
       {
         "name": "马尼拉海运小件（敏感货）",
         "price": 750,
         "currency": "CNY",
         "unit": "元/立方米",
-        "originalPrice": 800,
-        "priceValidUntil": "2026-12-31"
+        "originalPrice": 800
       },
       {
         "name": "马尼拉海运小件（特货）",
         "price": 850,
         "currency": "CNY",
         "unit": "元/立方米",
-        "originalPrice": 900,
-        "priceValidUntil": "2026-12-31"
+        "originalPrice": 900
       },
       {
-        "name": "马尼拉空运（普货，50 公斤起）",
+        "name": "马尼拉空运（50 公斤起，普货）",
         "price": 24,
         "currency": "CNY",
         "unit": "元/公斤",
         "originalPrice": null
       },
       {
-        "name": "马尼拉空运（普货，100 公斤起）",
+        "name": "马尼拉空运（100 公斤起，普货）",
         "price": 23,
         "currency": "CNY",
         "unit": "元/公斤",
         "originalPrice": null
       },
       {
-        "name": "马尼拉空运（普货，300 公斤起）",
+        "name": "马尼拉空运（300 公斤起，普货）",
         "price": 22.5,
         "currency": "CNY",
         "unit": "元/公斤",
@@ -84,5 +79,5 @@
     ],
     "more": "https://www.phibong.com/philippines-line/"
   },
-  "updated": "2026-12-19"
+  "updated": "2026-12-14"
 }

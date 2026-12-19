@@ -1,37 +1,121 @@
 'use client'
-import Image from 'next/image'
-import Link from 'next/link'
-import { useRef, useState } from 'react'
-import { usePathname } from 'next/navigation'
-import { Menu, X, ArrowUpRight } from 'lucide-react'
 
-const links = [
-  ['/', '首页', 'Home'], ['/philippines-line/', '菲律宾专线', 'Routes'], ['/pricing/', '运价', 'Rates'],
-  ['/tools/cbm-calculator/', '运费计算', 'Calculator'], ['/tracking/', '查货', 'Tracking'],
-  ['/news/', '发货指南', 'Guides'], ['/about/', '关于菲邦', 'About'],
-]
+import Link from 'next/link'
+import { useState } from 'react'
+import { usePathname } from 'next/navigation'
+import { Menu, X, Phone, Mail } from 'lucide-react'
+import { OSS_IMAGES } from '@/config/oss'
+
 export default function Header() {
-  const [open,setOpen] = useState(false)
-  const toggle = useRef<HTMLButtonElement>(null)
-  const current = usePathname() ?? '/'
-  const en = current.startsWith('/en/')
-  const close = () => setOpen(false)
-  return <header className="fb-header" onKeyDown={e=>{if(open && e.key==='Escape'){close();toggle.current?.focus()}}}
-    onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))close()}}>
-    <div className="fb-container fb-bar">
-      <Link href="/" className="fb-brand" onClick={close}>
-        <Image src="/logo.jpg" alt="" width={44} height={44} priority />
-        <span>菲邦国际物流<small>FIBONG LOGISTICS</small></span>
-      </Link>
-      <div className="fb-controls">
-        <Link onClick={close} href={en?'/philippines-line/':'/en/china-to-philippines-sea-freight/'} className="fb-lang">{en?'中文':'EN'}</Link>
-        <Link onClick={close} href="/contact/" className="fb-action">{en?'Contact':'联系询价'} <ArrowUpRight size={17}/></Link>
-        <button ref={toggle} type="button" aria-controls="primary" aria-label={en?'Menu':'菜单'} aria-expanded={open} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button>
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const pathname = usePathname() ?? ''
+  const en = pathname.startsWith('/en/')
+
+  const navigation = en
+    ? [
+        { name: 'Home', href: '/' },
+        { name: 'Philippines Line', href: '/philippines-line' },
+        { name: 'Pricing', href: '/pricing' },
+        { name: 'Cases', href: '/cases' },
+        { name: 'Tracking', href: '/tracking' },
+        { name: 'FAQ', href: '/faq' },
+        { name: 'News', href: '/news' },
+        { name: 'About', href: '/about' },
+        { name: 'Contact', href: '/contact' },
+      ]
+    : [
+        { name: '首页', href: '/' },
+        { name: '菲律宾专线', href: '/philippines-line' },
+        { name: '价格中心', href: '/pricing' },
+        { name: '客户案例', href: '/cases' },
+        { name: '货物跟踪', href: '/tracking' },
+        { name: '常见问题', href: '/faq' },
+        { name: '新闻资讯', href: '/news' },
+        { name: '关于我们', href: '/about' },
+        { name: '联系我们', href: '/contact' },
+      ]
+
+  return (
+    <header className="bg-white shadow-lg sticky top-0 z-50">
+      {/* 顶部联系信息栏 */}
+      <div className="bg-blue-600 text-white py-2">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center text-sm">
+            <div className="flex items-center space-x-6">
+              <div className="flex items-center space-x-2">
+                <Phone className="h-4 w-4" />
+                <span>18665996202</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <Mail className="h-4 w-4" />
+                <span>506282956@qq.com</span>
+              </div>
+            </div>
+            <div className="hidden md:block">
+              <span>{en ? 'Philippines line logistics · DDP door-to-door' : '专注菲律宾专线物流 | DDP双清包税到门'}</span>
+            </div>
+          </div>
+        </div>
       </div>
-      <nav id="primary" aria-label={en?'Main navigation':'主导航'} className={open?'is-open':''}>
-        {links.map(([href,zh,english])=><Link key={href} href={href} onClick={close}
-          aria-current={current===href?'page':undefined}>{en?english:zh}</Link>)}
-      </nav>
-    </div>
-  </header>
+
+      {/* 主导航栏 */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center py-4">
+          {/* Logo */}
+          <div className="flex items-center">
+            <Link href="/" className="flex items-center space-x-3">
+              <div className="w-12 h-12 mr-3">
+                <img 
+                  src={OSS_IMAGES.logo} 
+                  alt="菲邦物流" 
+                  className="w-full h-full object-contain rounded-lg"
+                />
+              </div>
+              <div>
+                <div className="text-xl font-bold text-blue-900">菲邦物流</div>
+                <p className="text-xs text-blue-600 font-medium">{en ? 'Philippines line · Direct service' : '专注菲律宾专线 · 直营对接'}</p>
+              </div>
+            </Link>
+          </div>
+
+          {/* 桌面导航 */}
+          <nav className="hidden lg:flex space-x-8">
+            {navigation.map((item) => (
+              <Link key={item.href} href={item.href} className="text-gray-700 hover:text-blue-600 transition-colors">
+                {item.name}
+              </Link>
+            ))}
+          </nav>
+
+          {/* 移动端菜单按钮 */}
+          <div className="lg:hidden">
+            <button
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              className="text-gray-700 hover:text-blue-600 p-2"
+            >
+              {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* 移动端导航菜单 */}
+      {isMenuOpen && (
+        <div className="lg:hidden bg-white border-t">
+          <div className="px-2 pt-2 pb-3 space-y-1">
+            {navigation.map((item) => (
+              <Link
+                key={item.name}
+                href={item.href}
+                className="block px-3 py-2 text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 rounded-md"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                {item.name}
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
+    </header>
+  )
 }

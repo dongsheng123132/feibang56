@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import AttributionCapture from "@/components/AttributionCapture";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -14,6 +14,11 @@ import {
   serviceJsonLd,
   offerCatalogJsonLd,
 } from "@/config/seo";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+});
 
 const siteDescription = "深圳市菲邦国际物流有限公司：深圳到马尼拉海运/空运DDP双清包税到门，海运约14–16天、空运约3–5天，公开参考价见价格中心，电话/微信18665996202。";
 
@@ -104,7 +109,7 @@ const jsonLd = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "深圳到菲律宾海运空运专线｜双清包税到门 · 菲邦国际物流",
+    default: "菲邦国际物流 - 专业菲律宾专线物流服务｜海运空运双清包税到门",
     template: "%s | 菲邦国际物流",
   },
   description: siteDescription,
@@ -146,20 +151,18 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="zh-CN">
-      <body className="antialiased">
-        <AttributionCapture />
-        <a className="fb-skip" href="#content">跳到正文</a>
+      <body className={`${inter.variable} font-sans antialiased`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
         <div className="min-h-screen flex flex-col">
           <Header />
-          <main className="flex-grow" id="content">
+          <main className="flex-grow">
             {children}
           </main>
-          <AIChat />
           <Footer />
+          <AIChat />
         </div>
       </body>
     </html>

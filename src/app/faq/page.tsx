@@ -1,8 +1,5 @@
 'use client';
 
-import CopyWechat from '@/components/CopyWechat';
-import { MINIMUM_TEXT, DDP_SCOPE, HOURS } from '@/config/seo';
-import { Ship, ReceiptText, ClipboardCheck, Package, MapPin, Files, Phone, MessageCircle, Mail } from 'lucide-react';
 import { useState } from 'react';
 import Image from 'next/image';
 import { OSS_IMAGES } from '@/config/oss';
@@ -12,12 +9,12 @@ export default function FAQPage() {
   const [openFAQ, setOpenFAQ] = useState<number | null>(null);
 
   const categories = [
-    { id: 'shipping', name: '运输服务', icon: Ship },
-    { id: 'pricing', name: '价格费用', icon: ReceiptText },
-    { id: 'customs', name: '清关报关', icon: ClipboardCheck },
-    { id: 'packaging', name: '包装要求', icon: Package },
-    { id: 'tracking', name: '货物跟踪', icon: MapPin },
-    { id: 'documents', name: '单证资料', icon: Files }
+    { id: 'shipping', name: '运输服务', icon: '🚢' },
+    { id: 'pricing', name: '价格费用', icon: '💰' },
+    { id: 'customs', name: '清关报关', icon: '📋' },
+    { id: 'packaging', name: '包装要求', icon: '📦' },
+    { id: 'tracking', name: '货物跟踪', icon: '📍' },
+    { id: 'documents', name: '单证资料', icon: '📄' }
   ];
 
   const faqs = {
@@ -47,29 +44,29 @@ export default function FAQPage() {
       {
         id: 5,
         question: '运费是如何计算的？',
-        answer: '海运拼箱按立方米计费，重货按约定折算。按 1:500 时，比较实测体积和毛重（公斤）÷ 500，取较大值。空运按实际重量和体积重的较大值计费，体积重为厘米尺寸的长 × 宽 × 高 ÷ 6000 或 ÷ 5000，具体以渠道为准。'
+        answer: '运费计算方式：\n• 海运：按体积（立方米）或重量（吨）计费，取较大值\n• 空运：按体积重量或实际重量计费，取较大值\n• 体积重量计算：长×宽×高÷6000（空运）\n• 包含费用：运费、保险费、清关费、配送费\n• 不含费用：目的地税费（代收代付）'
       },
       {
         id: 6,
         question: '有最低收费标准吗？',
-        answer: MINIMUM_TEXT
+        answer: '我们的最低收费标准：\n• 海运拼箱：最低1立方米起收\n• 空运：最低45公斤起收（100公斤以上适用价格页公示的阶梯价）\n• 快递：最低0.5公斤起收\n• 小批量货物建议选择拼箱服务，更经济实惠\n• 大批量货物可享受更优惠的价格'
       },
       {
         id: 7,
         question: '价格包含哪些费用？',
-        answer: DDP_SCOPE
+        answer: '我们的双清包税价格包含：\n• 中国段：提货费、报关费、港杂费\n• 运输费：海运费或空运费\n• 菲律宾段：清关费、配送费、关税\n• 保险费：货物运输保险\n• 不包含：特殊包装费、超重超尺寸费、偏远地区附加费'
       },
       {
         id: 8,
         question: '如何获得准确报价？',
-        answer: '请发送品名、件数、包装尺寸、重量、起运地、菲律宾收货城市和时效要求。若涉及带电、液体、品牌货、木架、保险或上楼派送，请一并说明，客服会在工作时间内核价。'
+        answer: '获得准确报价需要提供：\n• 货物信息：品名、数量、重量、尺寸\n• 包装方式：纸箱、木箱、托盘等\n• 起运地址和目的地地址\n• 时效要求：普通或加急\n• 特殊要求：保险、包装等\n联系我们客服，5分钟内给您精准报价。'
       }
     ],
     customs: [
       {
         id: 9,
         question: '什么是双清包税服务？',
-        answer: DDP_SCOPE
+        answer: '双清包税服务包括：\n• 中国出口清关：代办出口报关手续\n• 菲律宾进口清关：代办进口清关手续\n• 税费代缴：代缴菲律宾进口关税和税费\n• 一站式服务：客户无需操心清关事宜\n• 透明收费：所有费用提前告知，无隐藏费用'
       },
       {
         id: 10,
@@ -79,7 +76,7 @@ export default function FAQPage() {
       {
         id: 11,
         question: '菲律宾的关税税率是多少？',
-        answer: '需要结合商品的 HS 编码、原产地、申报资料和进口方式核验。请提供品名、材质和用途，先确认适用税率及书面报价包含的税费。'
+        answer: '菲律宾关税税率：\n• 一般货物：0-30%不等\n• 电子产品：通常3-7%\n• 服装纺织：通常10-15%\n• 食品：通常10-40%\n• 机械设备：通常3-10%\n具体税率以菲律宾海关最新政策为准，我们会提前告知。'
       }
     ],
     packaging: [
@@ -98,7 +95,7 @@ export default function FAQPage() {
       {
         id: 14,
         question: '如何跟踪货物运输状态？',
-        answer: `网站暂不提供运单号自助查询。请凭运单号、发货日期和收货城市联系客服核对。电话 18665996202，微信 SGLYwjm，邮箱 506282956@qq.com。客服时间为${HOURS}。`
+        answer: '网站目前不提供运单号自助查询。凭运单号、发货日期和收货城市联系客服核对：电话/微信 18665996202（微信同号）、邮箱 506282956@qq.com，工作时间周一至周六 9:00–18:00。'
       },
       {
         id: 15,
@@ -115,7 +112,7 @@ export default function FAQPage() {
       {
         id: 17,
         question: '发票金额如何填写？',
-        answer: '请按实际成交情况填写，核对品名、数量、单价、币种及总额与订单、付款记录的一致性。样品、退换货等没有常规成交价的情况，请发货前向清关服务方确认所需资料。'
+        answer: '发票金额填写原则：\n• 真实申报：按货物实际价值申报\n• 合理范围：不能过高或过低\n• 市场价格：参考市场合理价格\n• 避免查验：过低容易引起海关查验\n• 税费计算：关税按发票金额计算\n我们会根据经验给您专业建议。'
       }
     ]
   };
@@ -123,6 +120,15 @@ export default function FAQPage() {
   const toggleFAQ = (id: number) => {
     setOpenFAQ(openFAQ === id ? null : id);
   };
+
+  const cleanAnswerText = (text: string) =>
+    text
+      .split('\n')
+      .map((line) => line.replace(/^•\s*/, '').trim())
+      .filter(Boolean)
+      .map((line) => (/[。！？：:；]$/.test(line) ? line : `${line}；`))
+      .join('')
+      .replace(/；$/, '。');
 
   const faqJsonLd = {
     '@context': 'https://schema.org',
@@ -134,7 +140,7 @@ export default function FAQPage() {
         name: faq.question,
         acceptedAnswer: {
           '@type': 'Answer',
-          text: faq.answer,
+          text: cleanAnswerText(faq.answer),
         },
       })),
   };
@@ -146,16 +152,16 @@ export default function FAQPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       {/* Hero Section */}
-      <section className="bg-[#0b304e] text-white py-16">
+      <section className="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-16">
         <div className="container mx-auto px-4 text-center">
           <h1 className="text-4xl font-bold mb-4">常见问题解答</h1>
-          <p className="text-xl mb-8">按发货环节查找运费、清关和包装说明。</p>
+          <p className="text-xl mb-8">专业解答您的物流疑问，让运输更简单</p>
           <div className="bg-white/10 rounded-lg p-6 max-w-2xl mx-auto">
             <p className="text-lg">
-              客服热线 <a className="font-bold underline" href="tel:18665996202">18665996202</a>
+              📞 客服热线：<span className="font-bold">18665996202</span>
             </p>
             <p className="text-lg mt-2">
-              微信咨询 <span className="font-bold">SGLYwjm</span>
+              💬 微信咨询：<span className="font-bold">SGLYwjm</span>
             </p>
           </div>
         </div>
@@ -168,15 +174,14 @@ export default function FAQPage() {
             {categories.map((category) => (
               <button
                 key={category.id}
-                aria-pressed={activeCategory === category.id}
-                onClick={() => { setActiveCategory(category.id); setOpenFAQ(null); }}
+                onClick={() => setActiveCategory(category.id)}
                 className={`px-6 py-3 rounded-full font-medium transition-all ${
                   activeCategory === category.id
                     ? 'bg-blue-600 text-white shadow-lg'
                     : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                 }`}
               >
-                <category.icon size={18} aria-hidden className="mr-2 inline-block" />
+                <span className="mr-2">{category.icon}</span>
                 {category.name}
               </button>
             ))}
@@ -195,7 +200,6 @@ export default function FAQPage() {
               {faqs[category.id as keyof typeof faqs].map((faq) => (
                 <div key={faq.id} className="bg-white rounded-lg shadow-md overflow-hidden">
                   <button
-                    aria-expanded={openFAQ === faq.id}
                     onClick={() => toggleFAQ(faq.id)}
                     className="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors"
                   >
@@ -222,22 +226,22 @@ export default function FAQPage() {
       <section className="py-16 bg-blue-50">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold mb-8 text-gray-900">还有其他问题？</h2>
-          <p className="text-xl text-gray-600 mb-8">请提供品名、重量、尺寸和收货城市。</p>
+          <p className="text-xl text-gray-600 mb-8">我们的专业客服团队随时为您解答</p>
           
           <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
             <div className="bg-white rounded-xl p-6 shadow-lg">
-              <Phone className="mx-auto mb-4 text-blue-600" aria-hidden size={30}/>
+              <div className="text-4xl mb-4">📞</div>
               <h3 className="text-xl font-bold mb-2">电话咨询</h3>
-              <p className="text-gray-600 mb-4">{HOURS}</p>
+              <p className="text-gray-600 mb-4">工作日 9:00-18:00</p>
               <a href="tel:18665996202" className="text-blue-600 font-bold text-lg">
               18665996202
               </a>
             </div>
 
             <div className="bg-white rounded-xl p-6 shadow-lg">
-              <MessageCircle className="mx-auto mb-4 text-blue-600" aria-hidden size={30}/>
+              <div className="text-4xl mb-4">💬</div>
               <h3 className="text-xl font-bold mb-2">微信咨询</h3>
-              <p className="text-gray-600 mb-4">{HOURS}</p>
+              <p className="text-gray-600 mb-4">工作时间内回复（周一至周五 9:00–18:00，周六 9:00–17:00）</p>
               <div className="mb-4 flex justify-center">
                 <Image
                   src={OSS_IMAGES.wechatQR}
@@ -248,11 +252,13 @@ export default function FAQPage() {
                 />
               </div>
               <p className="text-blue-600 font-bold text-lg">微信号：SGLYwjm</p>
-              <CopyWechat />
+              <button className="mt-2 bg-green-500 text-white px-4 py-2 rounded-lg text-sm hover:bg-green-600 transition-colors">
+                扫码添加微信
+              </button>
             </div>
 
             <div className="bg-white rounded-xl p-6 shadow-lg">
-              <Mail className="mx-auto mb-4 text-blue-600" aria-hidden size={30}/>
+              <div className="text-4xl mb-4">📧</div>
               <h3 className="text-xl font-bold mb-2">邮件咨询</h3>
               <p className="text-gray-600 mb-4">工作时间内回复咨询与报价需求</p>
               <a href="mailto:506282956@qq.com" className="text-blue-600 font-bold text-lg">

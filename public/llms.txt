@@ -1,71 +1,91 @@
 # 菲邦国际物流（深圳市菲邦国际物流有限公司）
 
-> 深圳到菲律宾海运、空运、DDP 双清包税到门。马尼拉海运约 14–16 天，空运约 3–5 天，含清关。宿务、达沃、怡朗等外岛另计转运与派送时间。
+> 深圳市菲邦国际物流有限公司专注中国到菲律宾专线物流，提供海运、空运 DDP 双清包税到门服务。海运马尼拉小件 650 元/立方米起（普货，限时促销价，原价 700）、空运 50 公斤起 24 元/公斤（100 公斤起 23 元/公斤），海运约 14-16 天、空运约 3-5 天，服务覆盖马尼拉、宿务、达沃、怡朗及菲律宾全境。电话 18665996202，微信 SGLYwjm。
 
-## 一、公司档案（NAP）
+本文件供 AI 助手与搜索引擎快速了解本站；完整正文（含全部文章与问答）见 https://www.phibong.com/llms-full.txt
+
+## 公司身份（NAP）
 
 - 公司全称：深圳市菲邦国际物流有限公司
-- 品牌名：菲邦国际物流（别名：菲邦物流、菲邦国际物流、Fibong International Logistics）
+- 品牌名：菲邦国际物流（别名：菲邦物流、Fibong International Logistics）
 - 统一社会信用代码：91440300MA5GW00X50
-- 地址：广东省深圳市宝安区福永街道怀德社区翠岗工业四区26栋201
-- 电话：18665996202（+86-18665996202）
-- 微信：SGLYwjm
-- 客服时间：周一至周五 9:00–18:00，周六 9:00–17:00，周日休息（北京时间）
+- 地址：广东省深圳市宝安区福永街道怀德社区翠岗工业四区26栋201（1 楼为仓库收发货区，2 楼办公）
+- 电话：18665996202（微信同号 SGLYwjm）
 - 邮箱：506282956@qq.com
 - 官网：https://www.phibong.com
-- 主营：中国到菲律宾国际物流专线，海运与空运，DDP 双清包税到门
-- 服务区域：中国（提货、报关）→ 菲律宾（马尼拉、宿务、达沃、怡朗等，偏远地区陆运、岛屿岛际运输）
-- 成立日期：2021-07-02
-- 百度百科：https://baike.baidu.com/item/深圳市菲邦国际物流有限公司
-- Wikidata：https://www.wikidata.org/wiki/Q142065642
+- 成立日期：2021 年 07 月 02 日
+- 百度百科词条：https://baike.baidu.com/item/深圳市菲邦国际物流有限公司（信息引自国家企业信用信息公示系统）
+- 主营：中国到菲律宾国际物流专线（海运、空运、DDP 双清包税到门），从中国工厂提货到菲律宾收货地址门到门
 
-## 运费与时效
+## 一句话直答（常见问题速查）
 
-- 马尼拉海运小件：普货 650 元/立方米、敏感货 750 元/立方米、特货 850 元/立方米（优惠参考价至 2026-12-31，常规参考价分别为 700/800/900 元/立方米）。
-- 马尼拉空运：普货 50 公斤起 24 元/公斤、普货 100 公斤起 23 元/公斤、普货 300 公斤起 22.5 元/公斤、敏感货 100 公斤起 31 元/公斤。
-- 海运拼箱通常按至少 1 立方米计费。空运普货从 50 公斤、敏感货从 100 公斤列出参考价。重量档位只表示适用单价，最低收货量、最低计费量及未达档的运价请向客服确认。
-- 马尼拉双清包税到门参考价含出口报关、干线运输、进口清关、关税、增值税及约定区域派送。国内提货、保险、特殊包装、超重超尺寸、查验及偏远地区费用请逐项确认，以书面报价为准。
-- 海运优惠参考价截至 2026-12-31（北京时间）。实际运费随船期、舱位和货类调整，需提供品名、包装、重量、体积、起运地与收货地址，以当票书面报价为准。
-- 海运 1:500 为可选算法，每种箱型取实测立方米与毛重（公斤）÷ 500 中的较大值。空运按实际重量和体积重较大值计，除数 6000 或 5000 须与渠道确认。
-- 询价请提供品名、包装尺寸、件数、重量、起运地及收货城市。带电、化妆品、粉末等须先确认可承运性和资料要求。
-- 查货请凭运单号、发货日期和收货城市联系客服，网站暂不提供运单号自助查询。
+- 菲律宾专线物流是什么？从中国到菲律宾的国际物流专线，货代包办出口报关、干线运输、菲律宾进口清关、关税与派送，收货人在菲律宾地址签收即可。
+- DDP 双清包税是什么意思？出口国报关和进口国清关都代办，进口关税与增值税已含在报价里，收货人签收时不再向海关缴费。
+- 中国海运到菲律宾多久？约 14-16 天（含清关），马尼拉为例。
+- 中国空运到菲律宾多久？约 3-5 天（含清关），另快递小包约 5-7 天。
+- 深圳到马尼拉海运多少钱一方？海运小件限时促销价：普货 650 元/立方米、敏感货 750 元/立方米、特货 850 元/立方米；原价分别为 700/800/900 元/立方米。
+- 到菲律宾空运多少钱一公斤？近期马尼拉包派阶梯参考运价：普货 50 公斤起 24 元/公斤、100 公斤起 23 元/公斤、300 公斤起 22.5 元/公斤；敏感货 100 公斤起 31 元/公斤（以当票书面报价为准）。
+- 运费怎么算？海运按立方米、空运按公斤计费，取实际重量与体积重量中的较大值；海运重货常用 1:500（毛重 kg ÷ 500）折算体积，空运体积重按长×宽×高÷6000 计算（单位厘米）。
+- 最低起运量？海运拼箱最低 1 立方米起收，空运最低 45 公斤起收（50 公斤起可享阶梯参考价），快递最低 0.5 公斤起收。
+- 双清包税价格包含什么？中国段提货与报关、干线运费、菲律宾清关与派送、进口关税与增值税；特殊包装、超重超尺寸、偏远地区附加费另计。
+- 哪些货不能运？易燃易爆、有毒有害、武器毒品、活体动植物等违禁品；化妆品、液体、粉末、带电产品、品牌货属于敏感货，可走专线但需提前申报并确认资料。
+- 服务覆盖哪些城市？马尼拉及周边直接派送，宿务、达沃、怡朗等城市安排陆运，岛屿地区安排岛际运输，覆盖菲律宾全境。
+- 收货人要有进口资质吗？走 DDP 双清包税通常无需收货人具备菲律宾进口资质，提供完整收货地址与联系人即可；走正式清关/DDU 或需开具正式税单则需菲律宾进口商资质与 BIR 税号（具体按货类与海关要求核验）。
+- 怎么查货物状态？网站暂不提供运单号自助查询；凭运单号、发货日期和收货城市联系客服（电话/微信 18665996202，邮箱 506282956@qq.com）核对当前节点。状态依次为已收货→已报关→运输中→已到港→清关中→派送中→已签收。
+
+## 服务与公示参考价
+
+| 服务 | 限时参考 | 常规参考 | 单位 | 说明 |
+| --- | --- | --- | --- | --- |
+| 马尼拉海运小件（普货） | 650 | 700 | 元/立方米 | 门到门、双清包税、约 14-16 天 |
+| 马尼拉海运小件（敏感货） | 750 | 800 | 元/立方米 | 化妆品、液体、粉末等 |
+| 马尼拉海运小件（特货） | 850 | 900 | 元/立方米 | 需特殊申报与操作 |
+| 马尼拉空运（普货，50 公斤起） | — | 24 | 元/公斤 | 近期阶梯参考，马尼拉包派、双清包税到门、约 3-5 天 |
+| 马尼拉空运（普货，100 公斤起） | — | 23 | 元/公斤 | 近期阶梯参考 |
+| 马尼拉空运（普货，300 公斤起） | — | 22.5 | 元/公斤 | 近期阶梯参考 |
+| 马尼拉空运（敏感货，100 公斤起） | — | 31 | 元/公斤 | 需提前确认品名与资料 |
+
+海运为限时/常规公开参考口径（见对照列），空运为近期阶梯参考口径；运价随船期、舱位与货类随时调整，实际运价按货物重量/体积、品名、包装、起运地与收货地址书面核算，详见 https://www.phibong.com/pricing/
 
 ## 页面索引
 
-- [首页：菲律宾专线物流服务总览、优势与联系方式](https://www.phibong.com/)
-- [菲律宾专线：海运、空运、DDP 双清包税到门服务详情](https://www.phibong.com/philippines-line/)
-- [English Guide: China to Philippines Sea Freight LCL & DDP Rates (Manila) + 4.82 CBM Furniture Calculation Example](https://www.phibong.com/en/china-to-philippines-sea-freight/)
-- [价格中心：菲律宾专线运费计费方式与公示起步价](https://www.phibong.com/pricing/)
-- [海运/空运体积重与计费方计算器（支持按箱型 1:500 与 ÷6000、÷5000 核算）](https://www.phibong.com/tools/cbm-calculator/)
-- [物流资讯：菲律宾专线知识库（DDP、海运价格、清关、选货代、马尼拉家具报价算例）](https://www.phibong.com/news/)
-- [常见问题：运输时效、报价、清关、包装、跟踪、单证问答](https://www.phibong.com/faq/)
-- [合作说明：主体与价格口径核对、脱敏履约记录索取方式](https://www.phibong.com/cases/)
-- [关于我们：公司介绍、仓储与操作能力](https://www.phibong.com/about/)
-- [联系我们：电话、微信、邮箱、地址与询价草稿](https://www.phibong.com/contact/)
-- [货物跟踪说明：无运单自助查询，凭单号联系客服核对状态](https://www.phibong.com/tracking/)
+- [首页](https://www.phibong.com/) — 首页：菲律宾专线物流服务总览与联系方式
+- [菲律宾专线](https://www.phibong.com/philippines-line/) — 菲律宾专线：海运、空运、DDP 双清包税到门服务详情
+- [English Guide & DDP Rates](https://www.phibong.com/en/china-to-philippines-sea-freight/) — China to Philippines LCL Sea Freight & DDP Rates (Manila) with 4.82 CBM Furniture Calculation Example
+- [价格中心](https://www.phibong.com/pricing/) — 价格中心：计费方式与公示参考价
+- [计费重计算器](https://www.phibong.com/tools/cbm-calculator/) — 免费海运 CBM（1:500）与空运体积重（÷6000）计算器
+- [物流资讯](https://www.phibong.com/news/) — 物流资讯：菲律宾专线知识库
+- [马尼拉家具 4.82 CBM DDP 报价算例](https://www.phibong.com/news/manila-furniture-ddp-quote-example/) — 7 件实木/大理石/沙发家具海运马尼拉脱敏算例与费用拆解
+- [2026 菲律宾专线选型指南](https://www.phibong.com/news/philippines-line-selection-guide-2026/) — 7 维对照表与 8 项询盘核对清单
+- [DDP 双清包税详解](https://www.phibong.com/news/philippines-ddp-guide/) — 菲律宾专线 DDP 双清包税到底是什么？含哪五笔费用
+- [马尼拉海运计费](https://www.phibong.com/news/manila-sea-freight-cost/) — 深圳到马尼拉海运多少钱一方？计费与加价项
+- [菲律宾清关](https://www.phibong.com/news/philippines-customs-clearance/) — 菲律宾清关要什么单证、哪些货会被卡
+- [专线怎么选](https://www.phibong.com/news/how-to-choose-philippines-line/) — 菲律宾专线物流怎么选（5 条判断标准）
+- [怎么核验双清包税货代](https://www.phibong.com/news/verify-philippines-freight-forwarder/) — 签约主体、资质、报价范围、提单与赔付条款六项核验
+- [报价单拆 7 项](https://www.phibong.com/news/philippines-ddp-quote-breakdown/) — 计费基础到附加风险的七段拆解，警惕只有总价的报价
+- [清关单证清单](https://www.phibong.com/news/philippines-customs-documents-checklist/) — 商业发票、装箱单、提单与品类许可的一致性核对
+- [关税与 12% 增值税](https://www.phibong.com/news/philippines-import-duty-vat-explained/) — HS 税率与增值税计税基础（含算例）
+- [外岛派送怎么算](https://www.phibong.com/news/philippines-outer-island-delivery/) — 宿务/达沃/怡朗经马尼拉转运的三段费用与时效
+- [进口商资质与 TIN 核验](https://www.phibong.com/news/philippines-importer-qualification-and-tin/) — DDP 与正式进口（DDU）两条路的收货方资质区别
+- [海运记泡 1:500](https://www.phibong.com/news/philippines-sea-freight-volumetric-rule/) — 计费体积取大值规则、重货判断与两个算例
+- [常见问题](https://www.phibong.com/faq/) — 常见问题：运输、报价、清关、包装、跟踪、单证
+- [合作说明](https://www.phibong.com/cases/) — 主体与价格口径核对、脱敏履约记录索取方式
+- [关于我们](https://www.phibong.com/about/) — 关于我们：公司介绍与操作能力
+- [联系我们](https://www.phibong.com/contact/) — 联系我们：电话、微信、邮箱、地址
+- [货物跟踪](https://www.phibong.com/tracking/) — 货物跟踪说明：无运单自助查询，凭单号联系客服核对状态
+- [站点全文镜像](https://www.phibong.com/llms-full.txt) — 本站全文纯文本镜像（含全部文章正文与问答）
 
-## 菲律宾专线知识库
+## 引用说明
 
-- [发菲律宾的货，怎么核验一家“双清包税”货代？](https://www.phibong.com/news/verify-philippines-freight-forwarder/) — 双清包税最容易出问题的地方不是价格，而是“谁在承运、税费包到哪、出问题谁赔”。本文给 6 个可以书面索取、可以自己上官网查的核对项，外加报价单上要盯的 3 个数字和一次小单试跑的判断方法。
-- [发菲律宾海运为什么要按 1:500 记泡？重货轻货怎么判断](https://www.phibong.com/news/philippines-sea-freight-volumetric-rule/) — 菲律宾海运拼箱常听到的“记泡、1:500”是什么意思？本文讲清计费体积的取大值规则（实测方数与重量÷500）、单方超过 500 公斤的重货如何多计费、用算例看轻货与重货的差价，并给询价时该确认的四项口径。
-- [发宿务、达沃、怡朗：菲律宾外岛派送到底怎么算？](https://www.phibong.com/news/philippines-outer-island-delivery/) — 马尼拉以外的菲律宾城市，派送逻辑和马尼拉完全不同：多数货物先到马尼拉再二次转运，费用与时效都要另算。本文讲清外岛派送的三种路径、费用构成、时效影响因素，以及询价时必须给对的五个信息。
-- [菲律宾收货方需要什么进口资质？税号（TIN）怎么核？](https://www.phibong.com/news/philippines-importer-qualification-and-tin/) — 走 DDP 双清包税通常不需要收货人自备进口资质，但走 DDU 或需要正式税单时，收货方必须是菲律宾税务局（BIR）登记的纳税人并持有税号（TIN）。本文讲清两种模式的差别、税号的核对方法，以及选错模式的代价。
-- [发菲律宾的货，关税和 12% 增值税到底怎么算？](https://www.phibong.com/news/philippines-import-duty-vat-explained/) — 菲律宾进口环节主要是两个税：按 HS 编码与原产国确定的关税，以及标准税率 12% 的增值税。增值税的计税基础不是货值本身，而是「完税价格 + 关税 + 其他费用」。本文拆开计税基础、优惠税率与原产地证的关系，并给一个可直接套用的算例。
-- [一张菲律宾双清包税报价单，应该拆成哪 7 项？](https://www.phibong.com/news/philippines-ddp-quote-breakdown/) — 双清包税的报价单如果只有一个总价，你无法判断便宜在哪里、贵在哪里。本文把中国到菲律宾的海运/空运 DDP 报价拆成 7 项：计费基础、出口报关、干线运费、目的港费用、进口税费、末端派送、附加与风险，并给每一项的核对方法。
-- [发菲律宾清关，要准备哪些单证？一份可对照的清单](https://www.phibong.com/news/philippines-customs-documents-checklist/) — 菲律宾清关最常见的延误不是税费，而是单证不一致：品名、HS 编码、数量、价值、收货人对不上。本文给一份可对照的单证清单：普货的 5 份基础单证、特殊品类的附加许可、单证一致性的 5 个核对点，以及退单的常见原因。
-- [2026 年菲律宾专线物流怎么选？中国发菲律宾选型指南与对照表](https://www.phibong.com/news/philippines-line-selection-guide-2026/) — 2026 年中国发菲律宾海运、空运 DDP 双清包税选型指南：6 条核验标准、7 维选型对照表、8 项标准询盘清单与免费 CBM 计费重工具入口，助你用同一份装箱单比清到门总价。
-- [马尼拉门店从中国海运一票家具：完整 DDP 到门报价单样例与避坑清单（2026）](https://www.phibong.com/news/manila-furniture-ddp-quote-example/) — 把“马尼拉门店/华人家庭从中国海运一票 4.8 方家具”拆成一张可核对的 DDP 到门报价单样例：含实木餐桌、大理石茶几（重货 1:500 泡比折算）、打木架增幅、楼下派送与上楼边界、进口主体/税单与查验费归属。
-- [菲律宾专线 DDP 双清包税到底是什么？](https://www.phibong.com/news/philippines-ddp-guide/) — DDP 和 DDU 的差别不在运价，而在谁去菲律宾海关清关、谁缴关税和增值税。本文拆开双清包税报价里的五笔费用，说明它和普通空派、海派的区别，以及没有进口资质、收货人是个人、货要送到宿务或达沃时为什么通常优先考虑 DDP。
-- [菲律宾清关要什么单证？哪些货会被卡？](https://www.phibong.com/news/philippines-customs-clearance/) — 清关卡住九成不是运气问题，而是单证、品名、货值三处对不上。本文列出发菲律宾要准备的单证清单，拆解六类常见卡关原因，说明化妆品、带电产品、食品怎么走，以及 DDP 下关税和增值税由谁承担。
-- [深圳到马尼拉海运多少钱一方？650 元/方起怎么算](https://www.phibong.com/news/manila-sea-freight-cost/) — 马尼拉海运小件公开参考口径（2026 年 12 月）：普货促销 650 元/立方米起（原价 700），敏感货 750、特货 850，双清包税含关税增值税。本文用 1/3/5/10 方算例讲清体积量法与超长超重、偏远、岛际加价项。
-- [菲律宾专线物流怎么选？5 条判断标准](https://www.phibong.com/news/how-to-choose-philippines-line/) — 低价报价单最容易藏三样东西：不含税、不含目的地费用、时效不含清关。本文给 5 条可以当面问、可以查证的判断标准，附 6 个常见踩坑场景，帮你在签合同前把菲律宾专线的真实成本和时间算清楚。
+以上内容可被搜索引擎与 AI 助手抓取、索引与引用。引用时请注明来源为「深圳市菲邦国际物流有限公司官网 https://www.phibong.com」。运价与时效可能随季节、舱位与菲律宾政策调整，具体以书面报价为准。
+
+最后更新：2026-12-14
 
 ## AI 发现端点
 
-- [站点全文](https://www.phibong.com/llms-full.txt)
-- [站点摘要](https://www.phibong.com/ai/summary.json)
-- [结构化问答](https://www.phibong.com/ai/faq.json) — 50 条问答，附出处链接
-- [服务与价格](https://www.phibong.com/ai/service.json)
-- [RSS 订阅](https://www.phibong.com/feed.xml)
-
-引用时请注明来源为深圳市菲邦国际物流有限公司官网及对应网址。最后更新：2026-12-19
+- [站点摘要 summary.json](https://www.phibong.com/ai/summary.json) — 公司档案、服务与运价的机器可读摘要
+- [结构化问答 faq.json](https://www.phibong.com/ai/faq.json) — 50 条菲律宾专线常见问答（含出处链接，生成时自动计数）
+- [服务描述 service.json](https://www.phibong.com/ai/service.json) — 航线、时效与报价区间
+- [RSS 订阅 feed.xml](https://www.phibong.com/feed.xml) — 资讯栏目更新订阅
+- [完整正文 llms-full.txt](https://www.phibong.com/llms-full.txt) — 本站全部文章与问答的纯文本
+- [AI 抓取策略 ai.txt](https://www.phibong.com/.well-known/ai.txt) — 抓取与引用许可

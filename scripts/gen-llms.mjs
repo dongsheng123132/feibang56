@@ -14,7 +14,7 @@ import path from 'node:path'
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const load = (relative) => import(pathToFileURL(path.join(ROOT, relative)).href)
 
-const { COMPANY, SITE_URL, SERVICE_PRICES, PRICE_NOTE, shippingSteps, AIR_TIERS_TEXT, SEA_RATES_TEXT, HOURS, MINIMUM_TEXT, DDP_SCOPE, PROMO_DATE } = await load('src/config/seo.ts')
+const { COMPANY, SITE_URL, SERVICE_PRICES, PRICE_NOTE, shippingSteps } = await load('src/config/seo.ts')
 
 // 直接扫目录导入文章：Node 的 ESM 解析器不认 Next 那种省略扩展名的 import，
 // 所以不走 src/content/news/index.ts，而是逐个文件加载。
@@ -37,14 +37,18 @@ const PAGES = [
   ['/philippines-line/', '菲律宾专线：海运、空运、DDP 双清包税到门服务详情'],
   ['/en/china-to-philippines-sea-freight/', 'English Guide: China to Philippines Sea Freight LCL & DDP Rates (Manila) + 4.82 CBM Furniture Calculation Example'],
   ['/pricing/', '价格中心：菲律宾专线运费计费方式与公示起步价'],
-  ['/tools/cbm-calculator/', '海运/空运体积重与计费方计算器（支持按箱型 1:500 与 ÷6000、÷5000 核算）'],
+  ['/tools/cbm-calculator/', '海运/空运体积重与计费方计算器（支持 1:500 与 ÷6000 核算）'],
   ['/news/', '物流资讯：菲律宾专线知识库（DDP、海运价格、清关、选货代、马尼拉家具报价算例）'],
   ['/faq/', '常见问题：运输时效、报价、清关、包装、跟踪、单证问答'],
   ['/cases/', '合作说明：主体与价格口径核对、脱敏履约记录索取方式'],
   ['/about/', '关于我们：公司介绍、仓储与操作能力'],
-  ['/contact/', '联系我们：电话、微信、邮箱、地址与询价草稿'],
+  ['/contact/', '联系我们：电话、微信、邮箱、地址与在线留言'],
   ['/tracking/', '货物跟踪说明：无运单自助查询，凭单号联系客服核对状态'],
 ]
+
+function priceLine(item) {
+  return `${item.name}：${item.price} ${item.unitText}`
+}
 
 function renderSection(section) {
   const out = [`#### ${section.heading}`, '']
@@ -91,7 +95,7 @@ function renderArticle(article, index) {
   return out.join('\n')
 }
 
-const today = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10)
+const today = new Date().toISOString().slice(0, 10)
 
 const doc = [
   `# ${COMPANY.legalName}（${COMPANY.brandName}）— 站点全文（供 AI 检索与引用）`,
@@ -108,15 +112,12 @@ const doc = [
   `- 地址：${COMPANY.region}${COMPANY.locality}${COMPANY.street}`,
   `- 电话：${COMPANY.telephoneDisplay}（${COMPANY.telephone}）`,
   `- 微信：${COMPANY.wechat}`,
-  `- 客服时间：${HOURS}（北京时间）`,
   `- 邮箱：${COMPANY.email}`,
   `- 官网：${SITE_URL}`,
   '- 主营：中国到菲律宾国际物流专线，海运与空运，DDP 双清包税到门',
   '- 服务区域：中国（提货、报关）→ 菲律宾（马尼拉、宿务、达沃、怡朗等，偏远地区陆运、岛屿岛际运输）',
   '',
-  '## 二、服务与参考价',
-  MINIMUM_TEXT,
-  DDP_SCOPE,
+  '## 二、服务与价格（含限时促销价）',
   '',
   '| 服务 | 价格 | 原价 | 单位 | 说明 |',
   '| --- | --- | --- | --- | --- |',
@@ -169,9 +170,6 @@ const SUMMARY = {
     '深圳市菲邦国际物流有限公司专注中国到菲律宾专线物流，提供海运、空运 DDP 双清包税到门服务，覆盖马尼拉、宿务、达沃、怡朗及菲律宾全境。',
   foundingDate: COMPANY.foundingDate,
   telephone: COMPANY.telephoneDisplay,
-  wechat: COMPANY.wechat,
-  hours: HOURS,
-  tracking: `凭运单号联系客服核对，网站不提供自助查询。${SITE_URL}/tracking/`,
   email: COMPANY.email,
   address: {
     street: COMPANY.street,
@@ -186,7 +184,6 @@ const SUMMARY = {
     currency: item.currency,
     unit: item.unitText,
     originalPrice: item.originalPrice,
-    ...(item.promo ? { priceValidUntil: PROMO_DATE } : {}),
     note: item.description,
   })),
   pages: PAGES.map(([route, desc]) => ({ url: `${SITE_URL}${route}`, description: desc })),
@@ -233,15 +230,12 @@ const service = {
       '从中国到菲律宾马尼拉、宿务、达沃、怡朗等城市的海运与空运专线，代办出口报关与菲律宾进口清关，代缴关税与税费，配送到收货地址。',
     areaServed: ['菲律宾', '中国'],
     leadTime: { sea: '14-16 天（含清关）', air: '3-5 天（含清关）', courier: '5-7 天' },
-    minimum: MINIMUM_TEXT,
-    scope: DDP_SCOPE,
     offers: SERVICE_PRICES.map((item) => ({
       name: item.name,
       price: item.price,
       currency: item.currency,
       unit: item.unitText,
       originalPrice: item.originalPrice,
-      ...(item.promo ? { priceValidUntil: PROMO_DATE } : {}),
     })),
     more: `${SITE_URL}/philippines-line/`,
   },
@@ -287,46 +281,3 @@ const stats = {
   faqs: newsArticles.reduce((sum, article) => sum + article.faqs.length, 0),
 }
 console.log('已生成 public/llms-full.txt', stats)
-
-// 简明索引同样走共享配置，避免有一份手填参考价留在站点上。
-const index = [
-  `# ${COMPANY.brandName}（${COMPANY.legalName}）`,
-  '',
-  '> 深圳到菲律宾海运、空运、DDP 双清包税到门。马尼拉海运约 14–16 天，空运约 3–5 天，含清关。宿务、达沃、怡朗等外岛另计转运与派送时间。',
-  '',
-  ...doc.slice(doc.indexOf('## 一、公司档案'), doc.indexOf('## 二、服务与参考价')).trim().split('\n'),
-  `- 成立日期：${COMPANY.foundingDate}`,
-  `- 百度百科：${decodeURI(COMPANY.baikeUrl)}`,
-  `- Wikidata：${COMPANY.wikidataUrl}`,
-  '',
-  '## 运费与时效',
-  '',
-  `- 马尼拉海运小件：${SEA_RATES_TEXT}。`,
-  `- 马尼拉空运：${AIR_TIERS_TEXT}。`,
-  '- ' + MINIMUM_TEXT,
-  '- ' + DDP_SCOPE,
-  '- ' + PRICE_NOTE,
-  '- 海运 1:500 为可选算法，每种箱型取实测立方米与毛重（公斤）÷ 500 中的较大值。空运按实际重量和体积重较大值计，除数 6000 或 5000 须与渠道确认。',
-  '- 询价请提供品名、包装尺寸、件数、重量、起运地及收货城市。带电、化妆品、粉末等须先确认可承运性和资料要求。',
-  '- 查货请凭运单号、发货日期和收货城市联系客服，网站暂不提供运单号自助查询。',
-  '',
-  '## 页面索引',
-  '',
-  ...PAGES.map(([route, desc]) => `- [${desc}](${SITE_URL}${route})`),
-  '',
-  '## 菲律宾专线知识库',
-  '',
-  ...newsArticles.map(article => `- [${article.title}](${SITE_URL}/news/${article.slug}/) — ${article.description}`),
-  '',
-  '## AI 发现端点',
-  '',
-  `- [站点全文](${SITE_URL}/llms-full.txt)`,
-  `- [站点摘要](${SITE_URL}/ai/summary.json)`,
-  `- [结构化问答](${SITE_URL}/ai/faq.json) — ${faq.faqs.length} 条问答，附出处链接`,
-  `- [服务与价格](${SITE_URL}/ai/service.json)`,
-  `- [RSS 订阅](${SITE_URL}/feed.xml)`,
-  '',
-  `引用时请注明来源为${COMPANY.legalName}官网及对应网址。最后更新：${today}`,
-  '',
-].join('\n')
-writeFileSync(path.join(ROOT, 'public/llms.txt'), index, 'utf8')
