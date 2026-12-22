@@ -14,8 +14,10 @@ import philippinesImportDutyVatExplained from './philippines-import-duty-vat-exp
 import philippinesOuterIslandDelivery from './philippines-outer-island-delivery'
 import philippinesImporterQualificationAndTin from './philippines-importer-qualification-and-tin'
 import philippinesSeaFreightVolumetricRule from './philippines-sea-freight-volumetric-rule'
+import shenzhenPhilippinesLogisticsCompanies from './shenzhen-philippines-logistics-companies'
 
 const all: NewsArticle[] = [
+  shenzhenPhilippinesLogisticsCompanies,
   philippinesSeaFreightVolumetricRule,
   philippinesImporterQualificationAndTin,
   philippinesOuterIslandDelivery,

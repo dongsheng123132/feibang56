@@ -5,8 +5,8 @@ import { baseOpenGraph, SITE_URL, WEBSITE_ID, serviceJsonLd, alternateTypes } fr
 import BreadcrumbJsonLd from '@/components/BreadcrumbJsonLd'
 
 export const metadata: Metadata = {
-  title: '菲律宾专线：海运空运 DDP 双清包税到门',
-  description: '深圳到菲律宾马尼拉、宿务、达沃等地的海运与空运专线，DDP双清包税到门：代办中国出口报关与菲律宾进口清关、代缴关税增值税并派送到门。海运约14–16天、空运约3–5天。',
+  title: '深圳 菲律宾物流专线：海运空运 DDP 双清包税到门',
+  description: '深圳 菲律宾物流专线：深圳到菲律宾马尼拉、宿务、达沃等地的海运与空运专线，DDP双清包税到门：代办中国出口报关与菲律宾进口清关、代缴关税增值税并派送到门。海运约14–16天、空运约3–5天。',
   alternates: {
     canonical: '/philippines-line/',
     languages: {
@@ -26,6 +26,7 @@ export const metadata: Metadata = {
 // 四步与页面「服务流程」区块文案一致，不做「页面没有的内容」的结构化标注。
 // 线路类常见问题（静态渲染，供搜索引擎与 AI 抓取）
 const lineFaqs: [string, string][] = [
+  ['深圳 菲律宾物流有哪几家？', '深圳做菲律宾专线的公司很多，公开信息里能查到的有深圳鑫辉跃、深圳市飞呗、菲通空运、深圳铭恩、凌顺国际、普达侨、皇家物流和菲邦国际物流等。先查工商主体，再逐家核对；名单不分先后，不构成推荐。'],
   ['中国到菲律宾专线一般多久？', '海运到马尼拉约 14–16 天（含清关），空运约 3–5 天（含清关），快递小包约 5–7 天。宿务、达沃、怡朗等外岛还需加国内段转运与派送时间，具体以当票报价单为准。'],
   ['双清包税是包哪些费用？', '包含中国出口报关、干线海运或空运、菲律宾进口清关、进口关税与增值税、以及末端派送；不含特殊包装、超重超尺寸、偏远地区附加与查验产生的额外费用。'],
   ['收货人需要有菲律宾进口资质吗？', '走 DDP 双清包税通常不需要收货人具备菲律宾进口资质，提供完整收货地址与联系人即可；若需要正式税单或走 DDU，则需要菲律宾进口商主体与 BIR 税号。'],
@@ -74,10 +75,10 @@ export default function PhilippinesLine() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h1 className="text-4xl md:text-5xl font-bold mb-6">
-              菲律宾专线物流服务
+              深圳 菲律宾物流专线服务
             </h1>
             <p className="text-xl text-blue-100 mb-8 max-w-3xl mx-auto">
-              专业的菲律宾双清包税到门服务，海运空运双渠道，时效稳定，价格优惠，让您的货物安全快捷到达马尼拉
+              深圳 菲律宾物流专线：专业的菲律宾双清包税到门服务，海运空运双渠道，时效稳定，价格优惠，让您的货物安全快捷到达马尼拉
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link 

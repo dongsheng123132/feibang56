@@ -10,15 +10,16 @@ const baseUrl = 'https://www.phibong.com'
  * 这些页面用 UPDATED_DEC14；未动过的页面保留 12-05 基准。后续单页改动时同步 bump 对应行日期。 */
 const SITE_CONTENT_UPDATED = new Date('2026-12-05T00:00:00+08:00')
 const UPDATED_DEC14 = new Date('2026-12-14T00:00:00+08:00')
+const UPDATED_DEC22 = new Date('2026-12-22T00:00:00+08:00')
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const corePages: MetadataRoute.Sitemap = [
     { url: `${baseUrl}/`, lastModified: UPDATED_DEC14, changeFrequency: 'monthly', priority: 1.0 },
-    { url: `${baseUrl}/philippines-line/`, lastModified: SITE_CONTENT_UPDATED, changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${baseUrl}/philippines-line/`, lastModified: UPDATED_DEC22, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${baseUrl}/en/china-to-philippines-sea-freight/`, lastModified: SITE_CONTENT_UPDATED, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${baseUrl}/pricing/`, lastModified: UPDATED_DEC14, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${baseUrl}/tools/cbm-calculator/`, lastModified: UPDATED_DEC14, changeFrequency: 'monthly', priority: 0.85 },
-    { url: `${baseUrl}/news/`, lastModified: SITE_CONTENT_UPDATED, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${baseUrl}/news/`, lastModified: UPDATED_DEC22, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${baseUrl}/faq/`, lastModified: UPDATED_DEC14, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${baseUrl}/cases/`, lastModified: UPDATED_DEC14, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${baseUrl}/about/`, lastModified: UPDATED_DEC14, changeFrequency: 'monthly', priority: 0.7 },
